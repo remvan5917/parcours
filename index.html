@@ -1178,6 +1178,7 @@ body.noyau-on nav.tabs{display:none}
       <label for="ll-start" class="note" style="color:var(--ink)">Départ</label>
       <select id="ll-start"></select>
       <label class="row note" for="ll-voice" style="color:var(--ink)"><input type="checkbox" id="ll-voice" checked> Annoncer les paliers à voix haute</label>
+      <button type="button" class="ghost small" id="ll-test-son">Tester le son (bip + annonce)</button>
     </div>
     <p class="record" id="ll-love" hidden></p>
     <div class="result" id="ll-result" hidden>
@@ -2104,14 +2105,27 @@ function tone(freq, dur, when){
   try {
     const c = LL.ctx, o = c.createOscillator(), g = c.createGain();
     o.frequency.value = freq; o.type = "square";
-    g.gain.setValueAtTime(0.0001, when); g.gain.exponentialRampToValueAtTime(0.35, when + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+    g.gain.setValueAtTime(0.0001, when); g.gain.exponentialRampToValueAtTime(0.6, when + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
     o.connect(g).connect(c.destination); o.start(when); o.stop(when + dur + 0.02);
   } catch(e){}
 }
 function beep(){ if (LL.ctx) tone(1000, 0.14, LL.ctx.currentTime); }
+// les annonces des paliers : préparées avant le départ et jouées par le même moteur que les bips (pile à l'heure, même en silencieux)
+const palierTxt = p => "Palier " + p + (p >= 4 ? [" ! Accroche-toi.", " ! Tu tiens.", " ! Encore un.", " ! Allez !"][p % 4] : ".");
+const llVoix = new Map();
+async function llPrepVoix(from){
+  if (!LL.ctx || typeof voiceUrl !== "function" || ttsOff) return;
+  for (let p = from || 1; p <= 14; p++){
+    const t = palierTxt(p); if (llVoix.has(t)) continue;
+    try { const url = await voiceUrl(plain(t)); const ab = await (await fetch(url)).arrayBuffer(); llVoix.set(t, await LL.ctx.decodeAudioData(ab)); } catch(e){ if (ttsOff) return; }
+  }
+}
 function palierSignal(p){
   if (LL.ctx){ const t = LL.ctx.currentTime; tone(700, 0.12, t); tone(700, 0.12, t + 0.18); tone(1100, 0.2, t + 0.36); }
-  if ($("ll-voice").checked) say("Palier " + p + (p >= 4 ? [" ! Accroche-toi.", " ! Tu tiens.", " ! Encore un.", " ! Allez !"][p % 4] : "."), {force: true});
+  if (!$("ll-voice").checked) return;
+  const buf = llVoix.get(palierTxt(p));
+  if (LL.ctx && buf){ try { const src = LL.ctx.createBufferSource(), g = LL.ctx.createGain(); src.buffer = buf; g.gain.value = 1.4; src.connect(g).connect(LL.ctx.destination); src.start(LL.ctx.currentTime + 0.6); return; } catch(e){} }
+  say(palierTxt(p), {force: true});
 }
 function llRender(el){
   const p = LL.pal, inPal = el - (p - 1) * 60;
@@ -2133,7 +2147,8 @@ async function llPress(){
   if (LL.state === "idle" || LL.state === "done"){
     try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch(e){}
     try { LL.ctx = LL.ctx || new (window.AudioContext || window.webkitAudioContext)(); await LL.ctx.resume(); } catch(e){ LL.ctx = null; }
-    LL.start = Number($("ll-start").value);
+    try { unlockVoice(); } catch(e){}
+    LL.start = Number($("ll-start").value); llPrepVoix(LL.start);
     LL.pal = LL.start; LL.nav = 0;
     const off = (LL.start - 1) * 60;
     LL.t0 = performance.now() - off * 1000;
@@ -2164,6 +2179,16 @@ async function llPress(){
   }
 }
 $("ll-go").addEventListener("click", llPress);
+$("ll-test-son").addEventListener("click", async () => {
+  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch(e){}
+  try { LL.ctx = LL.ctx || new (window.AudioContext || window.webkitAudioContext)(); await LL.ctx.resume(); } catch(e){ LL.ctx = null; }
+  try { unlockVoice(); } catch(e){}
+  const b = $("ll-test-son"); b.disabled = true; b.textContent = "Préparation des annonces…";
+  await llPrepVoix(1);
+  beep(); setTimeout(beep, 700); setTimeout(() => palierSignal(2), 1500);
+  b.textContent = llVoix.size ? "Tu entends le bip et « Palier 2 » ? C'est prêt." : "Bip OK. Annonce avec la voix du téléphone (pas de réseau ?)";
+  setTimeout(() => { b.disabled = false; b.textContent = "Tester le son (bip + annonce)"; }, 6000);
+});
 $("ll-form").addEventListener("submit", async e => {
   e.preventDefault();
   const p = Number($("ll-f-pal").value), s = Number($("ll-f-sec").value);
