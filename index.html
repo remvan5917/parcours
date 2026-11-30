@@ -985,6 +985,11 @@ body.noyau-on nav.tabs{display:none}
     <p>Athéna, c'est ta coach. Comme la déesse grecque de la sagesse et de la stratégie, protectrice de la cité, elle t'aide à préparer le concours avec méthode : chaque jour quoi faire, comment progresser, et jusqu'où tu es arrivée.</p>
     <p>Elle grandira avec toi : ce n'est que le début.</p>
   </div>
+  <div class="panel" id="voix-panel">
+    <h3>La voix d'Athéna</h3>
+    <p class="note">Athéna parle avec une voix qui tourne dans ton téléphone : elle se télécharge une seule fois (environ 60 Mo, de préférence en Wi-Fi), puis marche même sans réseau.</p>
+    <div id="voix-box"></div>
+  </div>
   <div class="panel" id="push-panel">
     <h3>Les notifications d'Athéna</h3>
     <p class="note">Athéna t'écrit même quand l'appli est fermée : le point du jour à 7 h 30, et le soir à 21 h 30 ce qu'il reste à cocher (ou un bravo si tout est fait).</p>
@@ -1639,6 +1644,7 @@ function show(v, noScroll){
   if (v === "parcours" && typeof prefetchVoice === "function") prefetchVoice(["C'est parti ! " + TIMED[0].short].concat(TIMED.slice(1).map((t, i) => t.short + (i === TIMED.length - 2 ? ", dernier atelier, fonce !" : ""))));
   if (v === "luc" && typeof prefetchVoice === "function") prefetchVoice(Array.from({length: 11}, (_, i) => { const p = i + 1; return "Palier " + p + (p >= 4 ? [" ! Accroche-toi.", " ! Tu tiens.", " ! Encore un.", " ! Allez !"][p % 4] : "."); }));
   if (v === "reglages" && typeof renderPush === "function") renderPush();
+  if (v === "reglages" && typeof renderVoixBox === "function") renderVoixBox();
   if (typeof renderSimu === "function") renderSimu();
   if (v === "nutrition" && typeof renderNutrition === "function") renderNutrition();
   if (v === "plan" && typeof renderGcal === "function") renderGcal(true);
@@ -2118,7 +2124,7 @@ async function llVoixUne(p){
   try { const url = await voiceUrl(plain(t)); const ab = await (await fetch(url)).arrayBuffer(); llVoix.set(t, await LL.ctx.decodeAudioData(ab)); } catch(e){}
 }
 async function llPrepVoix(from, to){
-  if (!LL.ctx || typeof voiceUrl !== "function" || ttsOff) return;
+  if (!LL.ctx || typeof voiceUrl !== "function") return;
   const list = []; for (let p = from || 1; p <= (to || 14); p++) list.push(p);
   for (let i = 0; i < list.length; i += 4) await Promise.all(list.slice(i, i + 4).map(llVoixUne));   // 4 à la fois
 }
@@ -3369,24 +3375,35 @@ function unlockVoice(){
 }
 document.addEventListener("touchend", unlockVoice, {passive: true}); document.addEventListener("click", unlockVoice);
 function stopAudio(){ speakSeq++; try { athAudio.pause(); } catch(e){} try { speechSynthesis.cancel(); } catch(e){} }
+// la voix d'Athéna tourne DANS le téléphone (Piper, voix française « Siwis ») : téléchargée une seule fois (~60 Mo), puis hors ligne
+const PIPER_VOIX = "fr_FR-siwis-medium";
+let piperMod = null, piperLoad = null, piperQueue = Promise.resolve(), voixDl = null, voixPrete = !!lsGet("phm-voix-ok", false);
+function piper(){
+  if (piperMod) return Promise.resolve(piperMod);
+  return piperLoad = piperLoad || import("https://cdn.jsdelivr.net/npm/@diffusionstudio/vits-web@1.0.3/+esm").then(m => (piperMod = m)).catch(e => { piperLoad = null; throw e; });
+}
+const prononce = t => t.replace(/Kedidja/g, "Kédidja").replace(/\bRémy\b/g, "Rémi").replace(/\bLuc Léger\b/g, "Luc Léjé");
 async function voiceUrl(texte){
   if (voiceCache.has(texte)) return voiceCache.get(texte);
-  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 9000);
-  try {
-    const r = await fetch(`${AGENDA_BASE}/parler`, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({texte}), signal: ctl.signal});
-    if (r.status === 503){ ttsOff = true; throw new Error("pas de voix"); }
-    if (!r.ok) throw new Error("voix " + r.status);
-    const url = URL.createObjectURL(await r.blob()); voiceCache.set(texte, url); return url;
-  } finally { clearTimeout(tm); }
+  // une phrase à la fois (le téléphone garde de la mémoire pour le reste)
+  const job = piperQueue.then(async () => {
+    if (voiceCache.has(texte)) return voiceCache.get(texte);
+    const m = await piper();
+    const wav = await m.predict({text: prononce(texte), voiceId: PIPER_VOIX}, pr => { if (pr && pr.total) voixDl = {loaded: pr.loaded, total: pr.total}; document.dispatchEvent(new Event("ath-voix-dl")); });
+    if (!voixPrete){ voixPrete = true; lsSet("phm-voix-ok", true); voixDl = null; document.dispatchEvent(new Event("ath-voix-dl")); }
+    const url = URL.createObjectURL(wav); voiceCache.set(texte, url); return url;
+  });
+  piperQueue = job.catch(() => {});
+  return job;
 }
-function prefetchVoice(list){ if (ttsOff || !AGENDA_BASE || !navigator.onLine) return; list.forEach((t, i) => setTimeout(() => voiceUrl(plain(t)).catch(() => {}), i * 400)); }
+function prefetchVoice(list){ if (!voixPrete) return; list.forEach(t => voiceUrl(plain(t)).catch(() => {})); }
 function say(txt, opt){
   opt = opt || {};
   if (!opt.force && !voixOn()) return;
   const texte = plain(txt); if (!texte) return;
   const seq = ++speakSeq;
   try { athAudio.pause(); } catch(e){} try { speechSynthesis.cancel(); } catch(e){}
-  if (!ttsOff && AGENDA_BASE && navigator.onLine){
+  if (voixPrete || navigator.onLine){
     voiceUrl(texte).then(url => {
       if (seq !== speakSeq) return;
       athAudio.onplaying = () => document.dispatchEvent(new Event("ath-talk-start"));
@@ -3772,7 +3789,7 @@ const NOYAU = (() => {
     if (!ctx){ show("coach"); return; }
     ov.hidden = false; document.body.classList.add("noyau-on"); t0 = Date.now(); boot = 0; muted = false; live = true; setMode("idle"); hud(); $("ny-me").textContent = ""; W = 0; requestAnimationFrame(taille); if (ro) ro.observe($("ny-stage"));
     const P = lsGet("phm-point", null), hello = P && P.day === ymd(new Date()) ? P.text : (prenom() ? `Bonjour ${prenom()}. Je t'écoute : parle quand tu veux.` : "Je t'écoute : parle quand tu veux.");
-    caption(hello, "only"); actions(); unlockVoice();
+    caption(voixPrete ? hello : "Je prépare ma voix (la première fois, je la télécharge : environ 60 Mo)…", "only"); actions(); unlockVoice();
     cancelAnimationFrame(raf); last = 0; bootAt = performance.now(); raf = requestAnimationFrame(frame); clock = setInterval(hud, 1000); try { grabWake(); } catch(e){}
     if (!navigator.mediaDevices || !window.MediaRecorder){ live = false; caption("L'écoute n'est pas possible sur ce téléphone : écris à Athéna dans son onglet.", "only"); return; }
     // d'abord le bonjour (haut-parleur), puis l'écoute ; si la voix ne part pas, on écoute quand même
@@ -3804,6 +3821,24 @@ const NOYAU = (() => {
   addEventListener("resize", () => { if (!ov.hidden) taille(); });
   return {open, close};
 })();
+
+
+/* ---- état du téléchargement de la voix ---- */
+const voixPct = () => voixDl && voixDl.total ? Math.min(99, Math.round(voixDl.loaded / voixDl.total * 100)) : 0;
+function renderVoixBox(){
+  const el = $("voix-box"); if (!el) return;
+  if (voixPrete){ el.innerHTML = `<p class="note"><b style="color:var(--ok)">Voix prête</b> sur ce téléphone.</p><button type="button" class="ghost small" id="voix-essai">L'écouter</button>`; return; }
+  el.innerHTML = voixDl ? `<p class="note">Téléchargement : ${voixPct()} %…</p><div class="nu-track"><i style="width:${voixPct()}%"></i></div>` : `<button type="button" class="btn" id="voix-dl" style="width:100%">Télécharger la voix d'Athéna</button>`;
+}
+document.addEventListener("ath-voix-dl", () => {
+  renderVoixBox();
+  const ov = $("noyau-ov"); if (ov && !ov.hidden){ if (!voixPrete && voixDl) $("ny-cap").textContent = `Je télécharge ma voix, une seule fois : ${voixPct()} %…`; else if (voixPrete && /^Je (télécharge|prépare) ma voix/.test($("ny-cap").textContent)) $("ny-cap").textContent = "Ma voix est prête. Je t'écoute : parle quand tu veux."; }
+  const b = $("ll-test-son"); if (b && b.disabled && !voixPrete && voixDl) b.textContent = `Téléchargement de la voix : ${voixPct()} %…`;
+});
+document.addEventListener("click", e => {
+  if (e.target.closest("#voix-dl")){ unlockVoice(); voixDl = {loaded: 0, total: 1}; renderVoixBox(); voiceUrl(plain("Bonjour. Ma voix est prête.")).then(url => { athAudio.src = url; athAudio.play().catch(() => {}); renderVoixBox(); }).catch(() => { voixDl = null; renderVoixBox(); setSync("Le téléchargement de la voix n'a pas abouti. Réessaie avec du réseau.", true); }); }
+  if (e.target.closest("#voix-essai")){ unlockVoice(); say("Bonjour. C'est moi, Athéna. On s'y remet ?", {force: true}); }
+});
 
 /* ======================= REFONTE : navigation, aujourd'hui, minuteur ======================= */
 const TRAIN = ["parcours", "luc", "frac", "tests"];
