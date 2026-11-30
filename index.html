@@ -730,9 +730,12 @@ nav.tabs button[aria-current="page"] svg{stroke:var(--accent)}
 #gcal .gbtns+.note{margin-top:10px}
 .mcal{grid-template-columns:16px repeat(7,1fr)}
 .mcal .mwk{display:flex;align-items:center;justify-content:center;font-size:.66rem;font-weight:800;color:var(--muted);letter-spacing:0}
-.mcal .mwk.wA{color:var(--accent)}
+.mcal .mwk.wA{color:#0B8043}.mcal .mwk.wB{color:#039BE5}
 .mcell .lv{position:absolute;top:2px;left:4px;font-size:.62rem;line-height:1;color:#E5383B}
-.mcell.love{background:color-mix(in srgb,#E5383B 9%,transparent)}
+.mcell.love{background:color-mix(in srgb,#D50000 8%,transparent)}
+.day .dots i.wA,.mcell .pts i.wA,.calday .it i.wA{background:#0B8043}
+.day .dots i.wB,.mcell .pts i.wB,.calday .it i.wB{background:#039BE5}
+.day .dots i.love,.mcell .pts i.love,.calday .it i.love{background:#D50000}
 .weeklist{display:flex;flex-direction:column;gap:6px;margin-top:14px}
 .weeklist .wl-h{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:8px}
 .weeklist .wl-t{display:flex;flex-direction:column;align-items:center;line-height:1.25}
@@ -747,8 +750,12 @@ nav.tabs button[aria-current="page"] svg{stroke:var(--accent)}
 .weeklist .wd-l{display:flex;flex-direction:column;gap:4px;min-width:0}
 .ev{display:block;font-style:normal;border-radius:8px;padding:4px 8px;font-size:.84rem;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
 .ev em{font-style:normal;font-weight:700;margin-right:6px;opacity:.85}
-.ev.sport{background:color-mix(in srgb,#1E9E5A 18%,transparent);color:var(--ink);border-left:3px solid #1E9E5A}
-.ev.love{background:color-mix(in srgb,#E5383B 18%,transparent);color:var(--ink);border-left:3px solid #E5383B}
+.ev.sport,.ev.sport.wA{background:color-mix(in srgb,#0B8043 18%,transparent);color:var(--ink);border-left:3px solid #0B8043}
+.ev.sport.wB{background:color-mix(in srgb,#039BE5 18%,transparent);border-left-color:#039BE5}
+.ev.love{background:color-mix(in srgb,#D50000 16%,transparent);color:var(--ink);border-left:3px solid #D50000}
+.wtag{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:999px;color:#fff;vertical-align:1px;letter-spacing:.01em}
+.wtag.wA{background:#0B8043}.wtag.wB{background:#039BE5}.wtag.love{background:#D50000}
+.sess.cat-A{box-shadow:inset 4px 0 0 #0B8043}.sess.cat-B{box-shadow:inset 4px 0 0 #039BE5}.sess.cat-love{box-shadow:inset 4px 0 0 #D50000}
 .weeklist .wl-leg{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:2px}
 .weeklist .wl-leg .ev{display:inline-block;font-size:.76rem;padding:2px 8px}
 .extra-add{margin-top:10px}
@@ -3037,11 +3044,11 @@ function agendaEvents(){
   const out = []; if (planEmpty()) return out;
   const exam = parseDay(S.exam || "2027-03-29");
   for (let d = new Date(new Date().setHours(12, 0, 0, 0)); d <= exam && out.length < 500; d = addDays(d, 1)){
-    if (dow(d) === 1 || ymd(d) === ymd(new Date())){ const w0 = dow(d) === 1 ? d : addDays(d, 1 - dow(d)); out.push({d: ymd(w0), allDay: true, days: 7, t: "Semaine " + weekType(w0), desc: `Semaine ${weekType(w0)} de ton planning · bloc ${mesoAt(w0).n}${mesoAt(w0).deload ? " (semaine allégée + tests)" : ""}.`}); }
+    if (dow(d) === 1 || ymd(d) === ymd(new Date())){ const w0 = dow(d) === 1 ? d : addDays(d, 1 - dow(d)); out.push({d: ymd(w0), allDay: true, days: 7, wk: weekType(w0), t: "Semaine " + weekType(w0), desc: `Semaine ${weekType(w0)} de ton planning · bloc ${mesoAt(w0).n}${mesoAt(w0).deload ? " (semaine allégée + tests)" : ""}.`}); }
     slotsOn(d).forEach(s => {
       if (s.t === "repos") return;
       const x = session(s.t, d, s.h), m = x.m;
-      out.push({d: ymd(d), h: s.h || "18:00", dur: slotDur(s), t: slotTitle(s, d), k: slotKey(s), love: s.t === "ensemble", sport: s.t !== "ensemble",
+      out.push({d: ymd(d), h: s.h || "18:00", dur: slotDur(s), t: slotTitle(s, d), k: slotKey(s), wk: weekType(d), love: s.t === "ensemble", sport: s.t !== "ensemble",
         desc: [`Bloc ${m.n}${m.deload ? " (semaine allégée + tests)" : ""} · semaine ${weekType(d)}`, x.lieu ? "Lieu : " + x.lieu : "", ...x.L.map(stripTags), "", "Détails et chrono : " + location.origin + location.pathname].filter((l, i) => l || i > 0).join("\n")});
     });
   }
@@ -3861,7 +3868,9 @@ $("top-back").addEventListener("click", () => show(prevView && prevView !== "reg
 /* ---- séances faites ---- */
 function saveFait(o){ o = JSON.parse(JSON.stringify(o || {})); S.fait = o; lsSet("phm-fait", o); if (FS) FS.setDoc(FS.doc(FS.db, "equipes", team, "reglages", "fait"), o).catch(writeErr); }
 const slotKey = s => s.t + "@" + (s.h || "");
-const slotTitle = (s, d) => (s.duo ? typeLabel("ensemble") + " · " : "") + ((d && s.t !== "ensemble" && session(s.t, d, s.h).titre) || typeLabel(s.t));
+// couleur d'une séance : sport semaine A (vert), sport semaine B (bleu), Kedi ♥ Rémy (rouge) — comme dans Google Agenda
+const evCat = (s, d) => s.t === "ensemble" ? "love" : s.t === "repos" ? "daily" : "w" + weekType(d);
+const slotTitle = (s, d) => ((d && s.t !== "ensemble" && session(s.t, d, s.h).titre) || typeLabel(s.t)) + (s.duo ? " · " + typeLabel("ensemble") : "");
 const isDone = (d, s) => !!((S.fait || {})[ymd(d)] || {})[slotKey(s)];
 // dépense estimée (MET × poids × durée ; cours longs avec pauses et technique → MET modérés) et ce qui est travaillé, par type de séance
 const WORK = {
@@ -4024,12 +4033,12 @@ function renderToday(){
   const st = weekStart(d), en = addDays(st, 6), curWk = ymd(st) === ymd(weekStart(now));
   const f = x => x.toLocaleDateString("fr-FR", {day: "numeric", month: "short"});
   $("weeknav").innerHTML = `<button type="button" class="wk-arrow" data-wknav="-1" aria-label="Semaine précédente">‹</button>
-    <div class="wk-lab"><b>${curWk ? "Cette semaine" : ymd(st) === ymd(addDays(weekStart(now), 7)) ? "Semaine prochaine" : "Semaine " + weekType(st)}</b><span>${st.getDate()}${st.getMonth() === en.getMonth() ? "" : " " + f(st).split(" ")[1]} – ${f(en)}${curWk ? "" : " · semaine " + weekType(st)}</span></div>
+    <div class="wk-lab"><b>${curWk ? "Cette semaine" : ymd(st) === ymd(addDays(weekStart(now), 7)) ? "Semaine prochaine" : "Semaine " + weekType(st)} <span class="wtag w${weekType(st)}">${weekType(st)}</span></b><span>${st.getDate()}${st.getMonth() === en.getMonth() ? "" : " " + f(st).split(" ")[1]} – ${f(en)} · semaine ${weekType(st)}</span></div>
     <button type="button" class="wk-arrow" data-wknav="1" aria-label="Semaine suivante">›</button>`
     + (isToday ? "" : `<button type="button" class="link wk-today" data-wknav="0">Revenir à aujourd'hui</button>`);
   $("daystrip").innerHTML = [0, 1, 2, 3, 4, 5, 6].map(i => {
     const day = addDays(st, i), sl = slotsOn(day).filter(s => s.t !== "repos"), tr = sl.filter(s => s.t !== "ensemble"), all = tr.length && tr.every(s => isDone(day, s));
-    return `<button type="button" class="day${ymd(day) === ymd(now) ? " is-today" : ""}${all ? " all-done" : ""}" role="tab" aria-selected="${ymd(day) === ymd(d)}" data-day="${ymd(day)}"><small>${DAYS[i + 1].slice(0, 3)}</small><b>${day.getDate()}</b><span class="dots">${sl.slice(0, 4).map(s => `<i class="${(TYPES[s.t] || {ic: "daily"}).ic}${isDone(day, s) ? " ok" : ""}"></i>`).join("")}</span></button>`;
+    return `<button type="button" class="day${ymd(day) === ymd(now) ? " is-today" : ""}${all ? " all-done" : ""}" role="tab" aria-selected="${ymd(day) === ymd(d)}" data-day="${ymd(day)}"><small>${DAYS[i + 1].slice(0, 3)}</small><b>${day.getDate()}</b><span class="dots">${sl.slice(0, 4).map(s => `<i class="${evCat(s, day)}${isDone(day, s) ? " ok" : ""}"></i>`).join("")}</span></button>`;
   }).join("");
   const title = isToday ? "Aujourd'hui" : d.toLocaleDateString("fr-FR", {weekday: "long", day: "numeric", month: "long"}).replace(/^./, c => c.toUpperCase());
   const head = `<div class="today-head"><h2>${title}</h2><span class="note">Semaine ${weekType(d)} · bloc ${m.n}${m.deload ? " · semaine allégée" : ""}</span></div>`;
@@ -4046,8 +4055,9 @@ function renderToday(){
     const rpeRow = done && s.t !== "ensemble" ? `<div class="rpe"><span class="note">Ressenti :</span>${["facile", "moyen", "dur"].map(v => `<button type="button" class="chip${rpe === v ? " on" : ""}" data-rpe="${dk}|${esc(slotKey(s))}|${v}">${v}</button>`).join("")}</div>` : "";
     const editBtn = `<div class="sess-tools"><button type="button" class="link sess-edit" data-edit="${dk}|${i}">Modifier</button><button type="button" class="link sess-del" data-sess-del="${dk}|${i}">Supprimer</button></div>`;
     const main = x.L[0] || "", more = x.L.slice(1);
-    return `<div class="sess${done ? " done" : ""}"><span class="ic ${T.ic}" style="position:relative">${ICONS[T.ic] || ICONS.daily}${s.duo ? `<em class="duo-badge">♥</em>` : ""}</span><div>
-      <h3>${esc(slotTitle(s, d))}</h3><div class="when">${s.h ? slotHours(s) : "Quand tu veux"}${x.lieu ? " · " + esc(x.lieu) : ""}</div>
+    const cat = s.t === "ensemble" ? "love" : s.t === "repos" ? "" : weekType(d);
+    return `<div class="sess${done ? " done" : ""}${cat ? " cat-" + cat : ""}"><span class="ic ${T.ic}" style="position:relative">${ICONS[T.ic] || ICONS.daily}${s.duo ? `<em class="duo-badge">♥</em>` : ""}</span><div>
+      <h3>${esc(slotTitle(s, d))}</h3><div class="when">${cat ? `<span class="wtag ${cat === "love" ? "love" : "w" + cat}">${cat === "love" ? "Kedi ♥ Rémy" : "Sport · semaine " + cat}</span> ` : ""}${s.h ? slotHours(s) : "Quand tu veux"}${x.lieu ? " · " + esc(x.lieu) : ""}</div>
       <p class="what">${main}</p>${s.t !== "ensemble" && s.t !== "repos" ? energyLine(sessEnergy(s, d)) : ""}${s.t !== "ensemble" && s.t !== "repos" && !done && PREP[s.t] ? `<p class="prep"><b>À prévoir :</b> ${x.titre && /Test|Simulation/.test(x.titre) ? "mange léger 2 à 3 h avant, échauffe-toi 15 min ; " : ""}${PREP[s.t]}.</p>` : ""}
       ${more.length ? `<details><summary>Détails</summary>${more.map(l => `<p>${l}</p>`).join("")}</details>` : ""}
       ${s.t === "repos" || s.t === "ensemble" ? "" : `<div class="acts">${a ? `<button type="button" class="btn" data-goto="${a.go}"${a.mode ? ` data-mode="${a.mode}"` : ""}${a.mes ? ` data-mes="${a.mes}"` : ""}>${a.l}</button>` : ""}<button type="button" class="ghost done-btn" data-done="${ymd(d)}|${esc(slotKey(s))}" aria-pressed="${done}">${done ? "Fait ✓" : "Fait"}</button></div>`}
@@ -4324,7 +4334,7 @@ function renderCal(){
     if (n > 1 && dow(d) === 1) h += wkCell(d);
     const love = I.sl.some(s => s.t === "ensemble" || s.duo);
     const tag = I.exam ? `<span class="tag j">J</span>` : I.conc.length ? `<span class="tag j">!</span>` : I.test ? `<span class="tag t">T</span>` : I.obj.length ? `<span class="tag o">◆</span>` : "";
-    h += `<button type="button" class="mcell ${I.m ? "b" + I.m.i : ""}${k < today ? " past" : ""}${k === today ? " today" : ""}${love ? " love" : ""}" data-cal="${k}" aria-selected="${calSel === k}" aria-label="${d.toLocaleDateString("fr-FR", {weekday: "long", day: "numeric", month: "long"})}${love ? ", " + typeLabel("ensemble") : ""}">${tag}${love ? `<span class="lv" aria-hidden="true">♥</span>` : ""}<span class="n">${n}</span><span class="pts">${I.sl.slice(0, 6).map(s => `<i class="${(TYPES[s.t] || {ic: "daily"}).ic}${s.t !== "ensemble" && isDone(d, s) ? " ok" : ""}"></i>`).join("")}</span></button>`;
+    h += `<button type="button" class="mcell ${I.m ? "b" + I.m.i : ""}${k < today ? " past" : ""}${k === today ? " today" : ""}${love ? " love" : ""}" data-cal="${k}" aria-selected="${calSel === k}" aria-label="${d.toLocaleDateString("fr-FR", {weekday: "long", day: "numeric", month: "long"})}${love ? ", " + typeLabel("ensemble") : ""}">${tag}${love ? `<span class="lv" aria-hidden="true">♥</span>` : ""}<span class="n">${n}</span><span class="pts">${I.sl.slice(0, 6).map(s => `<i class="${evCat(s, d)}${s.t !== "ensemble" && isDone(d, s) ? " ok" : ""}"></i>`).join("")}</span></button>`;
   }
   el.innerHTML = h;
   renderCalDay();
@@ -4338,14 +4348,14 @@ function renderCalDay(){
   }
   const d = parseDay(calSel), I = dayInfo(d);
   const head = `<div class="row between"><b style="font-family:var(--display);font-size:1.15rem;text-transform:capitalize">${d.toLocaleDateString("fr-FR", {weekday: "long", day: "numeric", month: "long"})}</b><span class="note">${I.m ? "Bloc " + I.m.n + (I.m.deload ? " · semaine allégée" : "") + " · semaine " + weekType(d) : ""}</span></div>`;
-  const items = I.sl.map(s => { const T = TYPES[s.t] || {ic: "daily"}, x = session(s.t, d, s.h); return `<div class="it"><i class="${T.ic}"></i><div><b>${s.h ? slotHours(s) + " · " : ""}${esc(slotTitle(s, d))}</b>${s.t !== "ensemble" && isDone(d, s) ? ` <span class="verdict ok">fait</span>` : ""}<div class="note">${stripTags(x.L[0] || "")}</div></div></div>`; }).join("");
+  const items = I.sl.map(s => { const x = session(s.t, d, s.h); return `<div class="it"><i class="${evCat(s, d)}"></i><div><b>${s.h ? slotHours(s) + " · " : ""}${esc(slotTitle(s, d))}</b>${s.t !== "ensemble" && isDone(d, s) ? ` <span class="verdict ok">fait</span>` : ""}<div class="note">${stripTags(x.L[0] || "")}</div></div></div>`; }).join("");
   const objs = I.obj.map(o => `<div class="it"><i style="background:var(--warn);border-radius:2px;transform:rotate(45deg)"></i><div><b>Échéance</b><div class="note">${esc(o.label)}${o.ok ? " · atteint" : ""}</div></div></div>`).join("");
   const concI = I.conc.map(c => `<div class="it"><i style="background:var(--cone)"></i><div><b>Concours</b><div class="note">${esc(c.t)}</div></div></div>`).join("");
   const exam = concI + (I.exam ? `<div class="it"><i style="background:var(--cone)"></i><div><b>Épreuves sportives</b><div class="note">Le grand jour ♥</div></div></div>` : "");
   el.innerHTML = `<div class="calday">${head}${items || (I.inRange ? `<p class="note">${planEmpty() ? (notLinked() ? "Ce téléphone n'est pas relié à votre espace : Réglages › Partage entre téléphones › « Coller et rejoindre »." : "Remplis ton planning pour voir tes séances.") : "Rien de prévu : repos."}</p>` : `<p class="note">En dehors du programme.</p>`)}${objs}${exam}
     ${I.inRange && !planEmpty() ? `<button type="button" class="ghost small" data-open-day="${calSel}" style="align-self:flex-start">Ouvrir ce jour dans Aujourd'hui</button>` : ""}</div>` + weekList(d);
 }
-// la semaine en liste, comme un agenda : orange = sport, rose = moments à deux
+// la semaine en liste, comme un agenda : vert = sport semaine A, bleu = sport semaine B, rouge = Kedi ♥ Rémy
 function weekList(base){
   if (planEmpty()) return "";
   const st = weekStart(base), en = addDays(st, 6), today = ymd(new Date()), sel = calSel;
@@ -4357,12 +4367,12 @@ function weekList(base){
     const evs = sl.map(s => {
       const love = s.t === "ensemble", x = session(s.t, d, s.h);
       const name = love ? (stripTags(x.L[0] || "").split(" · ")[0] || typeLabel("ensemble")) : ((s.t !== "ensemble" && x.titre) || typeLabel(s.t));
-      return `<span class="ev ${love ? "love" : "sport"}">${s.h ? `<em>${slotHours(s)}</em>` : ""}${love || s.duo ? "♥ " : ""}${esc(name)}</span>`;
+      return `<span class="ev ${love ? "love" : "sport w" + weekType(d)}">${s.h ? `<em>${slotHours(s)}</em>` : ""}${love || s.duo ? "♥ " : ""}${esc(name)}</span>`;
     }).join("");
     return `<button type="button" class="wd${k === today ? " today" : ""}${k === sel ? " sel" : ""}" data-cal="${k}"><span class="wd-h"><b>${DAYS[dow(d)].slice(0, 3)}</b><span>${d.getDate()}</span></span><span class="wd-l">${evs || `<span class="note">${inR ? "Repos" : "—"}</span>`}</span></button>`;
   }).join("");
   return `<div class="weeklist"><div class="wl-h"><button type="button" class="wk-arrow" data-cal="${ymd(addDays(st, -7))}" aria-label="Semaine précédente">‹</button><div class="wl-t"><b>Semaine ${weekType(st)}</b><span class="note">${f(st)} – ${f(en)}</span></div><button type="button" class="wk-arrow" data-cal="${ymd(addDays(st, 7))}" aria-label="Semaine suivante">›</button></div>${rows}
-    <div class="wl-leg"><span class="ev sport">Sport</span><span class="ev love">Moments à deux</span><span class="note">♥ = ensemble</span></div></div>`;
+    <div class="wl-leg"><span class="ev sport wA">Sport semaine A</span><span class="ev sport wB">Sport semaine B</span><span class="ev love">Kedi ♥ Rémy</span></div></div>`;
 }
 $("cal-prev").addEventListener("click", () => { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() - 1, 1, 12); renderCal(); });
 $("cal-next").addEventListener("click", () => { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + 1, 1, 12); renderCal(); });
