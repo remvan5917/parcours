@@ -986,6 +986,17 @@ nav.tabs.dock .dock-orb{background:none!important;box-shadow:none!important;padd
 .atel #atel-go.on{background:var(--warn)}
 .atel-t{display:inline-block;font-variant-numeric:tabular-nums;background:var(--floor);border-radius:8px;padding:2px 7px;margin:2px}
 .atel-t.best{background:var(--ok-soft,#E3F4EA);color:var(--ok,#1E7A46);font-weight:700}
+.co-past{margin:0;font-size:.9rem;color:var(--muted);background:var(--floor);border-radius:12px;padding:10px 12px}.co-past b{color:var(--ink)}
+.co-imp{position:fixed;inset:0;z-index:112;background:var(--ground);overflow-y:auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom))}
+.co-imp-in{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.co-imp-l{display:flex;flex-direction:column;gap:10px}
+.co-imp-r{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px}
+.co-imp-r.off{opacity:.45}
+.co-imp-r img{width:96px;aspect-ratio:3/4;object-fit:cover;border-radius:10px}
+.co-imp-r>div{display:flex;flex-direction:column;gap:8px;min-width:0}
+.co-imp-r input[type=date]{font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--floor);color:var(--ink)}
+.co-imp-r .link{align-self:flex-start;font-size:.85rem}
+.co-imp-b{display:grid;grid-template-columns:1fr 2fr;gap:10px;position:sticky;bottom:0;padding:10px 0;background:var(--ground)}
 /* séance guidée */
 .guide-ov{position:fixed;inset:0;z-index:118;background:radial-gradient(120% 70% at 50% 18%,#17251e 0%,#0B0A10 65%);color:#F4EDE4;display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));overflow:hidden}
 .gd-top{display:flex;align-items:center;gap:12px}.gd-top span{font-size:.85rem;color:#A39DAE;flex:1;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1593,7 +1604,8 @@ body.ov-open nav.tabs{display:none}
   <div id="co-hero"></div>
   <div class="panel">
     <h3>Noter mes mesures</h3>
-    <p class="note">Une fois par semaine suffit, le même jour, le matin. Remplis seulement ce que tu veux : le poids seul, c'est déjà bien. Tu peux compléter la même journée plus tard.</p>
+    <p class="note">Une fois par semaine suffit, le même jour, le matin. Remplis seulement ce que tu veux : le poids seul, c'est déjà bien.</p>
+    <p class="co-past"><b>Des mesures déjà prises avant ?</b> Change la date ci-dessous, note-les et enregistre. Recommence pour chaque date : tout se range dans ta courbe.</p>
     <form id="co-form" class="co-form"></form>
   </div>
   <div class="panel" id="co-ph"></div>
@@ -1688,6 +1700,8 @@ body.ov-open nav.tabs{display:none}
   <input type="file" id="cam-file" accept="image/*" capture="environment" hidden>
 </div>
 <div id="co-view" class="co-view" hidden></div>
+<input type="file" id="co-import-f" accept="image/*" multiple hidden>
+<div id="co-imp" class="co-imp" hidden></div>
 <div id="film-ov" class="film-ov" hidden>
   <div class="film-bars" id="film-bars"></div>
   <div class="film-stage" id="film-stage"></div>
@@ -4953,6 +4967,7 @@ function renderCorps(){
   const A = coCmp && PH.list.find(p => p.id === coCmp.a), B = coCmp && PH.list.find(p => p.id === coCmp.b);
   $("co-ph").innerHTML = `<div class="row between"><h3>Tes photos</h3><span class="note co-priv">Restent sur ce téléphone</span></div>
     <button type="button" class="btn co-shoot" data-cam-open="">${nPh ? "Faire mes photos du jour (3 poses)" : "Faire mes premières photos (3 poses)"}</button>
+    <button type="button" class="ghost co-shoot" id="co-import">Ajouter des photos déjà prises</button>
     <p class="note">Athéna te guide pose par pose, avec un minuteur pour poser le téléphone et le calque de ta photo d'avant pour te placer pareil. Toujours au même endroit, même lumière, même tenue : la comparaison sera juste.</p>
     <div class="seg" role="group" aria-label="Pose">${POSES.map(p => `<button type="button" data-copose="${p.k}" aria-pressed="${p.k === coPose}">${p.l.replace("De ", "")} <small>${phPose(p.k).length}</small></button>`).join("")}</div>
     ${poseList.length >= 2 ? `<div class="co-cmp" id="co-cmp"><img src="${phUrl(A)}" alt="Avant"><div class="co-cmp-b" id="co-cmp-b"><img src="${phUrl(B)}" alt="Après"></div><div class="co-cmp-h" id="co-cmp-h"><span></span></div><b class="co-cmp-l">${dLong(A.day)}</b><b class="co-cmp-r">${dLong(B.day)}</b></div>
@@ -5631,6 +5646,68 @@ document.addEventListener("click", e => {
   S.atel.push({at: Date.now(), k, ms}); atelSave(); atelRender();
   try { tone(rec ? 1760 : 880, 0.18, LL.ctx.currentTime); } catch(err){}
   if (rec && voixOn()) say(`Record sur cet atelier : ${fr((ms / 1000).toFixed(1))} secondes.`);
+});
+
+/* ---- photos déjà prises : import depuis la galerie, avec leur date et leur pose ---- */
+// date de prise de vue lue dans la photo (EXIF DateTimeOriginal) ; sinon la date du fichier
+async function exifDay(file){
+  try {
+    const b = new DataView(await file.slice(0, 196608).arrayBuffer());
+    if (b.getUint16(0) !== 0xFFD8) return null;
+    let o = 2;
+    while (o + 4 < b.byteLength){
+      const mk = b.getUint16(o), len = b.getUint16(o + 2);
+      if (mk === 0xFFE1 && b.getUint32(o + 4) === 0x45786966){
+        const t = o + 10, le = b.getUint16(t) === 0x4949, u16 = x => b.getUint16(x, le), u32 = x => b.getUint32(x, le);
+        const ifd = (start, want) => { const n = u16(start); for (let i = 0; i < n; i++){ const e = start + 2 + i * 12; if (u16(e) === want) return e; } return null; };
+        const ex = ifd(t + u32(t + 4), 0x8769); if (ex == null) return null;
+        const dt = ifd(t + u32(ex + 8), 0x9003) ?? ifd(t + u32(ex + 8), 0x9004); if (dt == null) return null;
+        let str = ""; const off = t + u32(dt + 8); for (let i = 0; i < 10; i++) str += String.fromCharCode(b.getUint8(off + i));
+        const m = str.match(/^(\d{4}):(\d{2}):(\d{2})$/); return m ? `${m[1]}-${m[2]}-${m[3]}` : null;
+      }
+      if ((mk & 0xFF00) !== 0xFF00) break; o += 2 + len;
+    }
+  } catch(e){}
+  return null;
+}
+const IMP = {items: []};
+async function impOpen(files){
+  const ov = $("co-imp"); ov.hidden = false; document.body.classList.add("ov-open");
+  ov.innerHTML = `<div class="co-imp-in"><h2>Préparation des photos…</h2></div>`;
+  IMP.items = [];
+  for (const f of files){
+    try {
+      const day = (await exifDay(f)) || ymd(new Date(f.lastModified || Date.now())), blob = await fileToJpeg(f);
+      IMP.items.push({blob, day: day > ymd(new Date()) ? ymd(new Date()) : day, pose: POSES[IMP.items.length % 3].k, url: URL.createObjectURL(blob), keep: true});
+    } catch(e){ IMP.items.push({err: f.name}); }
+  }
+  impDraw();
+}
+function impDraw(){
+  const ok = IMP.items.filter(x => !x.err), bad = IMP.items.filter(x => x.err);
+  $("co-imp").innerHTML = `<div class="co-imp-in"><h2>${ok.length} photo${ok.length > 1 ? "s" : ""} à ranger</h2>
+    <p class="note">Vérifie la date et la pose de chacune. La date vient de la photo quand c'est possible.</p>
+    ${bad.length ? `<p class="note">${bad.length} photo${bad.length > 1 ? "s" : ""} illisible${bad.length > 1 ? "s" : ""} ici : dans Réglages iPhone › Appareil photo › Formats, choisis « Le plus compatible », ou fais une capture d'écran de la photo.</p>` : ""}
+    <div class="co-imp-l">${IMP.items.map((x, i) => x.err ? "" : `<div class="co-imp-r${x.keep ? "" : " off"}"><img src="${x.url}" alt=""><div><input type="date" value="${x.day}" max="${ymd(new Date())}" data-imp-day="${i}" aria-label="Date de la photo"><div class="seg">${POSES.map(p => `<button type="button" data-imp-pose="${i}|${p.k}" aria-pressed="${x.pose === p.k}">${p.l.replace("De ", "")}</button>`).join("")}</div><button type="button" class="link" data-imp-keep="${i}">${x.keep ? "Ne pas l'ajouter" : "L'ajouter quand même"}</button></div></div>`).join("")}</div>
+    <div class="co-imp-b"><button type="button" class="ghost" id="co-imp-x">Annuler</button><button type="button" class="btn" id="co-imp-ok">Ranger ${ok.filter(x => x.keep).length} photo${ok.filter(x => x.keep).length > 1 ? "s" : ""}</button></div></div>`;
+}
+function impClose(){ IMP.items.forEach(x => x.url && URL.revokeObjectURL(x.url)); IMP.items = []; $("co-imp").hidden = true; document.body.classList.remove("ov-open"); }
+document.addEventListener("change", e => {
+  if (e.target.id === "co-import-f"){ const f = [...(e.target.files || [])]; e.target.value = ""; if (f.length) impOpen(f.slice(0, 30)); }
+  else if (e.target.dataset && e.target.dataset.impDay != null){ const x = IMP.items[Number(e.target.dataset.impDay)]; if (x && /^\d{4}-\d{2}-\d{2}$/.test(e.target.value)) x.day = e.target.value; }
+});
+document.addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.id === "co-import") $("co-import-f").click();
+  else if (b.dataset.impPose){ const [i, k] = b.dataset.impPose.split("|"); IMP.items[Number(i)].pose = k; impDraw(); }
+  else if (b.dataset.impKeep){ const x = IMP.items[Number(b.dataset.impKeep)]; x.keep = !x.keep; impDraw(); }
+  else if (b.id === "co-imp-x") impClose();
+  else if (b.id === "co-imp-ok"){
+    b.disabled = true; let n = 0;
+    for (const x of IMP.items) if (!x.err && x.keep){ await phSave(x.pose, x.blob, x.day); n++; }
+    impClose(); coCmp = null; renderCorps();
+    if (voixOn() && n) say(`${n} photo${n > 1 ? "s" : ""} rangée${n > 1 ? "s" : ""}. Elles restent sur ton téléphone.`);
+  }
 });
 
 function renderAll(){ renderAthena(); renderLove(); renderHome(); renderPlanAll(); renderHello(); renderTiles(); renderSetup(); renderSplits(); renderRecos(); renderWeek(); renderMesures(); renderNuHome(); renderPoint(); if (!$("v-nutrition").hidden) renderNutrition(); if (!$("v-progres").hidden) renderProg(); if (!$("v-corps").hidden) renderCorps(); renderTrophees(); }
