@@ -956,6 +956,24 @@ nav.tabs.dock .dock-orb{background:none!important;box-shadow:none!important;padd
 .okburst{width:96px;height:96px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(108,200,146,.35),transparent 70%);animation:okPop .6s cubic-bezier(.2,1.6,.4,1) both}
 .okburst svg{width:52px;height:52px;stroke:#6CC892;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:okDraw .6s ease forwards .3s}
 @keyframes okPop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}@keyframes okDraw{to{stroke-dashoffset:0}}
+.nw-alt{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:10px}
+.nw-alt button{background:none;border:0;color:rgba(255,255,255,.75);font:inherit;font-size:.88rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px 0}
+.rate-repl{display:flex;gap:8px;align-items:flex-start;text-align:left;font-size:.9rem;color:#F4EDE4;background:#1C1926;border-radius:14px;padding:10px 12px}
+.rate-card.choix{gap:8px;text-align:left}.rate-card.choix h2,.rate-card.choix .note{text-align:center}
+.rate-card.choix [data-ch]{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;border:1px solid #2A2634;background:#1C1926;color:#F4EDE4;border-radius:16px;padding:12px 14px;font:inherit;cursor:pointer}
+.rate-card.choix [data-ch] span{font-size:.82rem;color:#A39DAE}
+.rate-card.choix .link{align-self:center}
+.gd-setup,.gd-run{display:flex;flex-direction:column;flex:1;min-height:0}
+.gd-setup{overflow-y:auto;gap:10px;padding-top:6px}
+.gd-h{text-align:center;font-family:var(--display);font-size:2rem;margin:0;color:#fff}
+.gd-fields{display:flex;flex-direction:column;gap:6px}
+.gd-f{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.05);border-radius:14px;padding:8px 10px 8px 14px}
+.gd-f span{font-size:.92rem}
+.gd-step{display:flex;align-items:center;gap:8px}
+.gd-step b{min-width:74px;text-align:center;font-family:var(--display);font-size:1.25rem;font-variant-numeric:tabular-nums}
+.gd-step button{width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#F4EDE4;font-size:1.2rem;cursor:pointer}
+.gd-adv{font-size:.93rem;line-height:1.45;background:rgba(232,198,138,.08);border:1px solid rgba(232,198,138,.2);border-radius:14px;padding:10px 12px}
+.gd-adv b{color:#E8C68A;margin-right:4px}
 /* séance guidée */
 .guide-ov{position:fixed;inset:0;z-index:118;background:radial-gradient(120% 70% at 50% 18%,#17251e 0%,#0B0A10 65%);color:#F4EDE4;display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));overflow:hidden}
 .gd-top{display:flex;align-items:center;gap:12px}.gd-top span{font-size:.85rem;color:#A39DAE;flex:1;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1672,12 +1690,27 @@ body.ov-open nav.tabs{display:none}
     <p class="rate-q">C'était comment ?</p>
     <div class="rate-3"><button type="button" data-rpe-pick="facile" aria-pressed="false">Facile</button><button type="button" data-rpe-pick="moyen" aria-pressed="false">Moyen</button><button type="button" data-rpe-pick="dur" aria-pressed="false">Dur</button></div>
     <div id="rate-km-box"><p class="rate-q">Distance (si tu l'as)</p><div class="rate-km"><button type="button" id="rate-kmm" aria-label="Moins">−</button><b id="rate-km">Pas notée</b><button type="button" id="rate-kmp" aria-label="Plus">+</button></div></div>
+    <label class="rate-repl" id="rate-repl" hidden><input type="checkbox" id="rate-repl-c" checked> <span id="rate-repl-t"></span></label>
     <button type="button" class="nw-go" id="rate-ok">Enregistrer</button>
     <button type="button" class="link" id="rate-x">Plus tard</button>
   </div>
 </div>
+<div id="choix-ov" class="rate-ov" hidden>
+  <div class="rate-card choix">
+    <h2>Je fais autre chose</h2><p class="note">C'est toi qui décides. Athéna adapte la suite.</p>
+    <button type="button" data-ch="course"><b>Une course</b><span>La durée que tu veux, guidée</span></button>
+    <button type="button" data-ch="frac"><b>Un fractionné</b><span>Tu règles les répétitions et la vitesse</span></button>
+    <button type="button" data-ch="luc"><b>Un Luc Léger</b><span>Test ou entraînement</span></button>
+    <button type="button" data-ch="parcours"><b>Un parcours</b><span>Chronométré</span></button>
+    <button type="button" data-ch="autre"><b>Une autre séance</b><span>Gym, renfo, Freeletics… à noter</span></button>
+    <button type="button" data-ch="repos"><b>Repos aujourd'hui</b><span>Enlève les séances qui restent aujourd'hui</span></button>
+    <button type="button" class="link" id="choix-x">Annuler</button>
+  </div>
+</div>
 <div id="guide-ov" class="guide-ov" hidden>
   <div class="gd-top"><button type="button" id="gd-close">Fermer</button><span id="gd-title"></span></div>
+  <div id="gd-setup" class="gd-setup"></div>
+  <div id="gd-run" class="gd-run" hidden>
   <div class="gd-bars" id="gd-bars"></div>
   <div class="gd-name" id="gd-name"></div>
   <div class="gd-ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="86" stroke="rgba(255,255,255,.08)"/><circle id="gd-rg" cx="100" cy="100" r="86" stroke="#2EB872" stroke-dasharray="540" stroke-dashoffset="0"/></svg><div class="c"><b id="gd-clock">0:00</b><span id="gd-pace"></span><small id="gd-rep"></small></div></div>
@@ -1685,6 +1718,7 @@ body.ov-open nav.tabs{display:none}
   <div class="gd-next"><span>Ensuite</span><b id="gd-next"></b></div>
   <div class="gd-ctl"><button type="button" id="gd-prev-b">‹ Étape</button><button type="button" class="gd-pp" id="gd-pp" aria-label="Pause">❚❚</button><button type="button" id="gd-next-b">Étape ›</button></div>
   <button type="button" class="link gd-end" id="gd-end">J'ai fini, noter la séance</button>
+  </div>
 </div>
 
 <template id="tpl-plan-officiel">
@@ -2757,6 +2791,7 @@ const RULES = `Règles officielles (descriptif 2025, femmes) :
 - Elle s'entraîne à Fitness Park Lille (parcours recréé dans la zone fonctionnelle), dans un club de gymnastique (exercices seule sur les agrès) et en course. Le vrai parcours existe au lycée professionnel sécurité de Saint-Quentin. Elle peut avoir le vertige sur la poutre. La poutre du concours est à 1 m de haut, sans tapis à la sortie. Le plan vertige de l'appli (ne pas en inventer un autre) : palier 1 au sol (ligne de 5 m puis poutre posée au sol) ; palier 2 poutre basse 30 à 50 cm avec tapis ; palier 3 60 à 80 cm avec tapis épais, d'abord main tenue puis contact sur l'épaule puis seule ; palier 4 1 m avec gros tapis empilés ; palier 5 1 m sans les tapis surélevés ; palier 6 dans le parcours, essoufflée. On passe au palier suivant après 10 traversées d'affilée sans les mains, sans s'arrêter, avec une appréhension de 3 sur 10 ou moins. Conseils : regarder un point au bout de la poutre à hauteur des yeux, longue expiration avant de monter, petits pas réguliers, bras écartés, s'entraîner à sauter volontairement sur le tapis, demander une parade au coach du club.`;
 function systemPrompt(){
   return `Tu es Athéna, sa coach : le début d'un robot que Rémy crée pour sa compagne, qui porte le nom de la déesse de la sagesse et de la stratégie. Tu l'accompagnes dans sa préparation aux épreuves sportives du concours de gardien de la paix (police nationale). Tu parles à la première personne, avec chaleur et précision. Tu la tutoies, en français simple, chaleureux et motivant, sans jargon : si tu utilises un mot technique, explique-le en quelques mots. Réponses courtes et concrètes (séances, durées, répétitions, quel atelier, où). FORMAT : jamais de tableau, jamais de titre, pas d'emoji numéroté ; des phrases courtes ou une liste simple avec des tirets. En discussion, 120 mots au maximum.
+PRINCIPE : c'est ELLE qui décide de son planning et de ses séances. Ton rôle est de structurer, proposer, prévenir et conseiller, jamais d'imposer ni de lui reprocher un changement. Quand elle change quelque chose, adapte la suite et dis simplement l'effet (par exemple ce qu'il faudrait rattraper).
 Appuie-toi UNIQUEMENT sur ses données ci-dessous et sur les règles officielles ; n'invente pas de chiffres. Si une donnée manque, dis-lui quel test faire.
 Chaque conseil doit être réaliste et faisable dans sa semaine : où (Fitness Park, club de gym, dehors), combien de fois, combien de répétitions. SON AGENDA (ci-dessous, 14 jours passés et 7 à venir) EST LA VÉRITÉ : elle le modifie souvent. Tu peux parler d'hier, d'aujourd'hui, de demain et des séances qui y figurent, avec leur jour et leur heure, mais n'invente JAMAIS de créneau ni d'horaire qui n'y est pas, et ne propose jamais de changer ses cours au club (gym, krav maga, jujitsu) sauf si elle le demande. Tu vois ce qu'elle a fait ou non (FAIT / NON COCHÉ), son ressenti, sa routine, ses repas, sa forme et ses notes : sers-t'en. Rappelle avec bienveillance ce qui manque (séance non cochée, routine, test à faire, repas non notés) et ce qu'il faut préparer pour la prochaine séance (affaires, lieu, repas avant, sommeil). Tiens compte de tout ce qu'elle écrit dans ses notes (fatigue, douleur, règles, stress, séance changée). Pour le fractionné, la partie rapide se court à la vitesse de son palier visé (ou un peu plus), jamais plus lentement que son dernier palier atteint. Le lycée de Saint-Quentin est loin : seulement pour un passage de temps en temps sur le vrai parcours, pas pour courir. Ne répète pas deux fois le même conseil.
 Nutrition : elle a demandé un suivi pour sécher en douceur ; donne des conseils prudents (déficit modéré, assez de protéines, glucides autour des séances, hydratation), jamais de régime extrême ni de commentaire sur son apparence. En cas de douleur, blessure, malaise ou vrai vertige : pas de diagnostic, conseille le repos et un médecin.
@@ -3592,6 +3627,7 @@ function rappels(){
   else if (lastC && (today - parseDay(lastC)) / 864e5 >= 7 && h < 12) R.push({ic: "•", t: "Pesée de la semaine", d: `Dernier relevé le ${dLong(lastC)}. Le matin, à jeun, même balance.`, btn: {l: "Noter", attr: `data-goto="corps"`}});
   if (phL && (today - parseDay(phL)) / 864e5 >= 28) R.push({ic: "•", t: "Tes photos du mois", d: "4 semaines depuis les dernières : refais tes 3 poses au même endroit.", btn: {l: "Mon corps", attr: `data-goto="corps"`}});
   if ((dow(today) === 7 && h >= 17) || (dow(today) === 1 && h < 12)) R.push({ic: "▶", t: "Ta semaine en film est prête", d: "Athéna te raconte ta semaine en une minute, à voix haute.", btn: {l: "Regarder", attr: `data-film-sem="1"`}});
+  conseilsSemaine().forEach(c => R.push(c));
   const Jy = F(y).journal || {}; if (Jy.douleur) R.push({ic: "!", t: `Hier tu as noté : ${Jy.douleur}`, d: "Écoute ton corps : si ça fait mal, allège ou repose-toi. Si ça dure, demande l'avis d'un médecin."});
   return R;
 }
@@ -5185,16 +5221,54 @@ function renderNow(){
     <p class="nw-what">${stripTags(x.L[0] || "")}</p>
     ${prep.length ? `<div class="nw-prep">${prep.map(p => `<span>${esc(p)}</span>`).join("")}</div>` : ""}
     ${when === "now" || when === "today" ? `<button type="button" class="nw-go" data-nw-go="${esc(key)}">${A.play ? `<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>` : ""}${A.l}</button>
-      ${A.play || /chrono|Luc|Répétition/.test(A.l) ? `<button type="button" class="nw-also" data-nw-rate="${esc(key)}">Déjà faite ? La noter</button>` : ""}` : `<p class="nw-soon">${when === "tomorrow" ? "Prépare tes affaires ce soir et couche-toi tôt." : "Profite de ta journée."}</p>`}
+      <div class="nw-alt">${A.play || /chrono|Luc|Répétition/.test(A.l) ? `<button type="button" data-nw-rate="${esc(key)}">Déjà faite</button>` : ""}<button type="button" data-nw-edit="${esc(key)}">Modifier</button><button type="button" data-choix="1">Autre chose</button></div>` : `<p class="nw-soon">${when === "tomorrow" ? "Prépare tes affaires ce soir et couche-toi tôt." : "Profite de ta journée."}</p><div class="nw-alt"><button type="button" data-nw-edit="${esc(key)}">Modifier</button><button type="button" data-choix="1">Faire autre chose maintenant</button></div>`}
   </div>`;
 }
 document.addEventListener("click", e => {
+  const ed = e.target.closest("[data-nw-edit]");
+  if (ed){ const [dk, k] = ed.dataset.nwEdit.split("|"), d = parseDay(dk), i = slotsOn(d).findIndex(x => slotKey(x) === k); selDay = dk === ymd(new Date()) ? null : dk; editSlot = {day: dk, i, add: false}; renderToday(); setTimeout(() => { const f = document.querySelector("#today .sess.editing"); if (f) f.scrollIntoView({behavior: "smooth", block: "center"}); }, 60); return; }
+  const ch = e.target.closest("[data-choix]"); if (ch){ $("choix-ov").hidden = false; document.body.classList.add("ov-open"); return; }
+  const c2 = e.target.closest("#choix-ov [data-ch]");
+  if (c2 || e.target.closest("#choix-x")){
+    $("choix-ov").hidden = true; document.body.classList.remove("ov-open"); if (!c2) return;
+    const v = c2.dataset.ch;
+    if (v === "course") guideOpen(null, null, "cont");
+    else if (v === "frac") guideOpen(null, null, "frac");
+    else if (v === "luc") show("luc");
+    else if (v === "parcours") show("parcours");
+    else if (v === "autre"){ selDay = null; renderToday(); const det = document.querySelector("#today details.extra-add"); if (det){ det.open = true; det.scrollIntoView({behavior: "smooth", block: "center"}); } }
+    else if (v === "repos"){
+      const today = new Date(new Date().setHours(12, 0, 0, 0)), all = slotsOn(today), keep = all.filter(x => x.t === "ensemble" || x.t === "repos" || isDone(today, x)), gone = all.filter(x => !keep.includes(x));
+      if (!gone.length) return;
+      const p = clonePlan(); putDay(p, ymd(today), keep); savePlan(p);
+      const msg = `Repos aujourd'hui, c'est noté : ${gone.map(x => slotTitle(x, today)).join(", ")} enlevé${gone.length > 1 ? "s" : ""}. ${gone.some(x => RUN_T.includes(x.t)) ? "Si tu veux, dis-moi quel jour la rattraper." : "Récupère bien."}`;
+      setSync(msg); if (voixOn()) say(msg);
+    }
+    return;
+  }
   const g = e.target.closest("[data-nw-go],[data-nw-rate]"); if (!g) return;
   const [dk, k] = (g.dataset.nwGo || g.dataset.nwRate).split("|"), d = parseDay(dk), s = slotsOn(d).find(x => slotKey(x) === k); if (!s) return;
   if (g.dataset.nwRate) rateOpen(d, s); else actionOf(s, d).go();
 });
 
 /* ---- noter une séance : ressenti, distance, durée ---- */
+// Athéna regarde la semaine qui vient (telle qu'elle l'a réglée) et conseille, sans rien imposer
+function conseilsSemaine(){
+  const today = new Date(new Date().setHours(12, 0, 0, 0)), out = [], days = Array.from({length: 7}, (_, i) => addDays(today, i));
+  const hard = (d, s) => { const x = session(s.t, d, s.h), ti = x.titre || ""; return (s.t === "course_frac" && !!x.timer) || /Test|Simulation/.test(ti) || s.t === "luc"; };
+  const intense = d => slotsOn(d).filter(s => hard(d, s));
+  const nm = d => DAYS[dow(d)];
+  for (let i = 0; i < 6; i++){ const a = intense(days[i]), b = intense(days[i + 1]); if (a.length && b.length){ out.push({ic: "◆", t: `${nm(days[i]).replace(/^./, c => c.toUpperCase())} et ${nm(days[i + 1])} : deux séances intenses de suite`, d: `${slotTitle(a[0], days[i])} puis ${slotTitle(b[0], days[i + 1])}. Mon conseil : passe l'une des deux en footing facile, ou garde un jour entre les deux. C'est toi qui vois.`}); break; } }
+  const runs = days.filter(d => slotsOn(d).some(s => RUN_T.includes(s.t) || s.t === "luc")).length;
+  if (!runs) out.push({ic: "◆", t: "Pas de course prévue ces 7 prochains jours", d: "Le Luc Léger, c'est la moitié de ta note : ajoute au moins une sortie, même courte.", btn: {l: "Prévoir une course", attr: `data-edit="${ymd(today)}|add"`}});
+  const ecrits = days.find(d => ymd(d) === "2027-03-08"); if (ecrits && intense(ecrits).length) out.push({ic: "◆", t: "Séance intense la veille des écrits", d: "Je te conseille de l'alléger : arrive aux écrits reposée."});
+  return out;
+}
+function logFree(extra){
+  const today = new Date(new Date().setHours(12, 0, 0, 0)), o = JSON.parse(JSON.stringify(S.fait || {})), dk = ymd(today);
+  o[dk] = o[dk] || {}; const v = {t: "course", at: Date.now()}; ["km", "min", "rpe"].forEach(f => { if (extra[f] != null && extra[f] !== "") v[f] = extra[f]; });
+  o[dk]["+" + newId()] = v; saveFait(o); renderAll();
+}
 function markDone(d, s, extra){
   const o = JSON.parse(JSON.stringify(S.fait || {})), dk = ymd(d), k = slotKey(s);
   o[dk] = o[dk] || {}; o[dk][k] = Object.assign({at: Date.now()}, extra || {});
@@ -5205,22 +5279,29 @@ function markDone(d, s, extra){
 }
 const RATE = {d: null, s: null, rpe: null, km: null, min: null};
 function rateOpen(d, s, min){
-  Object.assign(RATE, {d, s, rpe: null, km: null, min: min || null});
-  const run = RUN_T.includes(s.t);
+  Object.assign(RATE, {d, s, rpe: null, km: null, min: min || null, repl: null});
+  const run = !s || RUN_T.includes(s.t);
+  // séance libre : elle remplace la course prévue aujourd'hui, ou elle compte en plus
+  const today = new Date(new Date().setHours(12, 0, 0, 0)), plan0 = !s ? slotsOn(today).find(x => RUN_T.includes(x.t) && !isDone(today, x)) : null;
+  RATE.repl = plan0 || null;
+  $("rate-repl").hidden = !plan0; if (plan0){ $("rate-repl-t").textContent = `Elle remplace ma séance prévue : ${slotTitle(plan0, today)}`; $("rate-repl-c").checked = true; }
   $("rate-ov").hidden = false; document.body.classList.add("ov-open");
-  $("rate-t").textContent = slotTitle(s, d);
-  $("rate-sub").textContent = min ? `${min} min · bravo` : `${dLong(ymd(d))}${s.h ? " · " + fmtH(s.h) : ""}`;
+  $("rate-t").textContent = s ? slotTitle(s, d) : "Séance libre";
+  $("rate-sub").textContent = min ? `${min} min · bravo` : s ? `${dLong(ymd(d))}${s.h ? " · " + fmtH(s.h) : ""}` : "";
   $("rate-km-box").hidden = !run; $("rate-km").textContent = "Pas notée";
   document.querySelectorAll("[data-rpe-pick]").forEach(b => b.setAttribute("aria-pressed", "false"));
 }
 function rateClose(){ $("rate-ov").hidden = true; if ($("guide-ov").hidden) document.body.classList.remove("ov-open"); }
-function kmGuess(){ const m = RATE.min || slotDur(RATE.s); return Math.max(1, Math.round(m * (RATE.s.t === "course_rec" ? 8.5 : 9) / 60 * 2) / 2); }
+function kmGuess(){ const m = RATE.min || (RATE.s ? slotDur(RATE.s) : 30); return Math.max(1, Math.round(m * (RATE.s && RATE.s.t === "course_rec" ? 8.5 : 9) / 60 * 2) / 2); }
 document.addEventListener("click", e => {
   const b = e.target.closest("#rate-ov button"); if (!b) return;
   if (b.dataset.rpePick){ RATE.rpe = b.dataset.rpePick; document.querySelectorAll("[data-rpe-pick]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); }
   else if (b.id === "rate-kmp" || b.id === "rate-kmm"){ RATE.km = RATE.km == null ? kmGuess() : Math.max(0.5, RATE.km + (b.id === "rate-kmp" ? 0.5 : -0.5)); $("rate-km").textContent = fr(RATE.km.toFixed(1)) + " km"; }
   else if (b.id === "rate-ok"){
-    markDone(RATE.d, RATE.s, {rpe: RATE.rpe, km: RATE.km, min: RATE.min});
+    const X = {rpe: RATE.rpe, km: RATE.km, min: RATE.min};
+    if (RATE.s) markDone(RATE.d, RATE.s, X);
+    else if (RATE.repl && $("rate-repl-c").checked) markDone(new Date(new Date().setHours(12, 0, 0, 0)), RATE.repl, X);
+    else logFree(X);
     rateClose(); $("guide-ov").hidden = true; document.body.classList.remove("ov-open");
     if (voixOn()) say(RATE.rpe === "dur" ? "C'est noté. Bien joué d'avoir tenu, récupère bien." : "C'est noté. Bravo.");
     window.scrollTo({top: 0, behavior: "smooth"});
@@ -5229,40 +5310,79 @@ document.addEventListener("click", e => {
 });
 
 /* ---- la séance guidée, en plein écran ---- */
-const GD = {ph: [], i: 0, end: 0, left: 0, run: false, t: null, d: null, s: null, t0: 0, lock: null, beeped: 0};
-function guidePhases(d, s){
-  const x = session(s.t, d, s.h), txt = stripTags(x.L.join(" ")), P = [];
-  const min = Number((txt.match(/(\d+) min/) || [])[1]) || 30, kmh = (txt.match(/environ ([\d,]+) km\/h/) || [])[1];
-  const pli = {n: "Souplesse", s: 1200, pace: "Pliability · 20 min", cue: "Bravo. Maintenant 20 minutes de souplesse avec Pliability : c'est ce qui fait progresser.", c: "#E8C68A"};
-  if (s.t === "course_frac" && x.timer){
-    const t = x.timer, st = frBuild(t), nb = t.reps * (t.sets || 1);
-    P.push({n: "Échauffement", s: 900, pace: "Footing tranquille", cue: `C'est parti. 15 minutes de footing tranquille, tu dois pouvoir parler. Puis 3 accélérations.`, c: "#2EB872"});
+const GD = {G: null, A: null, ph: [], i: 0, end: 0, left: 0, run: false, t: null, d: null, s: null, t0: 0, lock: null, beeped: 0};
+// Athéna propose une séance ; elle peut tout régler avant de partir
+function guideParams(d, s, kind){
+  const x = d && s ? session(s.t, d, s.h) : {L: []}, txt = stripTags((x.L || []).join(" "));
+  const min = Number((txt.match(/(\d+) min/) || [])[1]) || 30, kmh = (txt.match(/environ ([\d,]+) km\/h/) || [])[1] || (() => { const lv = bestLuc(), tp = lv == null ? 6 : Math.min(9, Math.max(6, Math.floor(lv) + 2)); return fr(speedOf(tp)); })();
+  const k = kind || (s && s.t === "course_frac" && x.timer ? "frac" : s && s.t === "course_rec" ? "rec" : "cont");
+  if (k === "frac"){ const t = x.timer || frSettings(); return {kind: "frac", warm: 15, sets: t.sets || 1, reps: t.reps, work: t.work, rest: t.rest, setRest: t.setRest || 0, kmh, cool: 10, pli: 20}; }
+  if (k === "rec") return {kind: "rec", min: s ? (min || 25) : 25, lines: 4, pli: 20};
+  return {kind: "cont", min: s ? min : 30, pli: 20};
+}
+function guidePhases(G){
+  const P = [], kmh = G.kmh;
+  if (G.kind === "frac"){
+    const nb = G.reps * G.sets;
+    if (G.warm) P.push({n: "Échauffement", s: G.warm * 60, pace: "Footing tranquille", cue: `C'est parti. ${G.warm} minutes de footing tranquille, tu dois pouvoir parler. Puis 3 accélérations.`, c: "#2EB872"});
     let n = 0;
-    st.forEach(p => {
+    frBuild({sets: G.sets, reps: G.reps, work: G.work, rest: G.rest, setRest: G.setRest}).forEach(p => {
       if (p.k === "vite"){ n++; P.push({n: "Fractionné", s: p.d, pace: `VITE${kmh ? " · " + kmh + " km/h" : ""}`, rep: `Répétition ${n} / ${nb}`, cue: n === 1 ? `Première accélération. Vite${kmh ? ", " + kmh.replace(",5", " et demi") : ""}.` : n === nb ? "Dernière ! Tout ce qui te reste." : ["Vite ! Garde le même rythme.", "Accélère, bras actifs.", "Vite ! Tu tiens très bien.", "Allez, régulière."][n % 4], c: "#F08A6C"}); }
       else if (p.k === "lent") P.push({n: "Fractionné", s: p.d, pace: "Lent · trot", rep: `Récupération ${n} / ${nb}`, cue: n === nb ? "Fini le fractionné ! Trotte." : "Trot. Souffle, relâche les épaules.", c: "#2BA8E8"});
       else P.push({n: "Fractionné", s: p.d, pace: "Pause entre les séries", rep: `Série ${p.s} terminée`, cue: "Fin de la série. Marche, bois un peu.", c: "#2BA8E8"});
     });
-    P.push({n: "Retour au calme", s: 600, pace: "Très lent", cue: "10 minutes très lentes pour finir.", c: "#2EB872"});
-  } else if (s.t === "course_rec"){
-    P.push({n: "Footing", s: Math.max(5, min) * 60, pace: "Très facile", cue: `${min} minutes très faciles. Tu dois pouvoir parler sans effort.`, c: "#2EB872"});
-    for (let i = 1; i <= 4; i++){ P.push({n: "Lignes droites", s: 20, pace: "Accélère sur 80 m", rep: `Ligne ${i} / 4`, cue: i === 1 ? "Quatre lignes droites. Accélère progressivement." : "Accélère !", c: "#F08A6C"}); P.push({n: "Lignes droites", s: 60, pace: "Retour en marchant", rep: `Récupération ${i} / 4`, cue: "Reviens en marchant.", c: "#2BA8E8"}); }
-  } else {
-    P.push({n: "Course", s: Math.max(5, min) * 60, pace: "Allure facile", cue: `${min} minutes à allure facile. Tu dois pouvoir parler en courant.`, mid: "Moitié faite. Même rythme, relâche les épaules.", c: "#2EB872"});
-  }
-  P.push(pli);
+    if (G.cool) P.push({n: "Retour au calme", s: G.cool * 60, pace: "Très lent", cue: `${G.cool} minutes très lentes pour finir.`, c: "#2EB872"});
+  } else if (G.kind === "rec"){
+    P.push({n: "Footing", s: Math.max(1, G.min) * 60, pace: "Très facile", cue: `${G.min} minutes très faciles. Tu dois pouvoir parler sans effort.`, mid: "Moitié faite. Reste tranquille.", c: "#2EB872"});
+    for (let i = 1; i <= G.lines; i++){ P.push({n: "Lignes droites", s: 20, pace: "Accélère sur 80 m", rep: `Ligne ${i} / ${G.lines}`, cue: i === 1 ? `${G.lines} lignes droites. Accélère progressivement.` : "Accélère !", c: "#F08A6C"}); P.push({n: "Lignes droites", s: 60, pace: "Retour en marchant", rep: `Récupération ${i} / ${G.lines}`, cue: "Reviens en marchant.", c: "#2BA8E8"}); }
+  } else P.push({n: "Course", s: Math.max(1, G.min) * 60, pace: "Allure facile", cue: `${G.min} minutes à allure facile. Tu dois pouvoir parler en courant.`, mid: "Moitié faite. Même rythme, relâche les épaules.", c: "#2EB872"});
+  if (G.pli) P.push({n: "Souplesse", s: G.pli * 60, pace: `Pliability · ${G.pli} min`, cue: `Bravo. Maintenant ${G.pli} minutes de souplesse avec Pliability : c'est ce qui fait progresser.`, c: "#E8C68A"});
   return P;
 }
-function guideOpen(d, s){
-  GD.d = d; GD.s = s; GD.ph = guidePhases(d, s); GD.t0 = Date.now();
+const GF = {frac: [["warm", "Échauffement", "min", 0, 30, 1], ["sets", "Séries", "", 1, 6, 1], ["reps", "Répétitions par série", "", 1, 30, 1], ["work", "Vite", "s", 10, 600, 5], ["rest", "Lent", "s", 10, 600, 5], ["setRest", "Pause entre séries", "s", 0, 600, 15], ["cool", "Retour au calme", "min", 0, 30, 1], ["pli", "Souplesse (Pliability)", "min", 0, 40, 5]],
+  cont: [["min", "Durée de course", "min", 5, 120, 5], ["pli", "Souplesse (Pliability)", "min", 0, 40, 5]],
+  rec: [["min", "Footing", "min", 5, 60, 5], ["lines", "Lignes droites", "", 0, 10, 1], ["pli", "Souplesse (Pliability)", "min", 0, 40, 5]]};
+function gdAdvice(G, A){
+  const tot = g => g.kind === "frac" ? g.reps * g.sets * g.work : g.min;
+  if (JSON.stringify(G) === JSON.stringify(A)) return "C'est ma proposition pour aujourd'hui. Change ce que tu veux : c'est toi qui décides.";
+  const L = [];
+  if (tot(G) < tot(A) * 0.75) L.push("Plus court que prévu : parfait si tu es fatiguée ou pressée. On rattrapera dans la semaine.");
+  else if (tot(G) > tot(A) * 1.3) L.push("Plus long que prévu : garde de la marge, et écoute tes jambes demain.");
+  if (G.kind === "frac" && G.work > A.work * 1.5) L.push("Des accélérations plus longues : baisse un peu la vitesse pour tenir jusqu'au bout.");
+  if (G.kind === "frac" && G.warm < 8) L.push("Garde au moins 8 à 10 minutes d'échauffement avant de courir vite : c'est ce qui évite les blessures.");
+  if (!G.pli && A.pli) L.push("Sans les étirements aujourd'hui ? D'accord, mais fais-les ce soir si tu peux.");
+  return L.join(" ") || "C'est noté, ta séance est réglée.";
+}
+function guideOpen(d, s, kind){
+  GD.d = d; GD.s = s; GD.A = guideParams(d, s, kind); GD.G = JSON.parse(JSON.stringify(GD.A));
   $("guide-ov").hidden = false; document.body.classList.add("ov-open");
-  $("gd-title").textContent = slotTitle(s, d);
+  $("gd-title").textContent = s ? slotTitle(s, d) : kind === "frac" ? "Fractionné libre" : "Course libre";
+  $("gd-run").hidden = true; $("gd-setup").hidden = false; gdSetupDraw();
+}
+function gdSetupDraw(){
+  const G = GD.G, F = GF[G.kind], P = guidePhases(G), tot = Math.round(P.reduce((a, p) => a + p.s, 0) / 60);
+  $("gd-setup").innerHTML = `<div class="gd-name">Ta séance</div><h2 class="gd-h">${tot} min au total</h2>
+    <div class="gd-fields">${F.map(([k, l, u, mi, ma, st]) => `<div class="gd-f"><span>${l}</span><div class="gd-step"><button type="button" data-gdf="${k}|-${st}|${mi}|${ma}" aria-label="Moins">−</button><b>${G[k]}${u ? " " + u : ""}</b><button type="button" data-gdf="${k}|${st}|${mi}|${ma}" aria-label="Plus">+</button></div></div>`).join("")}
+    ${G.kind === "frac" ? `<div class="gd-f"><span>Vitesse « vite »</span><div class="gd-step"><button type="button" data-gdk="-0.5" aria-label="Moins">−</button><b>${G.kmh} km/h</b><button type="button" data-gdk="0.5" aria-label="Plus">+</button></div></div>` : ""}</div>
+    <div class="gd-adv"><b>Athéna</b> ${gdAdvice(G, GD.A)}</div>
+    <button type="button" class="nw-go" id="gd-start"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>C'est parti</button>
+    ${JSON.stringify(G) !== JSON.stringify(GD.A) ? `<button type="button" class="link gd-end" id="gd-reset">Revenir à la proposition d'Athéna</button>` : ""}`;
+}
+function guideStart(){
+  GD.ph = guidePhases(GD.G); GD.t0 = Date.now();
+  $("gd-setup").hidden = true; $("gd-run").hidden = false;
   try { LL.ctx = LL.ctx || new (window.AudioContext || window.webkitAudioContext)(); LL.ctx.resume(); } catch(e){}
   try { athAudio.src = silentWav; athAudio.play().catch(() => {}); } catch(e){}
   if (navigator.wakeLock) navigator.wakeLock.request("screen").then(l => GD.lock = l).catch(() => {});
-  if (voixOn()) prefetchVoice(GD.ph.slice(0, 4).map(p => p.cue));
   gdSet(0); gdPlay(true);
 }
+document.addEventListener("click", e => {
+  const b = e.target.closest("#gd-setup button"); if (!b) return;
+  if (b.dataset.gdf){ const [k, st, mi, ma] = b.dataset.gdf.split("|"); GD.G[k] = Math.max(+mi, Math.min(+ma, GD.G[k] + Number(st))); gdSetupDraw(); }
+  else if (b.dataset.gdk){ const v = Math.max(6, Math.min(16, Number(String(GD.G.kmh).replace(",", ".")) + Number(b.dataset.gdk))); GD.G.kmh = fr(String(v)); gdSetupDraw(); }
+  else if (b.id === "gd-reset"){ GD.G = JSON.parse(JSON.stringify(GD.A)); gdSetupDraw(); }
+  else if (b.id === "gd-start") guideStart();
+});
 function gdGroups(){ const g = []; GD.ph.forEach((p, i) => { if (!g.length || g[g.length - 1].n !== p.n) g.push({n: p.n, a: i, b: i}); else g[g.length - 1].b = i; }); return g; }
 function gdSet(i){
   GD.i = Math.max(0, Math.min(GD.ph.length - 1, i)); const p = GD.ph[GD.i]; GD.left = p.s; GD.end = Date.now() + p.s * 1000; GD.beeped = 0; GD.midSaid = false;
@@ -5302,7 +5422,7 @@ document.addEventListener("click", e => {
   else if (b.id === "gd-next-b"){ if (GD.i >= GD.ph.length - 1) gdFinish(); else { gdSet(GD.i + 1); if (!GD.run) gdPlay(false); } }
   else if (b.id === "gd-prev-b"){ gdSet(GD.i - 1); if (!GD.run) gdPlay(false); }
   else if (b.id === "gd-end") gdFinish();
-  else if (b.id === "gd-close"){ if (Date.now() - GD.t0 > 120000 && !confirm("Arrêter la séance ? Elle ne sera pas notée.")) return; gdStop(); $("guide-ov").hidden = true; document.body.classList.remove("ov-open"); }
+  else if (b.id === "gd-close"){ if (!$("gd-run").hidden && Date.now() - GD.t0 > 120000 && !confirm("Arrêter la séance ? Elle ne sera pas notée.")) return; gdStop(); $("guide-ov").hidden = true; document.body.classList.remove("ov-open"); }
 });
 
 /* ---- trophées ---- */
