@@ -1907,7 +1907,7 @@ async function initStore(){
     try { await connectFirebase(); } catch(e){ FS = null; clearTimeout(t); setSync("Partage indisponible (pas de réseau ?). Les résultats restent sur ce téléphone.", true); }
   } else setSync("");
 }
-const NUMS = {essais:["at","raw","pen","total","note","age"], mesures:["at","value"], luc:["at","palier","sec","note","age","navettes"], rapports:["at"], repas:["at","kcal","p","g","l"], corps:["at","poids","ttaille","hanches","poitrine","bras","cuisse","mg"]};
+const NUMS = {essais:["at","raw","pen","total","note","age"], mesures:["at","value"], luc:["at","palier","sec","note","age","navettes"], rapports:["at"], repas:["at","kcal","p","g","l"], corps:["at","poids","poitrine","bras","ventre","fesses","cuisse"]};
 function cleanItem(k, x){
   const o = Object.assign({}, x);
   (NUMS[k] || []).forEach(f => { if (o[f] != null && typeof o[f] !== "boolean"){ const n = Number(o[f]); o[f] = isFinite(n) ? n : null; } });
@@ -4612,21 +4612,19 @@ applyTheme(lsGet("phm-theme", "auto"));
    (IndexedDB), jamais envoyées nulle part, ni à Athéna. */
 const CORPS_M = [
   {k: "poids", l: "Poids", u: "kg", step: 0.1, min: 35, max: 150, how: "Le matin, à jeun, après être passée aux toilettes, toujours sur la même balance."},
-  {k: "ttaille", l: "Tour de taille", u: "cm", step: 0.5, min: 40, max: 150, how: "Au plus fin, entre les côtes et le haut des hanches. Ventre relâché, après avoir soufflé."},
-  {k: "hanches", l: "Tour de hanches", u: "cm", step: 0.5, min: 50, max: 170, how: "À l'endroit le plus large des fesses, pieds joints, mètre bien horizontal."},
-  {k: "poitrine", l: "Poitrine", u: "cm", step: 0.5, min: 50, max: 170, how: "Sous les bras, à la hauteur des pointes, sans serrer."},
+  {k: "poitrine", l: "Poitrine", u: "cm", step: 0.5, min: 50, max: 170, how: "À la hauteur des pointes, mètre bien horizontal, sans serrer, bras le long du corps."},
   {k: "bras", l: "Bras", u: "cm", step: 0.5, min: 15, max: 60, how: "Bras droit relâché le long du corps, au milieu entre l'épaule et le coude."},
-  {k: "cuisse", l: "Cuisse", u: "cm", step: 0.5, min: 30, max: 90, how: "Cuisse droite, 15 cm au-dessus du genou, debout, jambe relâchée."},
-  {k: "mg", l: "Masse grasse", u: "%", step: 0.1, min: 5, max: 60, how: "Seulement si ta balance l'indique, à la même heure que la pesée."}
+  {k: "ventre", l: "Ventre", u: "cm", step: 0.5, min: 40, max: 160, how: "Au niveau du nombril, ventre relâché, après avoir soufflé."},
+  {k: "fesses", l: "Fesses", u: "cm", step: 0.5, min: 50, max: 170, how: "À l'endroit le plus large des fesses, pieds joints, mètre bien horizontal."},
+  {k: "cuisse", l: "Cuisse", u: "cm", step: 0.5, min: 30, max: 90, how: "Cuisse droite, à l'endroit le plus large (juste sous les fesses), debout, jambe relâchée."}
 ];
 const POSES = [{k: "face", l: "De face", tip: "Pieds écartés largeur de hanches, bras légèrement écartés du corps."}, {k: "profil", l: "De profil", tip: "Tourne-toi vers la droite, bras le long du corps, regard droit devant."}, {k: "dos", l: "De dos", tip: "Dos à l'appareil, pieds écartés largeur de hanches, bras légèrement écartés."}];
 const cmLab = k => (CORPS_M.find(m => m.k === k) || {}).l || k;
 // sens du progrès selon son objectif : -1 = on veut que ça baisse, 0 = neutre
 function corpsSens(k){
   const o = (S.profil || {}).obj || "seche";
-  if (k === "mg") return -1;
-  if (o === "seche") return ["poids", "ttaille", "hanches"].includes(k) ? -1 : 0;
-  if (o === "maintien") return k === "ttaille" ? -1 : 0;
+  if (o === "seche") return ["poids", "ventre"].includes(k) ? -1 : 0;
+  if (o === "maintien") return k === "ventre" ? -1 : 0;
   return 0;
 }
 const corpsList = () => (S.corps || []).filter(x => /^\d{4}-\d{2}-\d{2}$/.test(x.day || "")).sort((a, b) => a.day < b.day ? -1 : a.day > b.day ? 1 : 0);
@@ -4774,7 +4772,7 @@ function renderCorps(){
   const el = $("v-corps"); if (!el || el.hidden) return;
   if (!PH.loaded){ phLoad().then(renderCorps); return; }
   const L = corpsList(), P = S.profil || {}, w = corpsDelta("poids"), last = L[L.length - 1];
-  const lastW = corpsSerie("poids").pop(), cmLost = ["ttaille", "hanches", "poitrine", "bras", "cuisse"].map(corpsDelta).filter(Boolean).reduce((a, x) => a + x.d, 0);
+  const lastW = corpsSerie("poids").pop(), cmLost = ["poitrine", "bras", "ventre", "fesses", "cuisse"].map(corpsDelta).filter(Boolean).reduce((a, x) => a + x.d, 0);
   const nPh = PH.list.length, phDays = [...new Set(PH.list.map(p => p.day))].length;
   // en-tête
   $("co-hero").innerHTML = `<div class="co-kpis">
@@ -4878,8 +4876,8 @@ function filmBuild(){
   const first = [corpsList()[0] && corpsList()[0].day, PH.list[0] && PH.list[0].day, ymd(calStart())].filter(Boolean).sort()[0];
   const sl = [{id: "intro", min: 4200, fact: {depuis: first, prenom, pesees: corpsList().length, photos: [...new Set(PH.list.map(p => p.day))].length}}];
   if (W.length) sl.push({id: "poids", min: 6500, fact: {premier: W[0], dernier: W[W.length - 1], nb: W.length, objectif: (S.profil || {}).obj || "seche"}});
-  const M = ["ttaille", "hanches", "poitrine", "bras", "cuisse", "mg"].map(k => ({k, x: corpsDelta(k)})).filter(o => o.x);
-  if (M.length) sl.push({id: "mesures", min: 6500, fact: M.map(o => ({mesure: cmLab(o.k), depart: o.x.first.v, dernier: o.x.last.v, unite: o.k === "mg" ? "%" : "cm"}))});
+  const M = ["poitrine", "bras", "ventre", "fesses", "cuisse"].map(k => ({k, x: corpsDelta(k)})).filter(o => o.x);
+  if (M.length) sl.push({id: "mesures", min: 6500, fact: M.map(o => ({mesure: cmLab(o.k), depart: o.x.first.v, dernier: o.x.last.v, unite: "cm"}))});
   POSES.forEach(p => { const L = phPose(p.k); if (L.length) sl.push({id: "photo-" + p.k, min: L.length >= 2 ? Math.min(9000, 3200 + L.length * 520) : 4200, fact: {pose: p.l, nb: L.length, du: L[0].day, au: L[L.length - 1].day}}); });
   sl.push({id: "sport", min: 7000, fact: {seances_cochees: sp.seances, km_notes: sp.km, luc_premier: sp.luc1 && palTxt(sp.luc1.palier, sp.luc1.sec), luc_meilleur: sp.lucBest && palTxt(sp.lucBest.palier, sp.lucBest.sec), luc_premier_dit: sp.luc1 && palSay(sp.luc1.palier, sp.luc1.sec), luc_meilleur_dit: sp.lucBest && palSay(sp.lucBest.palier, sp.lucBest.sec), parcours_premier: sp.es1 && fmt(sp.es1.total), parcours_meilleur: sp.esBest && fmt(sp.esBest.total), parcours_gain: sp.es1 && sp.esBest ? (sp.es1.total - sp.esBest.total) / 1000 : 0, repetitions_generales: sp.simus}});
   sl.push({id: "fin", min: 6000, fact: {jours_avant_epreuves: Math.max(0, Math.round((parseDay(S.exam || "2027-03-29") - new Date()) / 864e5))}});
