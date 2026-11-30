@@ -997,6 +997,18 @@ nav.tabs.dock .dock-orb{background:none!important;box-shadow:none!important;padd
 .co-imp-r input[type=date]{font:inherit;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--floor);color:var(--ink)}
 .co-imp-r .link{align-self:flex-start;font-size:.85rem}
 .co-imp-b{display:grid;grid-template-columns:1fr 2fr;gap:10px;position:sticky;bottom:0;padding:10px 0;background:var(--ground)}
+.tour{position:fixed;inset:0;z-index:140}
+.tour-hole{position:fixed;box-shadow:0 0 0 200vmax rgba(5,4,9,.74);border:2px solid rgba(232,198,138,.9);transition:all .35s cubic-bezier(.2,.9,.2,1);pointer-events:none}
+.tour-bub{position:fixed;left:14px;right:14px;max-width:460px;margin:0 auto;background:#17141f;color:#F4EDE4;border:1px solid rgba(232,198,138,.35);border-radius:20px;padding:14px 16px;box-shadow:0 20px 50px -20px #000;transition:top .35s cubic-bezier(.2,.9,.2,1)}
+.tour-top{display:flex;align-items:center;gap:10px}
+.tour-top b{font-family:var(--display);font-size:1.3rem;flex:1;color:#fff}
+.tour-n{font-size:.78rem;color:#A39DAE}
+.orb.tour-orb{width:30px;height:30px;box-shadow:0 0 14px rgba(240,138,108,.6)}.orb.tour-orb::after{inset:-4px}
+.tour-bub p{margin:10px 0 12px;font-size:1rem;line-height:1.45;color:#E9E2EE}
+.tour-btn{display:flex;gap:8px}
+.tour-btn button{border:0;border-radius:14px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;background:rgba(255,255,255,.09);color:#F4EDE4}
+.tour-btn .tour-next{flex:1;background:#F4EDE4;color:#140f1a}
+body.tour-on{overflow:hidden}
 /* séance guidée */
 .guide-ov{position:fixed;inset:0;z-index:118;background:radial-gradient(120% 70% at 50% 18%,#17251e 0%,#0B0A10 65%);color:#F4EDE4;display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));overflow:hidden}
 .gd-top{display:flex;align-items:center;gap:12px}.gd-top span{font-size:.85rem;color:#A39DAE;flex:1;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1223,6 +1235,11 @@ body.ov-open nav.tabs{display:none}
     <div class="ath-head"><span class="ath-ava" data-athena></span><div><h3>Athéna</h3><p class="note">Force &amp; stratégie</p></div></div>
     <p>Athéna, c'est ta coach. Comme la déesse grecque de la sagesse et de la stratégie, protectrice de la cité, elle t'aide à préparer le concours avec méthode : chaque jour quoi faire, comment progresser, et jusqu'où tu es arrivée.</p>
     <p>Elle grandira avec toi : ce n'est que le début.</p>
+  </div>
+  <div class="panel">
+    <h3>Visite guidée</h3>
+    <p class="note">Athéna te fait le tour de l'appli en 2 minutes, écran par écran, à voix haute.</p>
+    <button type="button" class="btn" data-tour="1">Lancer la visite</button>
   </div>
   <div class="panel" id="voix-panel">
     <h3>La voix d'Athéna</h3>
@@ -1700,6 +1717,7 @@ body.ov-open nav.tabs{display:none}
   <input type="file" id="cam-file" accept="image/*" capture="environment" hidden>
 </div>
 <div id="co-view" class="co-view" hidden></div>
+<div id="tour" class="tour" hidden><div class="tour-hole" id="tour-hole"></div><div class="tour-bub" id="tour-bub"></div></div>
 <input type="file" id="co-import-f" accept="image/*" multiple hidden>
 <div id="co-imp" class="co-imp" hidden></div>
 <div id="film-ov" class="film-ov" hidden>
@@ -5709,6 +5727,65 @@ document.addEventListener("click", async e => {
     if (voixOn() && n) say(`${n} photo${n > 1 ? "s" : ""} rangée${n > 1 ? "s" : ""}. Elles restent sur ton téléphone.`);
   }
 });
+
+/* ---- la visite guidée : Athéna éclaire chaque élément, l'explique et le dit ---- */
+const TOUR = [
+  {v: "accueil", sel: null, t: "Bienvenue", d: "Je suis Athéna, ta coach. Je te fais visiter ta nouvelle appli en deux minutes. Touche Suivant à ton rythme."},
+  {v: "accueil", sel: "#hero-main .nw-chips", t: "Ta semaine en un coup d'œil", d: "Ta semaine A ou B, tes jours d'affilée avec la flamme, et combien de séances tu as faites cette semaine."},
+  {v: "accueil", sel: "#hero-main .nw-check, #hero-main .nw-forme", t: "Ta forme du jour", d: "Chaque matin, deux touches : comment tu te sens et combien tu as dormi. Je calcule ta forme, et si tu es fatiguée, j'allège ta séance."},
+  {v: "accueil", sel: "#hero-main .nw-card", t: "Ta séance du moment", d: "Ici, toujours la prochaine chose à faire : l'heure, le lieu, quoi prévoir, et la météo quand tu cours dehors."},
+  {v: "accueil", sel: "#hero-main .nw-go", t: "Un seul bouton", d: "Pour une course, « J'y vais » lance la séance guidée en plein écran : je te parle, je compte, tu cours. Avant de partir, tu peux tout régler. À la fin, tu me dis comment c'était."},
+  {v: "accueil", sel: "#hero-main .nw-alt", t: "C'est toi qui décides", d: "Déjà faite ? Tu la notes. Envie de la changer ? Modifier. Envie d'autre chose ou de repos ? Autre chose. Moi, je m'adapte et je te conseille."},
+  {v: "accueil", sel: "#point", t: "Mon point du jour", d: "Ce qu'il te reste à faire, mes conseils sur ta semaine, et la météo de demain la veille au soir."},
+  {v: "accueil", sel: ".nw-quick", t: "Noter en un geste", d: "Une séance en plus, un repas, ta pesée, ta forme : un geste et c'est noté."},
+  {v: "accueil", sel: ".dock-orb", t: "Me parler", d: "La boule au milieu, c'est moi. Touche-la et parle-moi normalement : je t'écoute, je te réponds, et je peux noter ou déplacer des séances pour toi, toujours avec ton accord."},
+  {v: "parcours", sel: "[data-tab='train']", t: "S'entraîner", d: "Le chrono du parcours, le Luc Léger avec les bips, le minuteur de fractionné et tes tests."},
+  {v: "parcours", sel: "#atel-panel", t: "Un seul atelier", d: "Tu peux aussi travailler un seul atelier, autant de fois que tu veux, dans l'ordre que tu veux. Je compare avec ton temps sur le parcours complet."},
+  {v: "progres", sel: ".moi-seg", t: "Moi", d: "Tes progrès, ton corps, ta nutrition, et nos discussions. Tout est ici."},
+  {v: "progres", sel: "#film-sem-go", t: "Ta semaine en film", d: "Chaque dimanche soir, je te raconte ta semaine en une minute, à voix haute. Et tu débloques des trophées juste en dessous."},
+  {v: "corps", sel: "#co-import", t: "Ton corps", d: "Tes mesures et tes photos, même celles déjà prises : change la date pour les mesures d'avant, et ajoute tes anciennes photos ici. Elles restent sur ton téléphone, personne d'autre ne les voit."},
+  {v: "plan", sel: "[data-tab='plan']", t: "Ton planning", d: "Ton calendrier : vert pour le sport en semaine A, bleu en semaine B, rouge pour vous deux. Tu peux tout changer, et tout part dans ton agenda Google."},
+  {v: "accueil", sel: null, t: "À toi de jouer", d: "Voilà. Tu décides, je structure et je te conseille. Je suis fière de t'accompagner jusqu'au concours. On commence ?", last: true}
+];
+const TR = {i: 0, on: false};
+function tourOpen(){ TR.on = true; TR.i = 0; $("tour").hidden = false; document.body.classList.add("tour-on"); try { athAudio.src = silentWav; athAudio.play().catch(() => {}); } catch(e){} tourGo(0); }
+function tourClose(){ TR.on = false; $("tour").hidden = true; document.body.classList.remove("tour-on"); stopAudio(); lsSet("phm-tour-v1", Date.now()); show("accueil"); }
+function tourTarget(st){ if (!st.sel) return null; const el = [...document.querySelectorAll(st.sel)].find(x => x.offsetParent !== null || getComputedStyle(x).position === "fixed"); return el || null; }
+function tourGo(i){
+  if (i < 0) i = 0;
+  if (i >= TOUR.length){ tourClose(); return; }
+  TR.i = i; const st = TOUR[i];
+  if (document.querySelector(".view:not([hidden])").dataset.view !== st.v) show(st.v, true);
+  setTimeout(() => {
+    const el = tourTarget(st);
+    if (st.sel && !el){ tourGo(i + (TR.back ? -1 : 1)); return; }
+    if (el && getComputedStyle(el).position !== "fixed" && !el.closest("nav")) el.scrollIntoView({block: "center", behavior: "instant"});
+    setTimeout(() => tourPlace(el, st, i), 60);
+  }, 120);
+}
+function tourPlace(el, st, i){
+  const hole = $("tour-hole"), bub = $("tour-bub"), W = innerWidth, H = innerHeight;
+  if (el){ const r = el.getBoundingClientRect(), m = 6; Object.assign(hole.style, {left: r.left - m + "px", top: r.top - m + "px", width: r.width + 2 * m + "px", height: r.height + 2 * m + "px", borderRadius: "18px", opacity: 1, borderWidth: "2px"}); }
+  else Object.assign(hole.style, {left: W / 2 + "px", top: H / 2 + "px", width: "0px", height: "0px", opacity: 1, borderWidth: "0px"});
+  bub.innerHTML = `<div class="tour-top"><span class="orb tour-orb"></span><b>${st.t}</b><span class="tour-n">${i + 1} / ${TOUR.length}</span></div><p>${st.d}</p>
+    <div class="tour-btn">${i ? `<button type="button" data-tr="prev">‹</button>` : `<button type="button" data-tr="skip">Passer</button>`}<button type="button" class="tour-next" data-tr="next">${st.last ? "C'est parti" : "Suivant"}</button></div>`;
+  const r = el ? el.getBoundingClientRect() : {top: H / 2, bottom: H / 2}, bh = bub.offsetHeight || 200;
+  let top = r.bottom + 14 + bh < H - 10 ? r.bottom + 14 : r.top - 14 - bh;
+  if (!el || top < 10) top = Math.max(10, (H - bh) / 2);
+  bub.style.top = top + "px";
+  if (voixOn()) say(st.d);
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-tour]"); if (t){ tourOpen(); return; }
+  const b = e.target.closest("[data-tr]"); if (!b) return;
+  stopAudio();
+  if (b.dataset.tr === "next"){ TR.back = false; tourGo(TR.i + 1); }
+  else if (b.dataset.tr === "prev"){ TR.back = true; tourGo(TR.i - 1); }
+  else tourClose();
+});
+addEventListener("resize", () => { if (TR.on) tourPlace(tourTarget(TOUR[TR.i]), TOUR[TR.i], TR.i); });
+// la première fois après la mise à jour : la visite se lance d'elle-même
+setTimeout(() => { if (!lsGet("phm-tour-v1", null) && !planEmpty() && !$("v-accueil").hidden && $("noyau-ov").hidden) tourOpen(); }, 2500);
 
 function renderAll(){ renderAthena(); renderLove(); renderHome(); renderPlanAll(); renderHello(); renderTiles(); renderSetup(); renderSplits(); renderRecos(); renderWeek(); renderMesures(); renderNuHome(); renderPoint(); if (!$("v-nutrition").hidden) renderNutrition(); if (!$("v-progres").hidden) renderProg(); if (!$("v-corps").hidden) renderCorps(); renderTrophees(); }
 setStatus(); renderChrono(); renderSeance(); renderLucBareme(); renderAteliers(); renderAll();
