@@ -974,6 +974,18 @@ nav.tabs.dock .dock-orb{background:none!important;box-shadow:none!important;padd
 .gd-step button{width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#F4EDE4;font-size:1.2rem;cursor:pointer}
 .gd-adv{font-size:.93rem;line-height:1.45;background:rgba(232,198,138,.08);border:1px solid rgba(232,198,138,.2);border-radius:14px;padding:10px 12px}
 .gd-adv b{color:#E8C68A;margin-right:4px}
+.nw-check{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.nw-check span{font-size:.86rem;color:rgba(255,255,255,.8)}
+.nw-check div{display:flex;flex-wrap:wrap;gap:6px}
+.nw-check button{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:6px 11px;font:inherit;font-size:.84rem;cursor:pointer}
+.nw-forme{margin-top:12px;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;font-size:.86rem;color:rgba(255,255,255,.78);border-left:3px solid #6CC892;padding-left:10px}
+.nw-forme b{color:#fff}.nw-forme.normal{border-color:#E8C68A}.nw-forme.allege{border-color:#F08A6C}
+.nw-meteo{margin-top:10px;display:flex;flex-direction:column;gap:1px;font-size:.86rem;color:rgba(255,255,255,.78);background:rgba(43,168,232,.1);border-radius:12px;padding:8px 10px}
+.nw-meteo b{color:#fff}
+.atel select{font:inherit;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--floor);color:var(--ink)}
+.atel #atel-go.on{background:var(--warn)}
+.atel-t{display:inline-block;font-variant-numeric:tabular-nums;background:var(--floor);border-radius:8px;padding:2px 7px;margin:2px}
+.atel-t.best{background:var(--ok-soft,#E3F4EA);color:var(--ok,#1E7A46);font-weight:700}
 /* séance guidée */
 .guide-ov{position:fixed;inset:0;z-index:118;background:radial-gradient(120% 70% at 50% 18%,#17251e 0%,#0B0A10 65%);color:#F4EDE4;display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));overflow:hidden}
 .gd-top{display:flex;align-items:center;gap:12px}.gd-top span{font-size:.85rem;color:#A39DAE;flex:1;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1360,6 +1372,15 @@ body.ov-open nav.tabs{display:none}
     </div>
     <p class="record" id="run-love" hidden></p>
     <p class="check" id="run-tip" hidden></p>
+  </div>
+  <div class="panel atel" id="atel-panel">
+    <h3>Travailler un seul atelier</h3>
+    <p class="note">Autant de fois que tu veux, dans l'ordre que tu veux. Départ, puis Stop à la fin de l'atelier.</p>
+    <select id="atel-sel" aria-label="Atelier"></select>
+    <div class="time" id="atel-time">0:00.0</div>
+    <button class="go" id="atel-go" type="button">Départ</button>
+    <p class="note" id="atel-info"></p>
+    <div id="atel-list"></div>
   </div>
   <div class="panel">
     <h3>Temps par atelier</h3>
@@ -1956,6 +1977,7 @@ function show(v, noScroll){
   if (!noScroll) window.scrollTo(0, 0);
   if (v === "progres") renderProg();
   if (v === "corps") renderCorps();
+  if (v === "parcours") atelRender();
   if (["progres", "corps", "nutrition", "coach"].includes(v)) lsSet("phm-moi", v);
   if (v === "coach"){ renderRecos(); renderChat(); renderWeek(); genWeek(false); }
   if (v === "plan") renderPlanAll();
@@ -2026,6 +2048,10 @@ async function connectFirebase(){
   F.onSnapshot(F.doc(db, "equipes", team, "reglages", "fait"), snap => {
     if (snap.exists()){ S.fait = snap.data(); lsSet("phm-fait", S.fait); renderToday(); renderTiles(); renderSetup(); }
     else if (S.fait) F.setDoc(F.doc(db, "equipes", team, "reglages", "fait"), S.fait).catch(() => {});
+  }, () => {});
+  F.onSnapshot(F.doc(db, "equipes", team, "reglages", "ateliers"), snap => {
+    if (snap.exists()){ S.atel = (snap.data().items || []); lsSet("phm-atel", S.atel); if (typeof atelRender === "function") atelRender(); }
+    else if (S.atel && S.atel.length) F.setDoc(F.doc(db, "equipes", team, "reglages", "ateliers"), {items: S.atel}).catch(() => {});
   }, () => {});
   F.onSnapshot(F.doc(db, "equipes", team, "reglages", "simulations"), snap => {
     if (snap.exists()){ S.simus = (snap.data().items || []); lsSet("phm-simus", S.simus); if (typeof renderSimu === "function") renderSimu(); }
@@ -2834,6 +2860,8 @@ Répétitions générales : ${(S.simus || []).slice(-4).map(h => `${ymd(new Date
 Calendrier officiel du concours : ${CONCOURS.map(c => c.d + " " + c.t).join(" ; ")}. Inscription : ${(S.profil || {}).inscrit ? "faite" : "pas encore confirmée dans l'appli (à rappeler avant le 18 janvier 18 h)"}. Elle prépare aussi les épreuves écrites du 9 mars : pas de grosse séance la veille.
 Objectifs datés pas encore atteints : ${O || "aucun"}
 Corps (relevés notés par elle ; les photos restent privées sur son téléphone) : ${corpsCoach()}.
+Forme du jour estimée par l'appli : ${(() => { const F = forme(); return F.known ? F.sc + " % (" + F.why.join(", ") + ")" : "pas encore renseignée ce matin"; })()}. Si elle est basse, propose d'alléger, sans insister.
+Ateliers travaillés seuls (meilleurs temps) : ${TIMED.map(t => { const L = (S.atel || []).filter(x => x.k === t.n); return L.length ? t.short + " " + fmt(Math.min(...L.map(x => x.ms))) : ""; }).filter(Boolean).join(" ; ") || "aucun"}.
 Nutrition : ${P.poids ? `objectif « ${({seche: "sécher en douceur", maintien: "garder son poids", muscle: "prendre du muscle"})[P.obj] || "sécher en douceur"} »${T0 ? `, besoins du jour ${T0.kcal} kcal dont ${T0.sport} kcal de sport, ${T0.p} g de protéines` : ""}` : "profil pas rempli"}.
 Heure actuelle : ${new Date().getHours()} h ${String(new Date().getMinutes()).padStart(2, "0")}.`;
 }
@@ -3608,7 +3636,7 @@ function rappels(){
   if (y >= calStart()) slotsOn(y).filter(s => s.t !== "ensemble" && s.t !== "repos" && !isDone(y, s)).forEach(s => R.push({ic: "!", t: `Hier : ${slotTitle(s, y)} pas cochée`, d: "Faite ? Coche-la. Pas faite ou changée ? Dis-le à Athéna, elle ajuste.", btn: {l: "C'est fait", attr: `data-done="${ymd(y)}|${esc(slotKey(s))}"`}}));
   const todo = slotsOn(today).filter(s => s.t !== "ensemble" && s.t !== "repos" && !isDone(today, s));
   todo.filter(s => s.h && Number(s.h.split(":")[0]) < h - 2).forEach(s => R.push({ic: "!", t: `${fmtH(s.h)} · ${slotTitle(s, today)} : faite ?`, d: "Coche-la, ou dis à Athéna ce qui a changé.", btn: {l: "C'est fait", attr: `data-done="${ymd(today)}|${esc(slotKey(s))}"`}}));
-  if (h >= 17){ const tmS = slotsOn(tm).filter(s => s.t !== "ensemble" && s.t !== "repos" && s.h && s.h < "11:00"); tmS.forEach(s => R.push({ic: "→", t: `Demain ${fmtH(s.h)} : ${slotTitle(s, tm)}`, d: "Prépare tes affaires ce soir (" + (PREP[s.t] || "tenue, gourde") + ") et couche-toi tôt."})); }
+  if (h >= 17){ const tmS = slotsOn(tm).filter(s => s.t !== "ensemble" && s.t !== "repos" && s.h && s.h < "11:00"); tmS.forEach(s => { const m = OUTDOOR.includes(s.t) ? meteoAt(tm, Number(s.h.split(":")[0])) : null, mc = m ? meteoConseil(m, s) : []; R.push({ic: "→", t: `Demain ${fmtH(s.h)} : ${slotTitle(s, tm)}`, d: "Prépare tes affaires ce soir (" + (PREP[s.t] || "tenue, gourde") + ") et couche-toi tôt." + (m ? ` Météo : ${Math.round(m.t)} °C${m.p >= 20 ? ", pluie " + m.p + " %" : ""}${mc.length ? " ; " + mc.join(" ; ") : ""}.` : "")}); }); }
   const left = ROUTINE.filter(r => !F(today)["routine:" + r.k]);
   if (h >= 15 && left.length && !slotsOn(today).some(s => s.t === "repos")) R.push({ic: "•", t: `Routine : il te reste ${left.map(r => r.l.replace(/^3 (× 5 )?/, "")).join(", ")}`, d: "10 minutes suffisent. Coche au fur et à mesure dans ta journée."});
   if (S.profil && S.profil.poids){
@@ -3843,7 +3871,7 @@ function renderSimuBands(){
       const ready = k === "phm" && SIMU.phmId;
       el.innerHTML = `<div class="simu-on"><b>Répétition générale · ${k === "phm" ? "1/3 · le parcours" : "3/3 · le Luc Léger"}</b><span class="note">${k === "phm" ? (ready ? "Parcours enregistré. Ajoute les pénalités ci-dessous si besoin, puis continue." : "Comme le jour J : sac de 25 kg sur 20 m (hors chrono), puis 15 s pour rejoindre les pompes.") : "Départ au palier 1, jusqu'au bout. Le résultat compte pour ta répétition."}</span>${ready ? `<button type="button" class="btn" data-simu="repos">Continuer : 30 min de récupération</button>` : ""}<button type="button" class="link" data-simu="stop">Arrêter la répétition</button></div>`;
     } else if (SIMU && SIMU.active) el.innerHTML = `<div class="simu-solo"><span>Une répétition générale est commencée (${SIMU.stage === "phm" ? "étape parcours" : SIMU.stage === "repos" ? "récupération" : SIMU.stage === "luc" ? "étape Luc Léger" : "résultat"}). Ici, tu peux quand même faire ${k === "phm" ? "un parcours" : "un Luc Léger"} seul.</span><button type="button" class="link" data-goto="simu">Reprendre</button><button type="button" class="link" data-simu="stop">Arrêter la répétition</button></div>`;
-    else el.innerHTML = `<div class="simu-solo"><span>${k === "phm" ? "Chronomètre un parcours seul, quand tu veux. Les ateliers s'enchaînent dans l'ordre du concours." : "Fais un Luc Léger seul, quand tu veux : départ palier 1 pour un test, ou d'un autre palier pour t'entraîner."}</span><button type="button" class="link" data-goto="simu">Épreuve complète (répétition générale) ›</button></div>`;
+    else el.innerHTML = `<div class="simu-solo"><span>${k === "phm" ? "Chronomètre un parcours seul, quand tu veux : les ateliers s'enchaînent dans l'ordre du concours. Pour travailler un seul atelier, c'est plus bas." : "Fais un Luc Léger seul, quand tu veux : départ palier 1 pour un test, ou d'un autre palier pour t'entraîner."}</span><button type="button" class="link" data-goto="simu">Épreuve complète (répétition générale) ›</button></div>`;
   });
 }
 function simuCompute(sm){
@@ -5203,6 +5231,7 @@ function weekCount(){
 }
 function renderNow(){
   const el = $("hero-main"); if (!el) return;
+  if (typeof meteoLoad === "function") meteoLoad();
   const now = new Date(), h = now.getHours(), wt = weekType(now), sk = streak(), wc = weekCount();
   const head = `<div class="nw-top"><div><div class="kick">${now.toLocaleDateString("fr-FR", {weekday: "long", day: "numeric", month: "long"})}</div><h1>${h < 12 ? "Bonjour" : h < 18 ? "Bon après-midi" : "Bonsoir"}</h1></div>
     <div class="nw-chips"><span class="wtag w${wt}">Semaine ${wt}</span>${sk ? `<span class="nw-streak" title="Jours d'affilée"><svg viewBox="0 0 24 24"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-4 2-5 0 2 1 3 2 3 0-4-1-6 1-9z"/></svg>${sk} j</span>` : ""}<span class="nw-wk">${wc.ok}/${wc.tot} cette semaine</span></div></div>`;
@@ -5214,10 +5243,11 @@ function renderNow(){
   const nm = (x.titre || typeLabel(s.t)).replace(/^Course · /, "Course · ");
   const prep = (PREP[s.t] || "").split(/ ; |, /).filter(Boolean).slice(0, 3);
   const key = ymd(d) + "|" + slotKey(s);
-  el.innerHTML = head + `<div class="nw-card w${cat}">
+  el.innerHTML = head + nowCheckin(ymd(d) === ymd(new Date()) ? s : null) + `<div class="nw-card w${cat}">
     <div class="nw-lab">${lab}</div>
     <h2>${esc(nm)}</h2>
     <div class="nw-when"><span class="wtag w${cat}">Sport · semaine ${cat}</span>${s.duo ? `<span class="wtag love">avec Rémy ♥</span>` : ""}${x.lieu ? `<span>${esc(x.lieu.split(/[,(]/)[0].trim())}</span>` : ""}${s.h ? `<span>${slotHours(s)}</span>` : ""}</div>
+    ${meteoHtml(d, s)}
     <p class="nw-what">${stripTags(x.L[0] || "")}</p>
     ${prep.length ? `<div class="nw-prep">${prep.map(p => `<span>${esc(p)}</span>`).join("")}</div>` : ""}
     ${when === "now" || when === "today" ? `<button type="button" class="nw-go" data-nw-go="${esc(key)}">${A.play ? `<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>` : ""}${A.l}</button>
@@ -5344,7 +5374,7 @@ const GF = {frac: [["warm", "Échauffement", "min", 0, 30, 1], ["sets", "Séries
   rec: [["min", "Footing", "min", 5, 60, 5], ["lines", "Lignes droites", "", 0, 10, 1], ["pli", "Souplesse (Pliability)", "min", 0, 40, 5]]};
 function gdAdvice(G, A){
   const tot = g => g.kind === "frac" ? g.reps * g.sets * g.work : g.min;
-  if (JSON.stringify(G) === JSON.stringify(A)) return "C'est ma proposition pour aujourd'hui. Change ce que tu veux : c'est toi qui décides.";
+  if (JSON.stringify(G) === JSON.stringify(A)) return (GD.note ? GD.note + " " : "") + "C'est ma proposition pour aujourd'hui. Change ce que tu veux : c'est toi qui décides.";
   const L = [];
   if (tot(G) < tot(A) * 0.75) L.push("Plus court que prévu : parfait si tu es fatiguée ou pressée. On rattrapera dans la semaine.");
   else if (tot(G) > tot(A) * 1.3) L.push("Plus long que prévu : garde de la marge, et écoute tes jambes demain.");
@@ -5354,7 +5384,7 @@ function gdAdvice(G, A){
   return L.join(" ") || "C'est noté, ta séance est réglée.";
 }
 function guideOpen(d, s, kind){
-  GD.d = d; GD.s = s; GD.A = guideParams(d, s, kind); GD.G = JSON.parse(JSON.stringify(GD.A));
+  GD.d = d; GD.s = s; GD.full = guideParams(d, s, kind); const ad = adaptParams(GD.full, d, s); GD.A = ad.A; GD.note = ad.note; GD.G = JSON.parse(JSON.stringify(GD.A));
   $("guide-ov").hidden = false; document.body.classList.add("ov-open");
   $("gd-title").textContent = s ? slotTitle(s, d) : kind === "frac" ? "Fractionné libre" : "Course libre";
   $("gd-run").hidden = true; $("gd-setup").hidden = false; gdSetupDraw();
@@ -5366,7 +5396,7 @@ function gdSetupDraw(){
     ${G.kind === "frac" ? `<div class="gd-f"><span>Vitesse « vite »</span><div class="gd-step"><button type="button" data-gdk="-0.5" aria-label="Moins">−</button><b>${G.kmh} km/h</b><button type="button" data-gdk="0.5" aria-label="Plus">+</button></div></div>` : ""}</div>
     <div class="gd-adv"><b>Athéna</b> ${gdAdvice(G, GD.A)}</div>
     <button type="button" class="nw-go" id="gd-start"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>C'est parti</button>
-    ${JSON.stringify(G) !== JSON.stringify(GD.A) ? `<button type="button" class="link gd-end" id="gd-reset">Revenir à la proposition d'Athéna</button>` : ""}`;
+    ${JSON.stringify(G) !== JSON.stringify(GD.A) ? `<button type="button" class="link gd-end" id="gd-reset">Revenir à la proposition d'Athéna</button>` : ""}${GD.note && JSON.stringify(G) !== JSON.stringify(GD.full) ? `<button type="button" class="link gd-end" id="gd-full">Faire la séance complète du programme</button>` : ""}`;
 }
 function guideStart(){
   GD.ph = guidePhases(GD.G); GD.t0 = Date.now();
@@ -5381,6 +5411,7 @@ document.addEventListener("click", e => {
   if (b.dataset.gdf){ const [k, st, mi, ma] = b.dataset.gdf.split("|"); GD.G[k] = Math.max(+mi, Math.min(+ma, GD.G[k] + Number(st))); gdSetupDraw(); }
   else if (b.dataset.gdk){ const v = Math.max(6, Math.min(16, Number(String(GD.G.kmh).replace(",", ".")) + Number(b.dataset.gdk))); GD.G.kmh = fr(String(v)); gdSetupDraw(); }
   else if (b.id === "gd-reset"){ GD.G = JSON.parse(JSON.stringify(GD.A)); gdSetupDraw(); }
+  else if (b.id === "gd-full"){ GD.G = JSON.parse(JSON.stringify(GD.full)); gdSetupDraw(); }
   else if (b.id === "gd-start") guideStart();
 });
 function gdGroups(){ const g = []; GD.ph.forEach((p, i) => { if (!g.length || g[g.length - 1].n !== p.n) g.push({n: p.n, a: i, b: i}); else g[g.length - 1].b = i; }); return g; }
@@ -5489,6 +5520,118 @@ function filmSemaine(){
 FILM_R.w = (st, s) => {
   st.innerHTML = `${s.orb ? `<div class="fm-orb big${s.orb === 2 ? " warm" : ""}"></div>` : ""}<p class="fm-kick">${s.k}</p>${s.big ? `<div class="fm-big"><b>${s.big}</b></div>` : `<h2 class="fm-h">${s.h}</h2>`}<p class="fm-sub">${s.sub || ""}</p>`;
 };
+
+/* ---- la forme du jour : ressenti du matin + charge des derniers entraînements ---- */
+const RPE_F = {facile: 3, moyen: 5, dur: 7};
+function charge(from, to){
+  let tot = 0;
+  for (let d = new Date(from); d <= to; d = addDays(d, 1)){
+    const F = (S.fait || {})[ymd(d)] || {};
+    slotsOn(d).forEach(s => { if (s.t === "ensemble" || s.t === "repos") return; const v = F[slotKey(s)]; if (!v) return; const o = typeof v === "object" ? v : {}; tot += (o.min || slotDur(s)) * (RPE_F[o.rpe] || 5); });
+    extrasOn(d).forEach(x => { tot += (x.min || 45) * (RPE_F[x.rpe] || 5); });
+  }
+  return tot;
+}
+function forme(){
+  const today = new Date(new Date().setHours(12, 0, 0, 0)), J = (((S.fait || {})[ymd(today)] || {}).journal) || {}, Y = (S.fait || {})[ymd(addDays(today, -1))] || {};
+  const ac = charge(addDays(today, -7), addDays(today, -1)), ch = charge(addDays(today, -28), addDays(today, -1)) / 4;
+  let sc = 72; const why = [];
+  if (J.energie){ sc += (J.energie - 3) * 9; why.push(ENERGIE[J.energie - 1].toLowerCase()); }
+  if (J.sommeil){ if (J.sommeil < 6){ sc -= 14; why.push(`${fr(J.sommeil)} h de sommeil`); } else if (J.sommeil < 7){ sc -= 6; why.push(`${fr(J.sommeil)} h de sommeil`); } else if (J.sommeil >= 8){ sc += 5; why.push("bien dormi"); } }
+  if (J.douleur){ sc -= 20; why.push("douleur notée"); }
+  if (ch > 0 && ac / ch > 1.5){ sc -= 10; why.push("grosse semaine"); } else if (ch > 0 && ac / ch < 0.7){ sc += 4; why.push("semaine légère"); }
+  if (Object.values(Y).some(v => v && typeof v === "object" && v.rpe === "dur")){ sc -= 6; why.push("séance dure hier"); }
+  sc = Math.max(15, Math.min(100, Math.round(sc)));
+  return {sc, why, J, known: !!(J.energie || J.sommeil), lvl: sc >= 75 ? "vert" : sc >= 55 ? "normal" : "allege"};
+}
+function setJournal(patch){
+  const o = JSON.parse(JSON.stringify(S.fait || {})), k = ymd(new Date()); o[k] = o[k] || {};
+  o[k].journal = Object.assign({}, o[k].journal || {}, patch, {at: Date.now()}); saveFait(o); renderAll();
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-ck-e],[data-ck-s]"); if (!b) return;
+  if (b.dataset.ckE) setJournal({energie: Number(b.dataset.ckE)}); else setJournal({sommeil: Number(b.dataset.ckS)});
+  const F = forme(); if (F.J.energie && F.J.sommeil && voixOn()) say(F.lvl === "allege" ? `Forme du jour : ${F.sc} pour cent. J'allège ta séance aujourd'hui.` : `Forme du jour : ${F.sc} pour cent. ${F.lvl === "vert" ? "Feu vert." : "On garde le programme."}`);
+});
+function nowCheckin(s){
+  const F = forme(), run = s && RUN_T.includes(s.t);
+  if (F.J.energie && F.J.sommeil) return `<div class="nw-forme ${F.lvl}"><b>Forme du jour ${F.sc} %</b><span>${F.why.slice(0, 3).join(" · ")}${F.lvl === "allege" ? (run ? " · Athéna allège ta course" : " · écoute-toi, vas-y doucement") : F.lvl === "vert" ? " · feu vert" : ""}</span></div>`;
+  if (new Date().getHours() >= 15 && !F.J.energie) return "";
+  return `<div class="nw-check">${!F.J.energie ? `<span>Ce matin, tu te sens…</span><div>${ENERGIE.map((l, i) => `<button type="button" data-ck-e="${i + 1}">${l}</button>`).join("")}</div>` : `<span>Tu as dormi combien ?</span><div>${[5, 6, 7, 8, 9].map(h => `<button type="button" data-ck-s="${h}">${h === 9 ? "9 h +" : h + " h"}</button>`).join("")}</div>`}</div>`;
+}
+// Athéna adapte sa proposition à ta forme et à la météo (tu peux toujours reprendre la version complète)
+function adaptParams(P, d, s){
+  const F = forme(), A = JSON.parse(JSON.stringify(P)), notes = [];
+  if (s && d && ymd(d) === ymd(new Date()) && F.lvl === "allege"){
+    if (A.kind === "frac"){ A.reps = Math.max(4, Math.round(A.reps * 0.75)); A.kmh = fr(String(Math.max(6, Number(String(A.kmh).replace(",", ".")) - 0.5))); }
+    else A.min = Math.max(10, Math.round(A.min * 0.75 / 5) * 5);
+    notes.push(`Forme du jour ${F.sc} % (${F.why.slice(0, 2).join(", ") || "fatigue"}) : j'ai allégé ta séance d'un quart.`);
+  }
+  const m = s && d && s.h ? meteoAt(d, Number(s.h.split(":")[0])) : null;
+  if (m && m.ta <= 2 && A.kind === "frac"){ A.warm += 5; notes.push(`Il fera ${Math.round(m.t)} °C : 5 minutes d'échauffement en plus.`); }
+  return {A, note: notes.join(" ")};
+}
+
+/* ---- la météo de la séance (Lille, prévisions Open-Meteo, aucune donnée personnelle envoyée) ---- */
+const METEO = {data: lsGet("phm-meteo", null), busy: false};
+const OUTDOOR = ["course_end", "course_frac", "course_rec", "luc"];
+async function meteoLoad(){
+  if (METEO.busy || !navigator.onLine || (METEO.data && Date.now() - METEO.data.at < 3600e3)) return;
+  METEO.busy = true;
+  try {
+    const r = await fetch("https://api.open-meteo.com/v1/forecast?latitude=50.637&longitude=3.044&hourly=temperature_2m,apparent_temperature,precipitation_probability,wind_speed_10m&timezone=Europe%2FParis&forecast_days=4");
+    const j = await r.json(); if (j && j.hourly && j.hourly.time){ METEO.data = {at: Date.now(), h: j.hourly}; lsSet("phm-meteo", METEO.data); renderNow(); }
+  } catch(e){}
+  METEO.busy = false;
+}
+function meteoAt(d, hh){
+  const H = METEO.data && METEO.data.h; if (!H) return null;
+  const i = H.time.indexOf(`${ymd(d)}T${String(hh).padStart(2, "0")}:00`); if (i < 0) return null;
+  return {t: H.temperature_2m[i], ta: H.apparent_temperature[i], p: H.precipitation_probability[i] || 0, w: H.wind_speed_10m[i] || 0};
+}
+function meteoConseil(m, s){
+  const L = [];
+  if (m.p >= 60) L.push("pluie probable : tapis de course, ou coupe-vent et casquette");
+  else if (m.p >= 30) L.push("risque d'averse : prends un coupe-vent");
+  if (m.ta <= 2) L.push("froid : couches fines, gants, bonnet");
+  else if (m.t >= 24) L.push("chaud : bois avant de partir, cours à l'ombre");
+  if (m.w >= 30) L.push(s.t === "course_frac" ? "vent fort : face au vent, garde l'effort, pas la vitesse" : "vent fort : pars face au vent, reviens vent dans le dos");
+  return L;
+}
+function meteoHtml(d, s){
+  if (!OUTDOOR.includes(s.t) || !s.h) return "";
+  meteoLoad();
+  const m = meteoAt(d, Number(s.h.split(":")[0])); if (!m) return "";
+  const c = meteoConseil(m, s);
+  return `<div class="nw-meteo"><b>${Math.round(m.t)} °C${m.p >= 20 ? ` · pluie ${m.p} %` : ""}${m.w >= 25 ? ` · vent ${Math.round(m.w)} km/h` : ""}</b>${c.length ? `<span>${c.join(" ; ").replace(/^./, x => x.toUpperCase())}.</span>` : `<span>Temps correct pour courir dehors.</span>`}</div>`;
+}
+
+/* ---- un seul atelier, autant de fois qu'elle veut ---- */
+S.atel = lsGet("phm-atel", []);
+const AT = {run: false, t0: 0, raf: null};
+function atelSave(){ S.atel = S.atel.slice(-300); lsSet("phm-atel", S.atel); if (FS) FS.setDoc(FS.doc(FS.db, "equipes", team, "reglages", "ateliers"), {items: S.atel}).catch(writeErr); }
+function atelRender(){
+  const sel = $("atel-sel"); if (!sel) return;
+  if (!sel.options.length){ sel.innerHTML = TIMED.map((s, i) => `<option value="${s.n}">${s.n} · ${s.short}</option>`).join(""); sel.value = String(lsGet("phm-atel-k", TIMED[0].n)); }
+  const k = Number(sel.value), idx = TIMED.findIndex(s => s.n === k), L = S.atel.filter(x => x.k === k).sort((a, b) => b.at - a.at);
+  const best = L.length ? Math.min(...L.map(x => x.ms)) : null, full = S.essais.map(e => e.splits && e.splits[idx]).filter(v => v != null && isFinite(v)), bf = full.length ? Math.min(...full) : null;
+  const today = L.filter(x => ymd(new Date(x.at)) === ymd(new Date()));
+  $("atel-info").innerHTML = `${best != null ? `Ton meilleur : <b>${fmt(best)}</b>` : "Pas encore d'essai sur cet atelier."}${bf != null ? ` · sur le parcours complet : <b>${fmt(bf)}</b>` : ""}`;
+  $("atel-list").innerHTML = today.length ? `<p class="note">Aujourd'hui : ${today.slice(0, 12).map(x => `<span class="atel-t${x.ms === best ? " best" : ""}">${fmt(x.ms)}</span>`).join(" ")}</p>` : "";
+}
+function atelTick(){ $("atel-time").textContent = fmt(performance.now() - AT.t0); AT.raf = requestAnimationFrame(atelTick); }
+document.addEventListener("change", e => { if (e.target.id === "atel-sel"){ lsSet("phm-atel-k", Number(e.target.value)); $("atel-time").textContent = "0:00.0"; atelRender(); } });
+document.addEventListener("click", e => {
+  const b = e.target.closest("#atel-go"); if (!b) return;
+  try { LL.ctx = LL.ctx || new (window.AudioContext || window.webkitAudioContext)(); LL.ctx.resume(); } catch(err){}
+  if (!AT.run){ AT.run = true; AT.t0 = performance.now(); b.textContent = "Stop"; b.classList.add("on"); try { tone(1200, 0.12, LL.ctx.currentTime); } catch(err){} atelTick(); return; }
+  AT.run = false; cancelAnimationFrame(AT.raf); const ms = Math.round(performance.now() - AT.t0); b.textContent = "Départ"; b.classList.remove("on");
+  $("atel-time").textContent = fmt(ms);
+  const k = Number($("atel-sel").value), prev = S.atel.filter(x => x.k === k).map(x => x.ms), rec = prev.length && ms < Math.min(...prev);
+  S.atel.push({at: Date.now(), k, ms}); atelSave(); atelRender();
+  try { tone(rec ? 1760 : 880, 0.18, LL.ctx.currentTime); } catch(err){}
+  if (rec && voixOn()) say(`Record sur cet atelier : ${fr((ms / 1000).toFixed(1))} secondes.`);
+});
 
 function renderAll(){ renderAthena(); renderLove(); renderHome(); renderPlanAll(); renderHello(); renderTiles(); renderSetup(); renderSplits(); renderRecos(); renderWeek(); renderMesures(); renderNuHome(); renderPoint(); if (!$("v-nutrition").hidden) renderNutrition(); if (!$("v-progres").hidden) renderProg(); if (!$("v-corps").hidden) renderCorps(); renderTrophees(); }
 setStatus(); renderChrono(); renderSeance(); renderLucBareme(); renderAteliers(); renderAll();
