@@ -306,6 +306,19 @@ async function pushApi(env, path, b){
   const team = String(b.equipe || "");
   if (!TEAM_RE.test(team)) return {error: "code invalide"};
   if (!env.VAPID_PRIVATE_JWK) return {configured: false};
+  // un événement de l'équipe : « elle a fini sa séance » (vers le téléphone de Rémy) ou « un mot de Rémy » (vers le sien)
+  if (path === "/push/evenement"){
+    const cible = b.cible === "mots" || b.cible === "seances" ? b.cible : null; if (!cible) return {error: "cible"};
+    if (env.LIMITER){ const {success} = await env.LIMITER.limit({key: "ev:" + team}); if (!success) return {error: "trop"}; }
+    const title = String(b.title || "Athéna").slice(0, 60), body = String(b.body || "").slice(0, 300);
+    const list = await env.GKV.list({prefix: `p:${team}:`}); let n = 0;
+    for (const k of list.keys){
+      const st = JSON.parse(await env.GKV.get(k.name) || "null"); if (!st || !st.sub || !(st.prefs && st.prefs[cible] === true)) continue;
+      const code = await sendPush(env, st.sub, {title, body, url: cible === "mots" ? "./index.html#accueil" : "./index.html#coach"}).catch(() => 0);
+      if (code === 404 || code === 410) await env.GKV.delete(k.name); else n++;
+    }
+    return {ok: true, n};
+  }
   if (path === "/push/abonner"){
     const sub = b.sub; if (!sub || !/^https:\/\//.test(sub.endpoint || "") || !sub.keys || !sub.keys.p256dh || !sub.keys.auth) return {error: "abonnement invalide"};
     const id = (await evId("push", sub.endpoint)).slice(3, 15), k = `p:${team}:${id}`, old = JSON.parse(await env.GKV.get(k) || "null") || {};

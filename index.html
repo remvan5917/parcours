@@ -1009,6 +1009,41 @@ nav.tabs.dock .dock-orb{background:none!important;box-shadow:none!important;padd
 .tour-btn button{border:0;border-radius:14px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;background:rgba(255,255,255,.09);color:#F4EDE4}
 .tour-btn .tour-next{flex:1;background:#F4EDE4;color:#140f1a}
 body.tour-on{overflow:hidden}
+.pj{gap:10px}.pj-head{display:flex;justify-content:space-between;align-items:baseline}
+.pj-big{font-family:var(--display);font-size:2.8rem;font-weight:700;line-height:1}.pj-big small{font-size:1.1rem;color:var(--muted);margin:0 4px}
+.pj-row{display:grid;grid-template-columns:90px 1fr;gap:2px 10px;border-top:1px solid var(--line);padding-top:8px}.pj-row span{grid-row:span 2;font-weight:600}.pj-row em{font-style:normal;color:var(--muted);font-size:.88rem}
+.pj-cib{display:flex;flex-direction:column;gap:4px;background:var(--floor);border-radius:12px;padding:10px 12px}.pj-cib div{display:flex;gap:10px;font-size:.9rem}.pj-cib b{min-width:46px}
+.jj-band{margin-top:12px;display:flex;flex-direction:column;gap:2px;background:rgba(232,198,138,.14);border:1px solid rgba(232,198,138,.35);border-radius:14px;padding:10px 12px;font-size:.9rem;color:rgba(255,255,255,.88)}.jj-band b{color:#E8C68A}
+.jj h1{color:#fff;margin:4px 0 6px}.jj-sub{color:rgba(255,255,255,.85);margin:8px 0}
+.jj-list{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.jj-it{display:flex;gap:10px;align-items:center;text-align:left;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:12px;padding:10px 12px;font:inherit;cursor:pointer}
+.jj-it i{width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.4);display:grid;place-items:center;font-style:normal;font-weight:800;flex:none}.jj-it.on i{background:#6CC892;border-color:#6CC892;color:#0b1a12}
+.jj-mot,.mot-now,.rate-mot{background:rgba(224,86,127,.14);border:1px solid rgba(224,86,127,.35);border-radius:14px;padding:10px 12px;margin-top:12px;text-align:left}
+.jj-mot b,.mot-now b,.rate-mot b{color:#FF9BB5;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}.jj-mot p,.mot-now p,.rate-mot p{margin:4px 0 0;color:#fff;font-size:1rem}
+.mot-now button{margin-top:8px;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+.mot-f{display:flex;flex-direction:column;gap:8px}.mot-f textarea,.mot-f select{font:inherit;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--floor);color:var(--ink)}
+.mot-l{display:flex;flex-direction:column;gap:8px}.mot-i{border-top:1px solid var(--line);padding-top:8px}.mot-i p{margin:0 0 2px}.mot-i span{font-size:.8rem;color:var(--muted);margin-right:10px}
+.qz-card{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 14px;font:inherit;color:var(--ink);cursor:pointer}
+.qz-card b{display:block}.qz-card small{color:var(--muted);font-size:.84rem}
+.qz-ic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#5B3E96,#8E5BC9);color:#fff;font-family:var(--display);font-weight:700;font-size:.85rem}
+.qz-ov{position:fixed;inset:0;z-index:118;background:radial-gradient(110% 70% at 50% 15%,#221a33 0%,#0B0A10 65%);color:#F4EDE4;overflow-y:auto;padding:calc(16px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom))}
+.qz-x{background:rgba(255,255,255,.09);color:#F4EDE4;border:0;border-radius:999px;padding:9px 15px;font:inherit;font-weight:600;cursor:pointer}
+.qz-in{max-width:560px;margin:18px auto 0;display:flex;flex-direction:column;gap:12px}
+.qz-top{display:flex;justify-content:space-between;align-items:baseline}.qz-top .kicker{color:#E8C68A}
+.qz-q{font-family:var(--display);font-size:1.6rem;line-height:1.15;margin:0;color:#fff}.qz-h{text-align:center;font-family:var(--display);font-size:3rem;margin:0;color:#fff}
+.qz-c{display:flex;flex-direction:column;gap:8px}
+.qz-c button{text-align:left;background:#1C1926;border:1px solid #2A2634;color:#F4EDE4;border-radius:14px;padding:13px 14px;font:inherit;font-size:1rem;cursor:pointer}
+.qz-c button.ok{background:rgba(108,200,146,.2);border-color:#6CC892}.qz-c button.ko{background:rgba(240,138,108,.18);border-color:#F08A6C}
+.qz-ex{margin:0;font-size:.95rem;line-height:1.45;color:#E9E2EE}.qz-in .link{align-self:center;color:#A39DAE}
+.pj-ov{position:fixed;inset:0;z-index:120;background:#000;color:#fff;overflow:hidden}
+.pj-ov video,.pj-ov canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.pj-top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 14px 24px;background:linear-gradient(#000c,#0000)}
+.pj-top button,#pj-reset{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;padding:9px 14px;font:inherit;font-weight:600;cursor:pointer}
+.pj-bot{position:absolute;left:0;right:0;bottom:0;padding:24px 16px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(#0000,#000d);display:flex;flex-direction:column;gap:8px}
+.pj-n{display:flex;align-items:baseline;gap:10px}.pj-n b{font-family:var(--display);font-size:4rem;line-height:1}.pj-n span{color:#ccc}
+.pj-list{display:flex;flex-wrap:wrap;gap:6px}.pj-list span{border-radius:999px;padding:3px 10px;font-weight:700;font-size:.85rem}.pj-list .ok{background:#6CC892;color:#0b1a12}.pj-list .ko{background:#F08A6C;color:#1a0b08}
+#pj-msg{margin:0;font-size:1.02rem}.pj-note{margin:0;font-size:.76rem;color:#aaa}
+
 /* séance guidée */
 .guide-ov{position:fixed;inset:0;z-index:118;background:radial-gradient(120% 70% at 50% 18%,#17251e 0%,#0B0A10 65%);color:#F4EDE4;display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));overflow:hidden}
 .gd-top{display:flex;align-items:center;gap:12px}.gd-top span{font-size:.85rem;color:#A39DAE;flex:1;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1155,6 +1190,7 @@ body.ov-open nav.tabs{display:none}
     <button type="button" data-goto="corps"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="4"/><path d="M9 10l3 3 3-3"/></svg>Pesée</button>
     <button type="button" data-quick="forme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9 14c1.5 1.5 4.5 1.5 6 0M9 10h.01M15 10h.01"/></svg>Ma forme</button>
   </div>
+  <div id="qz-slot"></div>
   <div class="nw-solo"><button type="button" data-goto="luc">Faire un Luc Léger</button><button type="button" data-goto="parcours">Chronométrer un parcours</button><button type="button" data-goto="frac">Minuteur fractionné</button></div>
   <div class="install-zone">
     <div class="panel install-help" id="install-help" hidden></div>
@@ -1349,6 +1385,7 @@ body.ov-open nav.tabs{display:none}
 <!-- =================== TESTS =================== -->
 <section class="view" id="v-tests" data-view="tests" hidden>
   <div class="trainnav"></div>
+  <button type="button" class="co-film" data-pj="1"><span class="co-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span><b>Le juge des pompes</b><small>Pose ton téléphone : Athéna compte tes pompes et dit si elles seraient comptées au concours.</small></span></button>
   <div class="panel">
     <h3>Note un test</h3>
     <p class="note">Combien de temps tu tiens suspendue, combien de pompes tu fais d'affilée, à quelle hauteur tu traverses la poutre sans les mains, combien de km tu cours sans t'arrêter.</p>
@@ -1408,6 +1445,7 @@ body.ov-open nav.tabs{display:none}
     <div class="time" id="atel-time">0:00.0</div>
     <button class="go" id="atel-go" type="button">Départ</button>
     <p class="note" id="atel-info"></p>
+    <button type="button" class="ghost" data-pj="1">Faire juger mes pompes par Athéna (caméra)</button>
     <div id="atel-list"></div>
   </div>
   <div class="panel">
@@ -1576,6 +1614,7 @@ body.ov-open nav.tabs{display:none}
 <section class="view" id="v-coach" data-view="coach" hidden>
   <div class="moi-seg" role="tablist"><button type="button" data-goto="progres">Progrès</button><button type="button" data-goto="corps">Corps</button><button type="button" data-goto="nutrition">Nutrition</button><button type="button" data-goto="coach">Athéna</button></div>
   <h2>Athéna</h2>
+  <div class="panel" id="mots"></div>
   <div class="ath-head"><span class="ath-ava" data-athena></span><div><h3>Athéna</h3><p class="note">Ta coach · Force &amp; stratégie</p></div></div>
   <p class="note">Chaque semaine, Athéna fait ton bilan et te donne ses recommandations, gardés en archive (flèches pour revoir les semaines passées). En dessous, tes priorités du moment et la discussion avec elle.</p>
   <div class="panel" id="rapport">
@@ -1644,8 +1683,10 @@ body.ov-open nav.tabs{display:none}
     <div class="score luc" id="score-luc"></div>
   </div>
   <p class="note" id="score-avg" hidden></p>
+  <div class="panel pj" id="projection"></div>
   <button type="button" class="co-film" id="film-sem-go"><span class="co-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span><b>Ta semaine en film</b><small>Athéna te raconte ta semaine, à voix haute : séances, km, tests, et la suite.</small></span></button>
   <div class="panel" id="trophees"></div>
+  <div class="panel" id="convoc"></div>
   <p class="note">Ta note de sport est la moyenne de ces deux notes, coefficient 8 dans le concours. Sous 7/20 à l'une des deux, c'est éliminatoire.</p>
   <div class="panel">
     <h3>Tes objectifs datés</h3>
@@ -1717,6 +1758,12 @@ body.ov-open nav.tabs{display:none}
   <input type="file" id="cam-file" accept="image/*" capture="environment" hidden>
 </div>
 <div id="co-view" class="co-view" hidden></div>
+<div id="pj-ov" class="pj-ov" hidden>
+  <video id="pj-v" playsinline muted autoplay></video><canvas id="pj-cv"></canvas>
+  <div class="pj-top"><button type="button" id="pj-x">Fermer</button><b>Le juge des pompes</b><button type="button" id="pj-flip">Retourner</button></div>
+  <div class="pj-bot"><div class="pj-n"><b id="pj-count">0</b><span>pompes valables</span></div><div class="pj-list" id="pj-list"></div><p id="pj-msg"></p><p class="pj-note">Analyse dans ton téléphone : rien n'est filmé ni envoyé. Une aide pour t'entraîner, pas l'avis officiel du jury.</p><button type="button" id="pj-reset">Recommencer</button></div>
+</div>
+<div id="qz-ov" class="qz-ov" hidden><button type="button" class="qz-x" id="qz-x">Fermer</button><div id="qz-in" class="qz-in"></div></div>
 <div id="tour" class="tour" hidden><div class="tour-hole" id="tour-hole"></div><div class="tour-bub" id="tour-bub"></div></div>
 <input type="file" id="co-import-f" accept="image/*" multiple hidden>
 <div id="co-imp" class="co-imp" hidden></div>
@@ -1743,6 +1790,7 @@ body.ov-open nav.tabs{display:none}
     <p class="rate-q">C'était comment ?</p>
     <div class="rate-3"><button type="button" data-rpe-pick="facile" aria-pressed="false">Facile</button><button type="button" data-rpe-pick="moyen" aria-pressed="false">Moyen</button><button type="button" data-rpe-pick="dur" aria-pressed="false">Dur</button></div>
     <div id="rate-km-box"><p class="rate-q">Distance (si tu l'as)</p><div class="rate-km"><button type="button" id="rate-kmm" aria-label="Moins">−</button><b id="rate-km">Pas notée</b><button type="button" id="rate-kmp" aria-label="Plus">+</button></div></div>
+    <div class="rate-mot" id="rate-mot" hidden></div>
     <label class="rate-repl" id="rate-repl" hidden><input type="checkbox" id="rate-repl-c" checked> <span id="rate-repl-t"></span></label>
     <button type="button" class="nw-go" id="rate-ok">Enregistrer</button>
     <button type="button" class="link" id="rate-x">Plus tard</button>
@@ -2080,6 +2128,14 @@ async function connectFirebase(){
   F.onSnapshot(F.doc(db, "equipes", team, "reglages", "fait"), snap => {
     if (snap.exists()){ S.fait = snap.data(); lsSet("phm-fait", S.fait); renderToday(); renderTiles(); renderSetup(); }
     else if (S.fait) F.setDoc(F.doc(db, "equipes", team, "reglages", "fait"), S.fait).catch(() => {});
+  }, () => {});
+  F.onSnapshot(F.doc(db, "equipes", team, "reglages", "mots"), snap => {
+    if (snap.exists()){ S.mots = (snap.data().items || []); lsSet("phm-mots", S.mots); if (typeof renderMots === "function"){ renderMots(); renderNow(); } }
+    else if (S.mots && S.mots.length) F.setDoc(F.doc(db, "equipes", team, "reglages", "mots"), {items: S.mots}).catch(() => {});
+  }, () => {});
+  F.onSnapshot(F.doc(db, "equipes", team, "reglages", "quiz"), snap => {
+    if (snap.exists()){ S.quiz = (snap.data().items || []); lsSet("phm-quiz", S.quiz); if (typeof renderNow === "function") renderNow(); }
+    else if (S.quiz && S.quiz.length) F.setDoc(F.doc(db, "equipes", team, "reglages", "quiz"), {items: S.quiz}).catch(() => {});
   }, () => {});
   F.onSnapshot(F.doc(db, "equipes", team, "reglages", "ateliers"), snap => {
     if (snap.exists()){ S.atel = (snap.data().items || []); lsSet("phm-atel", S.atel); if (typeof atelRender === "function") atelRender(); }
@@ -2892,6 +2948,8 @@ Répétitions générales : ${(S.simus || []).slice(-4).map(h => `${ymd(new Date
 Calendrier officiel du concours : ${CONCOURS.map(c => c.d + " " + c.t).join(" ; ")}. Inscription : ${(S.profil || {}).inscrit ? "faite" : "pas encore confirmée dans l'appli (à rappeler avant le 18 janvier 18 h)"}. Elle prépare aussi les épreuves écrites du 9 mars : pas de grosse séance la veille.
 Objectifs datés pas encore atteints : ${O || "aucun"}
 Corps (relevés notés par elle ; les photos restent privées sur son téléphone) : ${corpsCoach()}.
+Projection de sa note le jour J (estimation de l'appli) : ${(() => { const P = projection(); return P.lo != null ? `${fr(Math.round(P.lo * 10) / 10)} à ${fr(Math.round(P.hi * 10) / 10)}/20` : "pas assez de tests"; })()}. Convocation : ${(() => { const c = (S.profil || {}).convoc; return c && c.date ? c.date + (c.heure ? " à " + c.heure : "") + (c.lieu ? ", " + c.lieu : "") : "pas encore reçue"; })()}.
+Entraînement aux écrits (QCM du jour dans l'appli) : ${(() => { const q = quizStats(); return q.n ? `${q.pct} % de bonnes réponses sur ${q.n} questions, série ${q.st} j` : "pas encore commencé"; })()}. Les écrits du 9 mars comprennent une étude de cas (2 h, éliminatoire sous 5/20) et deux QCM (culture générale, langue), éliminatoires sous 7/20.
 Forme du jour estimée par l'appli : ${(() => { const F = forme(); return F.known ? F.sc + " % (" + F.why.join(", ") + ")" : "pas encore renseignée ce matin"; })()}. Si elle est basse, propose d'alléger, sans insister.
 Ateliers travaillés seuls (meilleurs temps) : ${TIMED.map(t => { const L = (S.atel || []).filter(x => x.k === t.n); return L.length ? t.short + " " + fmt(Math.min(...L.map(x => x.ms))) : ""; }).filter(Boolean).join(" ; ") || "aucun"}.
 Nutrition : ${P.poids ? `objectif « ${({seche: "sécher en douceur", maintien: "garder son poids", muscle: "prendre du muscle"})[P.obj] || "sécher en douceur"} »${T0 ? `, besoins du jour ${T0.kcal} kcal dont ${T0.sport} kcal de sport, ${T0.p} g de protéines` : ""}` : "profil pas rempli"}.
@@ -3124,7 +3182,7 @@ const RECORD_MOTS = [
   "Record battu, la guerrière ! <i>♥</i> Ton Rémy",
   "Encore mieux que la dernière fois. Tu m'impressionnes. <i>♥</i> Ton Rémy"
 ];
-const recordMot = () => RECORD_MOTS[Math.floor(Math.random() * RECORD_MOTS.length)];
+const recordMot = () => { const m = typeof motPour === "function" ? motPour("record") : null; if (m){ motLu(m.id); setTimeout(() => { try { say("Rémy t'a laissé un mot pour ce record. " + m.txt, {force: true}); } catch(e){} }, 3500); return esc(m.txt) + " <i>♥</i> Ton Rémy"; } return RECORD_MOTS[Math.floor(Math.random() * RECORD_MOTS.length)]; };
 
 /* ======================= PROGRAMME (blocs, planning A/B, objectifs, lieux, agenda) ======================= */
 const DAYS = ["", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"];
@@ -3865,7 +3923,7 @@ async function pushSubscribe(){
     if (!sub) sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: Uint8Array.from(atob(VAPID_PUBLIC.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - VAPID_PUBLIC.length % 4) % 4)), c => c.charCodeAt(0))});
     const r = await pushCall("abonner", {sub: sub.toJSON()});
     if (!r.id) throw new Error(r.error || "refus");
-    lsSet("phm-push", {id: r.id, prefs: {matin: true, soir: true}});
+    lsSet("phm-push", {id: r.id, prefs: {matin: true, soir: true}}); pushRole();
     await pushCall("test", {id: r.id});
     setSync("Notifications activées : tu viens d'en recevoir une pour essayer.");
   } catch(e){ setSync("Impossible d'activer les notifications : " + (e.message || e), true); }
@@ -5264,11 +5322,14 @@ function weekCount(){
 }
 function renderNow(){
   const el = $("hero-main"); if (!el) return;
+  if ($("qz-slot") && typeof quizHtml === "function") $("qz-slot").innerHTML = quizHtml();
   if (typeof meteoLoad === "function") meteoLoad();
   const now = new Date(), h = now.getHours(), wt = weekType(now), sk = streak(), wc = weekCount();
   const head = `<div class="nw-top"><div><div class="kick">${now.toLocaleDateString("fr-FR", {weekday: "long", day: "numeric", month: "long"})}</div><h1>${h < 12 ? "Bonjour" : h < 18 ? "Bon après-midi" : "Bonsoir"}</h1></div>
     <div class="nw-chips"><span class="wtag w${wt}">Semaine ${wt}</span>${sk ? `<span class="nw-streak" title="Jours d'affilée"><svg viewBox="0 0 24 24"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-4 2-5 0 2 1 3 2 3 0-4-1-6 1-9z"/></svg>${sk} j</span>` : ""}<span class="nw-wk">${wc.ok}/${wc.tot} cette semaine</span></div></div>`;
   if (planEmpty()){ el.innerHTML = head + `<div class="nw-card"><p>${notLinked() ? `<button type="button" class="link" style="color:#FFB07F" data-goto="reglages" data-anchor="share">Relie ce téléphone à votre espace ›</button>` : `<button type="button" class="link" style="color:#FFB07F" data-goto="plan" data-anchor="planning-panel">Remplis ton planning ›</button>`}</p></div>`; return; }
+  const cv = (S.profil || {}).convoc;
+  if (cv && cv.date && daysToJ() === 0){ renderJourJ(el); return; }
   const P = nowPick();
   if (!P){ el.innerHTML = head + `<div class="nw-card"><div class="nw-lab">Repos</div><h2>Rien de prévu cette semaine</h2></div>`; return; }
   const {s, d, when} = P, x = session(s.t, d, s.h), A = actionOf(s, d), cat = weekType(d);
@@ -5276,7 +5337,7 @@ function renderNow(){
   const nm = (x.titre || typeLabel(s.t)).replace(/^Course · /, "Course · ");
   const prep = (PREP[s.t] || "").split(/ ; |, /).filter(Boolean).slice(0, 3);
   const key = ymd(d) + "|" + slotKey(s);
-  el.innerHTML = head + nowCheckin(ymd(d) === ymd(new Date()) ? s : null) + `<div class="nw-card w${cat}">
+  el.innerHTML = head + motNowHtml() + ((S.profil || {}).convoc && (S.profil || {}).convoc.date ? jjBanner() : "") + nowCheckin(ymd(d) === ymd(new Date()) ? s : null) + `<div class="nw-card w${cat}">
     <div class="nw-lab">${lab}</div>
     <h2>${esc(nm)}</h2>
     <div class="nw-when"><span class="wtag w${cat}">Sport · semaine ${cat}</span>${s.duo ? `<span class="wtag love">avec Rémy ♥</span>` : ""}${x.lieu ? `<span>${esc(x.lieu.split(/[,(]/)[0].trim())}</span>` : ""}${s.h ? `<span>${slotHours(s)}</span>` : ""}</div>
@@ -5352,6 +5413,7 @@ function rateOpen(d, s, min){
   $("rate-t").textContent = s ? slotTitle(s, d) : "Séance libre";
   $("rate-sub").textContent = min ? `${min} min · bravo` : s ? `${dLong(ymd(d))}${s.h ? " · " + fmtH(s.h) : ""}` : "";
   $("rate-km-box").hidden = !run; $("rate-km").textContent = "Pas notée";
+  const mf = motPour("fin"); $("rate-mot").hidden = !mf; if (mf){ $("rate-mot").innerHTML = `<b>Un mot de Rémy</b><p>« ${esc(mf.txt)} »</p>`; motLu(mf.id); setTimeout(() => say("Rémy t'a laissé un mot. " + mf.txt, {force: true}), 2200); }
   document.querySelectorAll("[data-rpe-pick]").forEach(b => b.setAttribute("aria-pressed", "false"));
 }
 function rateClose(){ $("rate-ov").hidden = true; if ($("guide-ov").hidden) document.body.classList.remove("ov-open"); }
@@ -5365,6 +5427,7 @@ document.addEventListener("click", e => {
     if (RATE.s) markDone(RATE.d, RATE.s, X);
     else if (RATE.repl && $("rate-repl-c").checked) markDone(new Date(new Date().setHours(12, 0, 0, 0)), RATE.repl, X);
     else logFree(X);
+    if (!estRemy()) relaisEvenement("seances", `${prenom() || "Elle"} a fini sa séance`, `${RATE.s ? slotTitle(RATE.s, RATE.d) : "Une séance libre"}${X.rpe ? " · ressenti " + X.rpe : ""}${X.km ? " · " + fr(X.km) + " km" : ""}${X.min ? " · " + X.min + " min" : ""}. Envoie-lui un mot ?`);
     rateClose(); $("guide-ov").hidden = true; document.body.classList.remove("ov-open");
     if (voixOn()) say(RATE.rpe === "dur" ? "C'est noté. Bien joué d'avoir tenu, récupère bien." : "C'est noté. Bravo.");
     window.scrollTo({top: 0, behavior: "smooth"});
@@ -5378,6 +5441,7 @@ const GD = {G: null, A: null, ph: [], i: 0, end: 0, left: 0, run: false, t: null
 function guideParams(d, s, kind){
   const x = d && s ? session(s.t, d, s.h) : {L: []}, txt = stripTags((x.L || []).join(" "));
   const min = Number((txt.match(/(\d+) min/) || [])[1]) || 30, kmh = (txt.match(/environ ([\d,]+) km\/h/) || [])[1] || (() => { const lv = bestLuc(), tp = lv == null ? 6 : Math.min(9, Math.max(6, Math.floor(lv) + 2)); return fr(speedOf(tp)); })();
+  if (kind === "warm") return {kind: "warm", pli: 0};
   const k = kind || (s && s.t === "course_frac" && x.timer ? "frac" : s && s.t === "course_rec" ? "rec" : "cont");
   if (k === "frac"){ const t = x.timer || frSettings(); return {kind: "frac", warm: 15, sets: t.sets || 1, reps: t.reps, work: t.work, rest: t.rest, setRest: t.setRest || 0, kmh, cool: 10, pli: 20}; }
   if (k === "rec") return {kind: "rec", min: s ? (min || 25) : 25, lines: 4, pli: 20};
@@ -5398,12 +5462,18 @@ function guidePhases(G){
   } else if (G.kind === "rec"){
     P.push({n: "Footing", s: Math.max(1, G.min) * 60, pace: "Très facile", cue: `${G.min} minutes très faciles. Tu dois pouvoir parler sans effort.`, mid: "Moitié faite. Reste tranquille.", c: "#2EB872"});
     for (let i = 1; i <= G.lines; i++){ P.push({n: "Lignes droites", s: 20, pace: "Accélère sur 80 m", rep: `Ligne ${i} / ${G.lines}`, cue: i === 1 ? `${G.lines} lignes droites. Accélère progressivement.` : "Accélère !", c: "#F08A6C"}); P.push({n: "Lignes droites", s: 60, pace: "Retour en marchant", rep: `Récupération ${i} / ${G.lines}`, cue: "Reviens en marchant.", c: "#2BA8E8"}); }
+  } else if (G.kind === "warm"){
+    P.push({n: "Footing", s: 300, pace: "Très léger", cue: "On s'échauffe. 5 minutes de footing très léger, respire tranquillement.", c: "#2EB872"});
+    [["Montées de genoux", "Montées de genoux, sur place ou en avançant."], ["Talons-fesses", "Talons-fesses, souple."], ["Pas chassés", "Pas chassés, d'un côté puis de l'autre."], ["Foulées bondissantes", "Foulées bondissantes, légères."]].forEach(([n, c]) => P.push({n: "Gammes", s: 60, pace: n, cue: c, c: "#E8C68A"}));
+    for (let i = 1; i <= 3; i++){ P.push({n: "Accélérations", s: 20, pace: "Accélère progressivement", rep: `${i} / 3`, cue: i === 1 ? "Trois accélérations progressives. Sans forcer." : "Accélère.", c: "#F08A6C"}); P.push({n: "Accélérations", s: 40, pace: "Marche", rep: `Récupération ${i} / 3`, cue: "Marche, respire.", c: "#2BA8E8"}); }
+    P.push({n: "Mobilité", s: 180, pace: "Chevilles, hanches, épaules", cue: "Mobilité : chevilles, hanches, épaules. Tu es prête. Tu vas tout donner.", c: "#2EB872"});
   } else P.push({n: "Course", s: Math.max(1, G.min) * 60, pace: "Allure facile", cue: `${G.min} minutes à allure facile. Tu dois pouvoir parler en courant.`, mid: "Moitié faite. Même rythme, relâche les épaules.", c: "#2EB872"});
   if (G.pli) P.push({n: "Souplesse", s: G.pli * 60, pace: `Pliability · ${G.pli} min`, cue: `Bravo. Maintenant ${G.pli} minutes de souplesse avec Pliability : c'est ce qui fait progresser.`, c: "#E8C68A"});
   return P;
 }
 const GF = {frac: [["warm", "Échauffement", "min", 0, 30, 1], ["sets", "Séries", "", 1, 6, 1], ["reps", "Répétitions par série", "", 1, 30, 1], ["work", "Vite", "s", 10, 600, 5], ["rest", "Lent", "s", 10, 600, 5], ["setRest", "Pause entre séries", "s", 0, 600, 15], ["cool", "Retour au calme", "min", 0, 30, 1], ["pli", "Souplesse (Pliability)", "min", 0, 40, 5]],
   cont: [["min", "Durée de course", "min", 5, 120, 5], ["pli", "Souplesse (Pliability)", "min", 0, 40, 5]],
+  warm: [],
   rec: [["min", "Footing", "min", 5, 60, 5], ["lines", "Lignes droites", "", 0, 10, 1], ["pli", "Souplesse (Pliability)", "min", 0, 40, 5]]};
 function gdAdvice(G, A){
   const tot = g => g.kind === "frac" ? g.reps * g.sets * g.work : g.min;
@@ -5419,7 +5489,7 @@ function gdAdvice(G, A){
 function guideOpen(d, s, kind){
   GD.d = d; GD.s = s; GD.full = guideParams(d, s, kind); const ad = adaptParams(GD.full, d, s); GD.A = ad.A; GD.note = ad.note; GD.G = JSON.parse(JSON.stringify(GD.A));
   $("guide-ov").hidden = false; document.body.classList.add("ov-open");
-  $("gd-title").textContent = s ? slotTitle(s, d) : kind === "frac" ? "Fractionné libre" : "Course libre";
+  $("gd-title").textContent = s ? slotTitle(s, d) : kind === "warm" ? "Échauffement du jour J" : kind === "frac" ? "Fractionné libre" : "Course libre"; GD.motDit = false;
   $("gd-run").hidden = true; $("gd-setup").hidden = false; gdSetupDraw();
 }
 function gdSetupDraw(){
@@ -5454,6 +5524,8 @@ function gdSet(i){
   const nx = GD.ph[GD.i + 1]; $("gd-next").textContent = nx ? `${nx.rep ? nx.pace : nx.n} · ${gdFmt(nx.s)}` : "Fin de la séance";
   const G = gdGroups(); $("gd-bars").innerHTML = G.map(g => `<i><b style="width:${GD.i > g.b ? 100 : GD.i < g.a ? 0 : Math.round((GD.i - g.a) / (g.b - g.a + 1) * 100)}%"></b></i>`).join("");
   if (voixOn()){ say(p.cue, {force: true}); if (GD.ph[GD.i + 1]) prefetchVoice([GD.ph[GD.i + 1].cue]); }
+  const md = typeof motPour === "function" ? motPour("dur") : null;
+  if (md && !GD.motDit && GD.G && GD.G.kind !== "warm" && GD.i >= Math.floor(GD.ph.length * 0.5) && /VITE|Allure|Très facile/.test(p.pace)){ GD.motDit = true; motLu(md.id); setTimeout(() => { if ($("guide-ov").hidden) return; $("gd-cue").textContent = "Rémy : « " + md.txt + " »"; say("Rémy t'a laissé un mot. " + md.txt, {force: true}); }, 2600); }
   if (GD.i > 0) try { tone(1320, 0.22, LL.ctx.currentTime); } catch(e){}
   gdDraw();
 }
@@ -5599,6 +5671,11 @@ function adaptParams(P, d, s){
     if (A.kind === "frac"){ A.reps = Math.max(4, Math.round(A.reps * 0.75)); A.kmh = fr(String(Math.max(6, Number(String(A.kmh).replace(",", ".")) - 0.5))); }
     else A.min = Math.max(10, Math.round(A.min * 0.75 / 5) * 5);
     notes.push(`Forme du jour ${F.sc} % (${F.why.slice(0, 2).join(", ") || "fatigue"}) : j'ai allégé ta séance d'un quart.`);
+  }
+  const cvd = (S.profil || {}).convoc, jj = cvd && cvd.date ? daysToJ() : null;
+  if (s && jj != null && jj >= 1 && jj <= 7 && A.kind !== "warm"){
+    if (A.kind === "frac") A.reps = Math.max(3, Math.round(A.reps * 0.6)); else A.min = Math.max(10, Math.round(A.min * 0.6 / 5) * 5);
+    notes.push(`Affûtage J−${jj} : même intensité, moins de volume, pour arriver fraîche.`);
   }
   const m = s && d && s.h ? meteoAt(d, Number(s.h.split(":")[0])) : null;
   if (m && m.ta <= 2 && A.kind === "frac"){ A.warm += 5; notes.push(`Il fera ${Math.round(m.t)} °C : 5 minutes d'échauffement en plus.`); }
@@ -5787,7 +5864,269 @@ addEventListener("resize", () => { if (TR.on) tourPlace(tourTarget(TOUR[TR.i]), 
 // la première fois après la mise à jour : la visite se lance d'elle-même
 setTimeout(() => { if (!lsGet("phm-tour-v1", null) && !planEmpty() && !$("v-accueil").hidden && $("noyau-ov").hidden) tourOpen(); }, 2500);
 
-function renderAll(){ renderAthena(); renderLove(); renderHome(); renderPlanAll(); renderHello(); renderTiles(); renderSetup(); renderSplits(); renderRecos(); renderWeek(); renderMesures(); renderNuHome(); renderPoint(); if (!$("v-nutrition").hidden) renderNutrition(); if (!$("v-progres").hidden) renderProg(); if (!$("v-corps").hidden) renderCorps(); renderTrophees(); }
+/* ======================= 1. TA NOTE LE JOUR J : projection honnête à partir de ses vrais tests ======================= */
+const examDay = () => { const c = (S.profil || {}).convoc; return parseDay((c && c.date) || S.exam || "2027-03-29"); };
+const daysToJ = () => Math.round((examDay() - new Date(new Date().setHours(12, 0, 0, 0))) / 864e5);
+function regularite(){ // part des courses prévues vraiment faites sur 4 semaines
+  const today = new Date(new Date().setHours(12, 0, 0, 0)); let tot = 0, ok = 0;
+  for (let i = 1; i <= 28; i++){ const d = addDays(today, -i); if (d < calStart()) break; const F = (S.fait || {})[ymd(d)] || {}; slotsOn(d).filter(s => RUN_T.includes(s.t)).forEach(s => { tot++; if (F[slotKey(s)]) ok++; }); extrasOn(d).filter(x => x.t === "course").forEach(() => ok++); }
+  return tot ? Math.min(1, ok / tot) : 0.6;
+}
+const lucNoteOf = v => { const p = Math.floor(v), s = Math.round((v - p) * 60); return withBonus(lucBase(p, s)); };
+const lucTxtOf = v => { const p = Math.floor(v), s = Math.round((v - p) * 60 / 15) * 15; return s >= 60 ? `palier ${p + 1}` : `palier ${p}${s ? " + " + s + " s" : ""}`; };
+function projection(){
+  const w = Math.max(0, daysToJ() / 7), reg = regularite(), f = 0.5 + 0.5 * reg, out = {w: Math.round(w), reg};
+  const L = S.luc.slice().sort((a, b) => a.at - b.at), lb = bestLuc();
+  if (lb != null){
+    let gain = Math.min(3, w / 6) * f; // environ 1 palier toutes les 6 semaines d'entraînement régulier, 3 au plus
+    if (L.length >= 2 && L[L.length - 1].at - L[0].at > 21 * 864e5){ const slope = (lb - (L[0].palier + L[0].sec / 60)) / ((L[L.length - 1].at - L[0].at) / 6048e5); if (slope > 0) gain = Math.min(3, (gain + Math.min(0.4, slope) * w) / 2); }
+    out.luc = {now: lb, lo: lb + gain * 0.5, hi: lb + gain, nNow: lucNoteOf(lb), nLo: lucNoteOf(lb + gain * 0.5), nHi: lucNoteOf(lb + gain)};
+  }
+  const E = S.essais.filter(e => e.total), bp = E.length ? Math.min(...E.map(e => e.total)) / 1000 : null;
+  if (bp != null){
+    const g = Math.min(0.12, w * 0.007) * f; // jusqu'à 12 % plus rapide avec la technique et la répétition
+    out.phm = {now: bp, lo: bp * (1 - g * 0.5), hi: bp * (1 - g), nNow: withBonus(phmBase(bp)), nLo: withBonus(phmBase(bp * (1 - g * 0.5))), nHi: withBonus(phmBase(bp * (1 - g)))};
+  }
+  if (out.luc && out.phm){ out.lo = (out.luc.nLo + out.phm.nLo) / 2; out.hi = (out.luc.nHi + out.phm.nHi) / 2; }
+  return out;
+}
+function cibles(n){ // ce qu'il faut pour viser une note
+  let luc = null; for (let p = 3; p <= 12 && !luc; p++) for (let q = 0; q < 4; q++) if ((withBonus(lucBase(p, q * 15)) || 0) >= n){ luc = q ? `palier ${p} + ${q * 15} s` : `palier ${p}`; break; }
+  let phm = null; for (let s = 127; s >= 50; s--) if ((withBonus(phmBase(s)) || 0) >= n){ phm = s; break; }
+  return {luc, phm: phm != null ? "sous " + fmt((phm + 1) * 1000).replace(/\.\d$/, "") : null};
+}
+function renderProjection(){
+  const el = $("projection"); if (!el) return;
+  const P = projection(), r1 = v => fr((Math.round(v * 10) / 10).toFixed(1).replace(/\.0$/, "")), dj = daysToJ();
+  const row = (lab, o, txt) => o ? `<div class="pj-row"><span>${lab}</span><b>${txt(o.now)} · ${r1(o.nNow)}/20</b><em>→ jour J : ${r1(o.nLo)} à ${r1(o.nHi)}/20</em></div>` : `<div class="pj-row"><span>${lab}</span><b>pas encore de test</b><em>${lab === "Luc Léger" ? "fais un Luc Léger complet (palier 1)" : "chronomètre un parcours complet"} pour que je calcule</em></div>`;
+  const C = [12, 14, 16].map(n => ({n, ...cibles(n)}));
+  el.innerHTML = `<div class="pj-head"><span class="kicker">Ta note le jour J</span><span class="note">${dj >= 0 ? `dans ${dj} jours` : ""}</span></div>
+    ${P.lo != null ? `<div class="pj-big">${r1(P.lo)} <small>à</small> ${r1(P.hi)}<small>/20</small></div><p class="note">Si tu gardes ton rythme actuel (${Math.round(P.reg * 100)} % de tes courses cochées ces 4 dernières semaines). Plus tu es régulière, plus tu vas vers le haut de la fourchette.</p>` : `<p class="note">Il me faut un test de chaque épreuve pour projeter ta note.</p>`}
+    ${row("Luc Léger", P.luc, lucTxtOf)}${row("Parcours", P.phm, v => fmt(v * 1000))}
+    <div class="pj-cib"><span class="kicker">Pour viser</span>${C.map(c => `<div><b>${c.n}/20</b><span>Luc ${c.luc || "—"} · parcours ${c.phm || "—"}</span></div>`).join("")}</div>
+    <p class="note">Une estimation, pas une promesse : environ un palier gagné toutes les 6 semaines d'entraînement régulier, et jusqu'à 12 % de temps en moins sur le parcours. Elle se recalcule à chaque test.</p>`;
+}
+
+/* ======================= 2. MODE J−7 PUIS JOUR J ======================= */
+const JJ_LIST = [["convoc", "Ma convocation"], ["id", "Ma pièce d'identité"], ["tenue", "Tenue de sport + baskets (déjà portées)"], ["change", "Une tenue de rechange"], ["eau", "Eau + une collation (banane, barre)"], ["lunettes", "Élastique, montre sans GPS si tu veux"]];
+const JJ_DAYS = {7: "J−7 : vérifie ta convocation (date, heure, lieu) et prévois ton trajet. Dernière semaine : on garde l'intensité, on réduit le volume.", 5: "J−5 : dernière séance de qualité, courte. Couche-toi à heure fixe.", 3: "J−3 : prépare ton sac du jour J. Bois bien toute la journée.", 2: "J−2 : séance très légère ou repos. Mange normalement, rien de nouveau.", 1: "J−1 : repos. Pâtes ou riz ce soir, ton sac est prêt, couche-toi tôt. Tout le travail est fait."};
+function jjBanner(){
+  const j = daysToJ(); if (j < 1 || j > 7) return "";
+  const t = JJ_DAYS[j] || JJ_DAYS[[7, 5, 3, 2, 1].find(k => k <= j) || 1];
+  return `<div class="jj-band"><b>Affûtage · J−${j}</b><span>${t}</span></div>`;
+}
+function jjDepart(){ const c = (S.profil || {}).convoc || {}; if (!c.heure) return null; const [h, m] = c.heure.split(":").map(Number), t = h * 60 + m - (Number(c.trajet) || 30) - 45; return `${Math.floor(t / 60)} h ${String(((t % 60) + 60) % 60).padStart(2, "0")}`; }
+function renderJourJ(el){
+  const c = (S.profil || {}).convoc || {}, ck = lsGet("phm-jj-" + ymd(new Date()), {}), mot = motPour("jourj");
+  el.innerHTML = `<div class="jj"><div class="kick">${new Date().toLocaleDateString("fr-FR", {weekday: "long", day: "numeric", month: "long"})}</div><h1>C'est aujourd'hui.</h1>
+    <p class="jj-sub">${c.heure ? `Épreuves à ${fmtH(c.heure)}${c.lieu ? " · " + esc(c.lieu) : ""}. Départ conseillé : <b>${jjDepart()}</b>.` : "Regarde l'heure sur ta convocation et pars avec de la marge."}</p>
+    <div class="jj-list">${JJ_LIST.map(([k, l]) => `<button type="button" class="jj-it${ck[k] ? " on" : ""}" data-jj="${k}"><i>${ck[k] ? "✓" : ""}</i>${l}</button>`).join("")}</div>
+    <button type="button" class="nw-go" data-jj-warm="1"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Échauffement guidé · 15 min</button>
+    ${mot ? `<div class="jj-mot"><b>Un mot de Rémy</b><p>${esc(mot.txt)}</p></div>` : ""}
+    <p class="jj-sub">Le parcours d'abord, puis au moins 30 minutes avant le Luc Léger : marche, bois, garde-toi au chaud, et refais 5 minutes d'échauffement avant de partir. Tu es prête.</p></div>`;
+  if (mot) motLu(mot.id);
+  if (!lsGet("phm-jj-dit-" + ymd(new Date()), false) && voixOn()){ lsSet("phm-jj-dit-" + ymd(new Date()), true); say(`C'est aujourd'hui. Tu t'es préparée pour ce moment. Respire, vérifie ton sac, et fais ce que tu sais faire.${mot ? " Rémy t'a laissé un mot : " + mot.txt : ""}`); }
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-jj],[data-jj-warm]"); if (!b) return;
+  if (b.dataset.jjWarm){ guideOpen(null, null, "warm"); return; }
+  const k = "phm-jj-" + ymd(new Date()), ck = lsGet(k, {}); ck[b.dataset.jj] = !ck[b.dataset.jj]; lsSet(k, ck); renderNow();
+});
+function renderConvoc(){
+  const el = $("convoc"); if (!el) return;
+  const c = (S.profil || {}).convoc || {};
+  el.innerHTML = `<h3>Ma convocation</h3><p class="note">Dès que tu l'as reçue : Athéna passe en mode affûtage 7 jours avant, puis en mode Jour J le matin même.</p>
+    <form class="co-form" id="convoc-f"><label>Date<input type="date" name="date" value="${esc(c.date || "")}" min="2027-03-01" max="2027-06-30"></label><label>Heure<input type="time" name="heure" value="${esc(c.heure || "")}"></label>
+    <label class="wide">Lieu<input type="text" name="lieu" maxlength="80" value="${esc(c.lieu || "")}" placeholder="Ex : stade, ville"></label><label>Trajet (min)<input type="number" name="trajet" min="5" max="300" step="5" value="${esc(c.trajet || "")}" inputmode="numeric"></label>
+    <button type="submit" class="btn">Enregistrer</button></form>${c.date ? `<p class="note">Jour J : ${dLong(c.date)}${c.heure ? " à " + fmtH(c.heure) : ""}${jjDepart() ? ", départ conseillé " + jjDepart() : ""}.</p>` : `<p class="note">En attendant, Athéna compte jusqu'au ${dLong(ymd(examDay()))}, le début de la période des épreuves.</p>`}`;
+}
+document.addEventListener("submit", e => {
+  if (e.target.id !== "convoc-f") return; e.preventDefault();
+  const f = new FormData(e.target), c = {date: f.get("date") || "", heure: f.get("heure") || "", lieu: String(f.get("lieu") || "").trim(), trajet: Number(f.get("trajet")) || null};
+  saveProfil(Object.assign({}, S.profil || {}, {convoc: c})); setSync("Convocation enregistrée. Athéna s'organise autour de cette date.");
+});
+
+/* ======================= 3. LES MOTS DE RÉMY ======================= */
+S.mots = lsGet("phm-mots", []);
+const MOT_QUAND = {maintenant: "Tout de suite (elle reçoit une notification)", fin: "À la fin de sa prochaine séance", dur: "Pendant un moment dur (fractionné, course guidée)", record: "Quand elle bat un record", jourj: "Le jour J"};
+const estRemy = () => lsGet("phm-qui", "k") === "r";
+function motsSave(){ S.mots = S.mots.slice(-200); lsSet("phm-mots", S.mots); if (FS) FS.setDoc(FS.doc(FS.db, "equipes", team, "reglages", "mots"), {items: S.mots}).catch(writeErr); }
+function motPour(q){ if (estRemy()) return null; return S.mots.filter(m => !m.lu && m.quand === q).sort((a, b) => a.at - b.at)[0] || null; }
+function motLu(id){ const m = S.mots.find(x => x.id === id); if (m && !m.lu){ m.lu = Date.now(); motsSave(); } }
+async function relaisEvenement(cible, title, body){ try { if (!team || !AGENDA_BASE) return; await fetch(AGENDA_BASE + "/push/evenement", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({equipe: team, cible, title, body: String(body).slice(0, 280)})}); } catch(e){} }
+function pushRole(){ const P = lsGet("phm-push", null); if (!P || !P.id) return; const r = estRemy(); P.prefs = Object.assign({}, P.prefs, {seances: r, mots: !r}); lsSet("phm-push", P); pushCall("prefs", {id: P.id, prefs: P.prefs}).catch(() => {}); }
+function renderMots(){
+  const el = $("mots"); if (!el) return;
+  const r = estRemy(), L = S.mots.slice().sort((a, b) => b.at - a.at);
+  const role = `<div class="seg" role="group" aria-label="Ce téléphone est celui de"><button type="button" data-qui="k" aria-pressed="${!r}">Ce téléphone est à ${esc(prenom() || "elle")}</button><button type="button" data-qui="r" aria-pressed="${r}">à Rémy</button></div>`;
+  if (r){
+    el.innerHTML = `<h3>Tes mots pour elle</h3><p class="note">Écris-lui un mot : Athéna le lui dit au bon moment, de sa voix, et le montre à l'écran. Tu reçois aussi une notification quand elle finit une séance.</p>${role}
+      <form id="mot-f" class="mot-f"><textarea name="txt" rows="3" maxlength="280" placeholder="Ex : Je suis fier de toi, encore 2 répétitions et c'est gagné." required></textarea>
+      <select name="quand" aria-label="Quand">${Object.entries(MOT_QUAND).map(([k, l]) => `<option value="${k}">${l}</option>`).join("")}</select><button type="submit" class="btn">Envoyer à Athéna</button></form>
+      ${L.length ? `<div class="mot-l">${L.slice(0, 20).map(m => `<div class="mot-i"><p>« ${esc(m.txt)} »</p><span>${MOT_QUAND[m.quand].split(" (")[0]} · ${m.lu ? "lu le " + new Date(m.lu).toLocaleString("fr-FR", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"}) : "en attente"}</span>${m.lu ? "" : `<button type="button" class="link sess-del" data-mot-del="${m.id}">Retirer</button>`}</div>`).join("")}</div>` : ""}`;
+  } else {
+    const lus = L.filter(m => m.lu);
+    el.innerHTML = `<h3>Les mots de Rémy</h3><p class="note">Rémy peut te laisser des mots : Athéna te les dit pendant tes séances, après un record ou le jour J. Ceux qui ne sont pas encore arrivés restent une surprise.</p>${role}
+      ${lus.length ? `<div class="mot-l">${lus.slice(0, 30).map(m => `<div class="mot-i"><p>« ${esc(m.txt)} »</p><span>${new Date(m.lu).toLocaleDateString("fr-FR", {day: "numeric", month: "long"})}</span></div>`).join("")}</div>` : `<p class="note">Pas encore de mot reçu.</p>`}`;
+  }
+}
+document.addEventListener("click", e => {
+  const q = e.target.closest("[data-qui]"); if (q){ lsSet("phm-qui", q.dataset.qui); pushRole(); renderMots(); renderNow(); return; }
+  const d = e.target.closest("[data-mot-del]"); if (d){ S.mots = S.mots.filter(m => m.id !== d.dataset.motDel); motsSave(); renderMots(); return; }
+  const v = e.target.closest("[data-mot-vu]"); if (v){ motLu(v.dataset.motVu); renderNow(); }
+});
+document.addEventListener("submit", e => {
+  if (e.target.id !== "mot-f") return; e.preventDefault();
+  const f = new FormData(e.target), txt = String(f.get("txt") || "").trim(), quand = f.get("quand"); if (!txt) return;
+  S.mots.push({id: newId(), at: Date.now(), txt, quand, lu: null}); motsSave(); renderMots();
+  if (quand === "maintenant") relaisEvenement("mots", "Un mot de Rémy", txt);
+  setSync(quand === "maintenant" ? "Envoyé : elle le reçoit maintenant." : "C'est noté : Athéna le lui dira au bon moment.");
+});
+function motNowHtml(){ const m = motPour("maintenant"); return m ? `<div class="mot-now"><b>Un mot de Rémy</b><p>« ${esc(m.txt)} »</p><button type="button" data-mot-vu="${m.id}">♥ Lu</button></div>` : ""; }
+
+/* ======================= 4. LE JUGE DES POMPES (caméra, analyse dans le téléphone) ======================= */
+const PJ = {lm: null, stream: null, raf: null, on: false, st: "haut", n: 0, ok: 0, reps: [], cur: null, ema: {}, lastT: 0, loading: null, side: null};
+function pjLoad(){
+  return PJ.loading = PJ.loading || (async () => {
+    const V = "0.10.35", m = await import(`https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${V}/+esm`);
+    const fs = await m.FilesetResolver.forVisionTasks(`https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${V}/wasm`);
+    const opt = d => ({baseOptions: {modelAssetPath: "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task", delegate: d}, runningMode: "VIDEO", numPoses: 1});
+    try { PJ.lm = await m.PoseLandmarker.createFromOptions(fs, opt("GPU")); } catch(e){ PJ.lm = await m.PoseLandmarker.createFromOptions(fs, opt("CPU")); }
+    return PJ.lm;
+  })().catch(e => { PJ.loading = null; throw e; });
+}
+const ang = (a, b, c) => { const v1 = [a.x - b.x, a.y - b.y], v2 = [c.x - b.x, c.y - b.y], d = Math.hypot(...v1) * Math.hypot(...v2); return d ? Math.acos(Math.max(-1, Math.min(1, (v1[0] * v2[0] + v1[1] * v2[1]) / d))) * 180 / Math.PI : 180; };
+// une pompe valable : bras tendus en haut, poitrine assez basse (coude ≤ 95°), corps aligné (épaule-hanche-cheville ≥ 155°)
+function pjStep(eA, bA){
+  const E = PJ.ema; E.e = E.e == null ? eA : E.e * 0.45 + eA * 0.55; E.b = E.b == null ? bA : E.b * 0.45 + bA * 0.55;
+  if (PJ.st === "haut" && E.e < 125){ PJ.st = "bas"; PJ.cur = {minE: E.e, minB: E.b, t0: performance.now()}; }
+  else if (PJ.st === "bas"){
+    PJ.cur.minE = Math.min(PJ.cur.minE, E.e); PJ.cur.minB = Math.min(PJ.cur.minB, E.b);
+    if (E.e > 155){
+      PJ.st = "haut"; PJ.n++; const r = PJ.cur, okD = r.minE <= 100, okB = r.minB >= 155, ok = okD && okB;
+      PJ.reps.push({ok, why: ok ? "" : [!okD ? "pas assez bas : la poitrine doit toucher le plot" : "", !okB ? "corps pas aligné : serre les fesses et le ventre" : ""].filter(Boolean).join(" ; ")});
+      if (ok) PJ.ok++;
+      return PJ.reps[PJ.reps.length - 1];
+    }
+  }
+  return null;
+}
+async function pjOpen(){
+  const ov = $("pj-ov"); ov.hidden = false; document.body.classList.add("ov-open");
+  Object.assign(PJ, {n: 0, ok: 0, reps: [], st: "haut", cur: null, ema: {}, on: true});
+  $("pj-msg").textContent = "Je prépare mes yeux… (une seule fois, quelques secondes)"; $("pj-count").textContent = "0"; $("pj-list").innerHTML = "";
+  try {
+    try { LL.ctx = LL.ctx || new (window.AudioContext || window.webkitAudioContext)(); LL.ctx.resume(); } catch(e){}
+    PJ.stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: lsGet("phm-pj-cam", "environment"), width: {ideal: 1280}, height: {ideal: 720}}, audio: false});
+    const v = $("pj-v"); v.srcObject = PJ.stream; await v.play().catch(() => {});
+    await pjLoad();
+    $("pj-msg").textContent = "Pose le téléphone au sol, de côté, à 2 ou 3 m : je dois voir tout ton corps, de la tête aux pieds. Mets-toi en position, bras tendus.";
+    if (voixOn()) say("Pose le téléphone de côté, à deux ou trois mètres. Mets-toi en position, bras tendus. Je compte.");
+    pjLoop();
+  } catch(e){ $("pj-msg").textContent = /Permission|NotAllowed/i.test(String(e && e.name)) ? "L'appareil photo est refusé : autorise-le dans Réglages › Safari (ou l'appli) › Appareil photo." : "Je n'arrive pas à démarrer l'analyse ici. Vérifie ta connexion pour le premier lancement."; }
+}
+function pjLoop(){
+  if (!PJ.on) return;
+  const v = $("pj-v"), cv = $("pj-cv");
+  if (v.readyState >= 2 && PJ.lm){
+    const t = performance.now(); if (t - PJ.lastT > 40){ PJ.lastT = t;
+      const res = PJ.lm.detectForVideo(v, t), P = res.landmarks && res.landmarks[0];
+      cv.width = v.videoWidth; cv.height = v.videoHeight; const g = cv.getContext("2d"); g.clearRect(0, 0, cv.width, cv.height);
+      if (P){
+        const L = [11, 13, 15, 23, 27], R = [12, 14, 16, 24, 28], vis = ids => ids.reduce((a, i) => a + (P[i].visibility || 0), 0), S2 = vis(L) >= vis(R) ? L : R;
+        const [sh, el, wr, hp, an] = S2.map(i => P[i]);
+        g.strokeStyle = "#F08A6C"; g.lineWidth = 6; g.lineCap = "round"; g.beginPath(); [[sh, el], [el, wr], [sh, hp], [hp, an]].forEach(([a, b]) => { g.moveTo(a.x * cv.width, a.y * cv.height); g.lineTo(b.x * cv.width, b.y * cv.height); }); g.stroke();
+        if (vis(S2) / 5 > 0.5){
+          const r = pjStep(ang(sh, el, wr), ang(sh, hp, an));
+          if (r){
+            $("pj-count").textContent = PJ.ok; $("pj-list").innerHTML = PJ.reps.map((x, i) => `<span class="${x.ok ? "ok" : "ko"}">${i + 1} ${x.ok ? "✓" : "✗"}</span>`).join("");
+            $("pj-msg").textContent = r.ok ? `${PJ.ok === 3 ? "Trois pompes valables : c'est validé comme au concours !" : "Valable."}` : `Pas comptée : ${r.why}.`;
+            try { tone(r.ok ? 1320 : 330, r.ok ? 0.12 : 0.3, LL.ctx.currentTime); } catch(e){}
+            if (voixOn()) say(r.ok ? (["Une", "Deux", "Trois ! Validé."][PJ.ok - 1] || String(PJ.ok)) : "Pas comptée. " + r.why.split(" :")[0] + ".");
+          }
+        }
+      }
+    }
+  }
+  PJ.raf = requestAnimationFrame(pjLoop);
+}
+function pjClose(){ PJ.on = false; cancelAnimationFrame(PJ.raf); if (PJ.stream) PJ.stream.getTracks().forEach(t => t.stop()); PJ.stream = null; $("pj-ov").hidden = true; document.body.classList.remove("ov-open"); stopAudio(); }
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-pj],#pj-x,#pj-flip,#pj-reset"); if (!b) return;
+  if (b.dataset.pj) pjOpen(); else if (b.id === "pj-x") pjClose();
+  else if (b.id === "pj-flip"){ lsSet("phm-pj-cam", lsGet("phm-pj-cam", "environment") === "user" ? "environment" : "user"); pjClose(); pjOpen(); }
+  else { Object.assign(PJ, {n: 0, ok: 0, reps: [], st: "haut", cur: null}); $("pj-count").textContent = "0"; $("pj-list").innerHTML = ""; $("pj-msg").textContent = "C'est reparti. Bras tendus."; }
+});
+
+/* ======================= 5. 5 MINUTES PAR JOUR POUR LES ÉCRITS (9 mars) ======================= */
+// QCM de culture générale (thèmes officiels) + QCM de langue ; questions générées puis revérifiées par une 2e IA
+S.quiz = lsGet("phm-quiz", []);
+const QZ_THEMES = ["les institutions politiques françaises (Constitution de 1958, Président, Gouvernement, Parlement, Conseil constitutionnel, collectivités)", "les institutions européennes (Union européenne, Parlement européen, Commission, Conseil, Conseil de l'Europe, euro, Schengen)", "les valeurs et symboles de la République (devise, Marianne, drapeau, Marseillaise, laïcité, Déclaration de 1789, 14 juillet)", "les grandes périodes de l'histoire de France (de l'Antiquité à la Ve République : dates et faits majeurs incontestables)", "la police nationale et la sécurité en France (ministère de l'Intérieur, police et gendarmerie, code de déontologie, grands principes du droit)"];
+const QZ = {q: [], i: 0, ok: 0, busy: false};
+function quizSave(){ S.quiz = S.quiz.slice(-200); lsSet("phm-quiz", S.quiz); if (FS) FS.setDoc(FS.doc(FS.db, "equipes", team, "reglages", "quiz"), {items: S.quiz}).catch(writeErr); }
+function quizStats(){ const L = S.quiz, n = L.reduce((a, x) => a + x.n, 0), ok = L.reduce((a, x) => a + x.ok, 0); let st = 0, d = new Date(new Date().setHours(12, 0, 0, 0)); const has = k => L.some(x => x.day === k); if (!has(ymd(d))) d = addDays(d, -1); while (has(ymd(d))){ st++; d = addDays(d, -1); } return {n, ok, pct: n ? Math.round(ok / n * 100) : null, st, today: has(ymd(new Date()))}; }
+async function quizGen(){
+  const langue = ((S.profil || {}).langue) || "anglais", seed = Math.floor(Date.now() / 864e5);
+  const th = [QZ_THEMES[seed % QZ_THEMES.length], QZ_THEMES[(seed + 2) % QZ_THEMES.length]];
+  const raw = await askGroq([{role: "system", content: `Tu prépares un QCM d'entraînement pour le concours de gardien de la paix (épreuve écrite de culture générale et de langue). Règles absolues : uniquement des faits établis, stables et incontestables (pas d'actualité récente, pas de chiffres qui changent), une seule bonne réponse sans ambiguïté, 4 choix plausibles, niveau concours. Réponds UNIQUEMENT en JSON : {"questions":[{"theme":"...","q":"...","choix":["...","...","...","..."],"bonne":0,"explication":"une phrase"}]}.`},
+    {role: "user", content: `Graine du jour : ${seed}. Fais 8 questions : 3 sur ${th[0]}, 3 sur ${th[1]}, et 2 de langue ${langue} (compréhension d'une phrase, vocabulaire ou grammaire courante, avec la question posée en français). Varie la position de la bonne réponse.`}], 1800);
+  let Q = JSON.parse(raw.slice(raw.indexOf("{"), raw.lastIndexOf("}") + 1)).questions || [];
+  Q = Q.filter(q => q && q.q && Array.isArray(q.choix) && q.choix.length === 4 && q.bonne >= 0 && q.bonne < 4).slice(0, 8);
+  // deux relectures par deux IA différentes : on retire toute question qu'une seule juge douteuse
+  const relis = async model => {
+    const res = await fetch(COACH_URL, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({model, max_tokens: model.startsWith("openai/gpt-oss") ? 900 : 500, messages: [{role: "system", content: "Tu es un correcteur exigeant. Pour chaque question de QCM, vérifie que la réponse indiquée est exacte, la seule bonne, et que la question n'est pas ambiguë ni périmée. Réponds UNIQUEMENT en JSON : {\"douteuses\":[indices à retirer]}."}, {role: "user", content: JSON.stringify(Q.map((q, i) => ({i, q: q.q, choix: q.choix, bonne: q.choix[q.bonne]})))}]})});
+    const t = ((await res.json()).choices?.[0]?.message?.content || "").replace(/<think>[\s\S]*?<\/think>/g, "");
+    return (JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1)).douteuses || []).map(Number);
+  };
+  const bad = new Set(); let lu = 0;
+  for (const mdl of [AI_DEFAULT, AI_BACKUP]){ try { (await relis(mdl)).forEach(i => bad.add(i)); lu++; } catch(e){} }
+  if (!lu) throw new Error("Je n'arrive pas à vérifier les questions pour le moment. Réessaie dans un instant.");
+  Q = Q.filter((q, i) => !bad.has(i));
+  const isL = q => /langue|anglais|espagnol|allemand|english|spanish|german/i.test(q.theme || "");
+  return Q.filter(q => !isL(q)).slice(0, 3).concat(Q.filter(isL).slice(0, 2));
+}
+async function quizOpen(){
+  const ov = $("qz-ov"); ov.hidden = false; document.body.classList.add("ov-open");
+  if (!(S.profil || {}).langue){ $("qz-in").innerHTML = `<h2 class="qz-q">Quelle langue as-tu choisie à ton inscription ?</h2><p class="note">Pour le QCM de langue du 9 mars. Tu pourras la changer ici plus tard.</p><div class="qz-c">${["anglais", "espagnol", "allemand"].map(l => `<button type="button" data-qz-lang="${l}">${l.replace(/^./, c => c.toUpperCase())}</button>`).join("")}</div>`; return; }
+  const c = lsGet("phm-quiz-cur", null);
+  if (c && c.day === ymd(new Date()) && c.q.length && c.i < c.q.length){ Object.assign(QZ, c, {rep: null}); quizDraw(); return; }
+  $("qz-in").innerHTML = `<div class="fm-load"><div class="fm-orb"></div><p>Athéna prépare tes 5 questions…</p></div>`;
+  try { const q = await quizGen(); if (!q.length) throw new Error("vide"); Object.assign(QZ, {q, i: 0, ok: 0, rep: null}); lsSet("phm-quiz-cur", {day: ymd(new Date()), q, i: 0, ok: 0}); quizDraw(); }
+  catch(e){ $("qz-in").innerHTML = `<p class="note">${esc(e.message === "vide" ? "Pas de question sûre cette fois, réessaie." : e.message)}</p><button type="button" class="btn" id="qz-x2">Fermer</button>`; }
+}
+function quizDraw(){
+  const q = QZ.q[QZ.i];
+  if (!q){
+    const st = quizStats();
+    $("qz-in").innerHTML = `<div class="okburst"><svg viewBox="0 0 60 60"><path d="M16 31l9 9 19-20"/></svg></div><h2 class="qz-h">${QZ.ok} / ${QZ.q.length}</h2><p class="note" style="text-align:center">${st.st > 1 ? `${st.st} jours d'affilée · ` : ""}${st.pct != null ? st.pct + " % de bonnes réponses au total" : ""}</p><button type="button" class="nw-go" id="qz-x2">Fermer</button>`;
+    if (voixOn()) say(`${QZ.ok} sur ${QZ.q.length}. ${QZ.ok >= 4 ? "Excellent." : QZ.ok >= 3 ? "Bien, on continue demain." : "On retravaille ça demain."}`);
+    return;
+  }
+  $("qz-in").innerHTML = `<div class="qz-top"><span class="kicker">${esc(q.theme || "Culture générale")}</span><span class="note">${QZ.i + 1} / ${QZ.q.length}</span></div><h2 class="qz-q">${esc(q.q)}</h2>
+    <div class="qz-c">${q.choix.map((c, i) => `<button type="button" data-qz="${i}"${QZ.rep != null ? " disabled" : ""} class="${QZ.rep == null ? "" : i === q.bonne ? "ok" : i === QZ.rep ? "ko" : ""}">${esc(c)}</button>`).join("")}</div>
+    ${QZ.rep != null ? `<p class="qz-ex"><b>${QZ.rep === q.bonne ? "Bonne réponse." : "Réponse : " + esc(q.choix[q.bonne]) + "."}</b> ${esc(q.explication || "")}</p><button type="button" class="nw-go" id="qz-next">${QZ.i + 1 < QZ.q.length ? "Question suivante" : "Voir mon score"}</button><button type="button" class="link" id="qz-sig">Cette question me semble fausse</button>` : ""}`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("#qz-ov button,[data-quiz]"); if (!b) return;
+  if (b.dataset.quiz){ quizOpen(); return; }
+  if (b.dataset.qzLang){ saveProfil(Object.assign({}, S.profil || {}, {langue: b.dataset.qzLang})); quizOpen(); return; }
+  if (b.dataset.qz != null && QZ.rep == null){ QZ.rep = Number(b.dataset.qz); if (QZ.rep === QZ.q[QZ.i].bonne) QZ.ok++; try { tone(QZ.rep === QZ.q[QZ.i].bonne ? 1320 : 330, 0.15, (LL.ctx = LL.ctx || new (window.AudioContext || window.webkitAudioContext)()).currentTime); } catch(err){} quizDraw(); }
+  else if (b.id === "qz-next" || b.id === "qz-sig"){
+    if (b.id === "qz-sig" && QZ.rep === QZ.q[QZ.i].bonne) QZ.ok--;
+    if (b.id === "qz-sig"){ QZ.q.splice(QZ.i, 1); } else QZ.i++;
+    QZ.rep = null; lsSet("phm-quiz-cur", {day: ymd(new Date()), q: QZ.q, i: QZ.i, ok: QZ.ok});
+    if (QZ.i >= QZ.q.length && QZ.q.length){ const k = ymd(new Date()); S.quiz = S.quiz.filter(x => x.day !== k).concat({day: k, n: QZ.q.length, ok: QZ.ok}); quizSave(); renderNow(); }
+    quizDraw();
+  }
+  else if (b.id === "qz-x" || b.id === "qz-x2"){ $("qz-ov").hidden = true; document.body.classList.remove("ov-open"); }
+});
+function quizHtml(){
+  if (ymd(new Date()) > "2027-03-09") return "";
+  const st = quizStats();
+  return `<button type="button" class="qz-card" data-quiz="1"><span class="qz-ic">QCM</span><span><b>${st.today ? "Écrits : fait aujourd'hui ✓" : "5 minutes pour les écrits"}</b><small>${st.today ? `Refaire 5 questions${st.pct != null ? " · " + st.pct + " % de réussite" : ""}` : `Culture générale et langue, comme le 9 mars${st.st ? " · série " + st.st + " j" : ""}`}</small></span></button>`;
+}
+
+function renderAll(){ renderAthena(); renderLove(); renderHome(); renderPlanAll(); renderHello(); renderTiles(); renderSetup(); renderSplits(); renderRecos(); renderWeek(); renderMesures(); renderNuHome(); renderPoint(); if (!$("v-nutrition").hidden) renderNutrition(); if (!$("v-progres").hidden) renderProg(); if (!$("v-corps").hidden) renderCorps(); renderTrophees(); renderProjection(); renderConvoc(); renderMots(); }
 setStatus(); renderChrono(); renderSeance(); renderLucBareme(); renderAteliers(); renderAll();
 show((location.hash || "#accueil").slice(1), true);
 initStore();
