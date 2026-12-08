@@ -1044,6 +1044,59 @@ body.tour-on{overflow:hidden}
 .pj-list{display:flex;flex-wrap:wrap;gap:6px}.pj-list span{border-radius:999px;padding:3px 10px;font-weight:700;font-size:.85rem}.pj-list .ok{background:#6CC892;color:#0b1a12}.pj-list .ko{background:#F08A6C;color:#1a0b08}
 #pj-msg{margin:0;font-size:1.02rem}.pj-note{margin:0;font-size:.76rem;color:#aaa}
 
+.moi-seg{overflow-x:auto;scrollbar-width:none}.moi-seg::-webkit-scrollbar{display:none}
+.moi-seg button{white-space:nowrap;padding:9px 10px}
+.ec-head{display:flex;flex-direction:column;gap:10px;background:linear-gradient(150deg,#2a1d42,#14121b);color:#F4EDE4;border-radius:22px;padding:16px}
+.ec-head .kicker{color:#E8C68A}.ec-head h3{font-family:var(--display);font-size:1.7rem;color:#fff;margin:2px 0 4px}.ec-head .note{color:#C9C1D4;margin:0}
+.ec-prog{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline}.ec-prog b{font-family:var(--display);font-size:1.6rem;color:#fff}.ec-prog span{font-size:.85rem;color:#C9C1D4}
+.ec-prog i{grid-column:1/-1;height:6px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}.ec-prog i b{display:block;height:100%;background:linear-gradient(90deg,#8E5BC9,#F08A6C)}
+.ec-next{width:100%;margin-top:12px;display:flex;flex-direction:column;gap:2px;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:18px;padding:14px;font:inherit;cursor:pointer;border-left:4px solid #F08A6C}
+.ec-next b{font-family:var(--display);font-size:1.3rem}.ec-next small{color:var(--muted)}
+.ec-q{width:100%;margin-top:12px;font:inherit;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.ec-h4{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+.ec-parc{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.ec-parc button{flex:none;width:170px;display:flex;flex-direction:column;gap:2px;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:16px;padding:12px;font:inherit;cursor:pointer}
+.ec-parc small{color:var(--muted)}
+.ec-ch{border:1px solid var(--line);background:var(--surface);border-radius:16px;margin-bottom:8px;overflow:hidden}
+.ec-ch summary{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;padding:12px 14px;cursor:pointer;list-style:none}.ec-ch summary::-webkit-details-marker{display:none}
+.ec-n{font-family:var(--display);font-weight:700;font-size:1.25rem;color:#F08A6C}.ec-ct{font-weight:600}.ec-cc{font-size:.8rem;color:var(--muted)}
+.ec-intro{padding:0 14px;font-size:.92rem;color:var(--muted)}
+.ec-list{display:flex;flex-direction:column;padding:4px 8px 10px}
+.ec-f{display:grid;grid-template-columns:22px 1fr auto auto;gap:8px;align-items:center;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:var(--ink);padding:10px 6px;font:inherit;cursor:pointer}
+.ec-ck{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:.72rem;font-weight:800}
+.ec-f.lue .ec-ck{background:#6CC892;border-color:#6CC892;color:#0b1a12}.ec-f.lue .ec-ft{color:var(--muted)}
+.ec-nv{font-size:.68rem;font-weight:700;letter-spacing:.04em;border-radius:99px;padding:1px 7px}
+.ec-nv.nB{background:rgba(108,200,146,.18);color:#4fae78}.ec-nv.nI{background:rgba(232,198,138,.2);color:#C49A4E}.ec-nv.nA{background:rgba(240,138,108,.18);color:#E0775A}
+.ec-qz{font-size:.74rem;color:var(--muted)}
+.ec-ann{display:flex;flex-wrap:wrap;gap:8px}.ec-ann button,.ec-pdf{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 13px;font:inherit;font-size:.88rem;cursor:pointer;text-decoration:none}
+.ec-lex dt{font-weight:700;margin-top:8px}.ec-lex dd{margin:2px 0 0;color:var(--muted);font-size:.92rem}
+.nw-why{display:inline-block;margin-top:8px;background:none;border:0;padding:0;color:#E8C68A;font:inherit;font-size:.86rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ec-why-l{display:block;margin-top:6px;font-size:.88rem}
+.ec-ov{position:fixed;inset:0;z-index:116;background:var(--ground);overflow-y:auto;padding:calc(12px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+.ec-in{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+.ec-top{display:flex;align-items:center;gap:12px;position:sticky;top:calc(-12px - env(safe-area-inset-top));background:var(--ground);padding:10px 0;z-index:2}
+.ec-top button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}.ec-top span{flex:1;text-align:right;font-size:.82rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ec-in>.ec-nv{align-self:flex-start;margin-top:4px}
+.ec-t{font-family:var(--display);font-size:2rem;line-height:1.05;margin:4px 0 6px}
+.ec-listen{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:10px 16px;background:linear-gradient(135deg,#5B3E96,#8E5BC9);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.ec-listen svg{width:16px;height:16px;fill:#fff}
+.ec-bars{display:inline-flex;gap:2px;align-items:flex-end;height:14px}.ec-bars i{width:3px;background:#fff;border-radius:2px;animation:ecBar 1s ease-in-out infinite}.ec-bars i:nth-child(2){animation-delay:.2s}.ec-bars i:nth-child(3){animation-delay:.4s}
+@keyframes ecBar{0%,100%{height:4px}50%{height:14px}}
+.ec-s h4,.ec-quiz h4,.ec-ret h4{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:#E0775A;margin:14px 0 4px}
+.ec-s p,.ec-s li{font-size:1.02rem;line-height:1.6}.ec-s ul,.ec-s ol{padding-left:1.2em}
+.ec-s.first p{font-size:1.15rem;font-style:italic;color:var(--ink)}
+.ec-s.pt{background:rgba(232,198,138,.1);border-radius:14px;padding:2px 14px 8px}.ec-s.pt h4{color:#C49A4E}
+.ec-s .tbl,.ec-annx .tbl{overflow-x:auto}.ec-s table,.ec-annx table{border-collapse:collapse;font-size:.85rem;min-width:520px}.ec-s th,.ec-annx th{text-align:left;background:var(--floor);padding:6px}.ec-s td,.ec-annx td{border-top:1px solid var(--line);padding:6px;vertical-align:top}
+.ec-quiz{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:4px 14px 12px;margin-top:10px}
+.ec-q1>p{font-weight:600;margin:10px 0 6px}
+.ec-q1 button{display:block;width:100%;text-align:left;margin:5px 0;border:1px solid var(--line);background:var(--floor);color:var(--ink);border-radius:12px;padding:10px 12px;font:inherit;cursor:pointer}
+.ec-q1 button.ok{background:rgba(108,200,146,.2);border-color:#6CC892}.ec-q1 button.ko{background:rgba(240,138,108,.18);border-color:#F08A6C}
+.ec-why{font-size:.92rem;color:var(--muted);margin:4px 0 0}
+.ec-s .fig{margin:14px 0 6px;padding:10px 10px 8px;background:var(--floor);border-radius:14px;color:var(--ink)}.ec-s .fig-svg{display:block;width:100%;height:auto}.ec-s .fig figcaption{font-size:.82rem;line-height:1.45;color:var(--muted);margin-top:6px}.ec-s .fig figcaption b{color:var(--ink)}
+.ec-ret{background:rgba(224,86,127,.1);border-radius:16px;padding:2px 14px 10px}
+.ec-src{font-size:.86rem;color:var(--muted)}.ec-src summary{cursor:pointer}
+.ec-nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}.ec-nav button{flex:1;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:12px;font:inherit;font-size:.88rem;cursor:pointer;text-align:left}.ec-nav button:last-child{text-align:right}
+
 /* séance guidée */
 .guide-ov{position:fixed;inset:0;z-index:118;background:radial-gradient(120% 70% at 50% 18%,#17251e 0%,#0B0A10 65%);color:#F4EDE4;display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));overflow:hidden}
 .gd-top{display:flex;align-items:center;gap:12px}.gd-top span{font-size:.85rem;color:#A39DAE;flex:1;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1229,7 +1282,7 @@ body.ov-open nav.tabs{display:none}
 
 <!-- =================== NUTRITION =================== -->
 <section class="view" id="v-nutrition" data-view="nutrition" hidden>
-  <div class="moi-seg" role="tablist"><button type="button" data-goto="progres">Progrès</button><button type="button" data-goto="corps">Corps</button><button type="button" data-goto="nutrition">Nutrition</button><button type="button" data-goto="coach">Athéna</button></div>
+  <div class="moi-seg" role="tablist"><button type="button" data-goto="progres">Progrès</button><button type="button" data-goto="corps">Corps</button><button type="button" data-goto="nutrition">Nutrition</button><button type="button" data-goto="ecole">Comprendre</button><button type="button" data-goto="coach">Athéna</button></div>
   <h2>Nutrition</h2>
   <div class="panel" id="nu-day"></div>
   <div class="panel">
@@ -1611,8 +1664,13 @@ body.ov-open nav.tabs{display:none}
 </section>
 
 <!-- =================== COACH =================== -->
+<section class="view" id="v-ecole" data-view="ecole" hidden>
+  <div class="moi-seg" role="tablist"><button type="button" data-goto="progres">Progrès</button><button type="button" data-goto="corps">Corps</button><button type="button" data-goto="nutrition">Nutrition</button><button type="button" data-goto="ecole">Comprendre</button><button type="button" data-goto="coach">Athéna</button></div>
+  <div id="ecole"></div>
+</section>
+
 <section class="view" id="v-coach" data-view="coach" hidden>
-  <div class="moi-seg" role="tablist"><button type="button" data-goto="progres">Progrès</button><button type="button" data-goto="corps">Corps</button><button type="button" data-goto="nutrition">Nutrition</button><button type="button" data-goto="coach">Athéna</button></div>
+  <div class="moi-seg" role="tablist"><button type="button" data-goto="progres">Progrès</button><button type="button" data-goto="corps">Corps</button><button type="button" data-goto="nutrition">Nutrition</button><button type="button" data-goto="ecole">Comprendre</button><button type="button" data-goto="coach">Athéna</button></div>
   <h2>Athéna</h2>
   <div class="panel" id="mots"></div>
   <div class="ath-head"><span class="ath-ava" data-athena></span><div><h3>Athéna</h3><p class="note">Ta coach · Force &amp; stratégie</p></div></div>
@@ -1655,7 +1713,7 @@ body.ov-open nav.tabs{display:none}
 
 <!-- =================== PROGRÈS =================== -->
 <section class="view" id="v-corps" data-view="corps" hidden>
-  <div class="moi-seg" role="tablist"><button type="button" data-goto="progres">Progrès</button><button type="button" data-goto="corps">Corps</button><button type="button" data-goto="nutrition">Nutrition</button><button type="button" data-goto="coach">Athéna</button></div>
+  <div class="moi-seg" role="tablist"><button type="button" data-goto="progres">Progrès</button><button type="button" data-goto="corps">Corps</button><button type="button" data-goto="nutrition">Nutrition</button><button type="button" data-goto="ecole">Comprendre</button><button type="button" data-goto="coach">Athéna</button></div>
   <h2>Mon corps</h2>
   <div id="co-hero"></div>
   <div class="panel">
@@ -1676,7 +1734,7 @@ body.ov-open nav.tabs{display:none}
 </section>
 
 <section class="view" id="v-progres" data-view="progres" hidden>
-  <div class="moi-seg" role="tablist"><button type="button" data-goto="progres">Progrès</button><button type="button" data-goto="corps">Corps</button><button type="button" data-goto="nutrition">Nutrition</button><button type="button" data-goto="coach">Athéna</button></div>
+  <div class="moi-seg" role="tablist"><button type="button" data-goto="progres">Progrès</button><button type="button" data-goto="corps">Corps</button><button type="button" data-goto="nutrition">Nutrition</button><button type="button" data-goto="ecole">Comprendre</button><button type="button" data-goto="coach">Athéna</button></div>
   <h2>Progrès</h2>
   <div class="grid2">
     <div class="score phm" id="score-phm"></div>
@@ -1758,6 +1816,7 @@ body.ov-open nav.tabs{display:none}
   <input type="file" id="cam-file" accept="image/*" capture="environment" hidden>
 </div>
 <div id="co-view" class="co-view" hidden></div>
+<div id="ec-ov" class="ec-ov" hidden><div id="ec-in" class="ec-in"></div></div>
 <div id="pj-ov" class="pj-ov" hidden>
   <video id="pj-v" playsinline muted autoplay></video><canvas id="pj-cv"></canvas>
   <div class="pj-top"><button type="button" id="pj-x">Fermer</button><b>Le juge des pompes</b><button type="button" id="pj-flip">Retourner</button></div>
@@ -2035,12 +2094,12 @@ const palTxt = (p, s) => `palier ${p}${s ? " + " + s + " s" : ""}`;
 const palBig = (p, s) => `Palier ${p}${s ? " + " + s + " s" : ""}`;
 
 /* ======================= NAVIGATION ======================= */
-const VIEWS = ["accueil", "parcours", "luc", "frac", "tests", "ateliers", "plan", "coach", "progres", "reglages", "nutrition", "simu", "corps"];
+const VIEWS = ["accueil", "parcours", "luc", "frac", "tests", "ateliers", "plan", "coach", "progres", "reglages", "nutrition", "simu", "corps", "ecole"];
 function show(v, noScroll){
   if (!VIEWS.includes(v)) v = "accueil";
   const cur = document.querySelector(".view:not([hidden])"); if (cur && cur.dataset.view !== v) prevView = cur.dataset.view;
   document.querySelectorAll(".view").forEach(el => el.hidden = el.dataset.view !== v);
-  const tab = TRAIN.includes(v) || v === "simu" ? "train" : v === "ateliers" ? "plan" : ["progres", "corps", "nutrition", "coach"].includes(v) ? "moi" : v;
+  const tab = TRAIN.includes(v) || v === "simu" ? "train" : v === "ateliers" ? "plan" : ["progres", "corps", "nutrition", "coach", "ecole"].includes(v) ? "moi" : v;
   document.querySelectorAll(".moi-seg [data-goto]").forEach(b => b.setAttribute("aria-current", String(b.dataset.goto === v)));
   document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-current", b.dataset.tab === tab ? "page" : "false"));
   chrome(v);
@@ -2058,7 +2117,8 @@ function show(v, noScroll){
   if (v === "progres") renderProg();
   if (v === "corps") renderCorps();
   if (v === "parcours") atelRender();
-  if (["progres", "corps", "nutrition", "coach"].includes(v)) lsSet("phm-moi", v);
+  if (["progres", "corps", "nutrition", "coach", "ecole"].includes(v)) lsSet("phm-moi", v);
+  if (v === "ecole") renderEcole();
   if (v === "coach"){ renderRecos(); renderChat(); renderWeek(); genWeek(false); }
   if (v === "plan") renderPlanAll();
 }
@@ -2128,6 +2188,10 @@ async function connectFirebase(){
   F.onSnapshot(F.doc(db, "equipes", team, "reglages", "fait"), snap => {
     if (snap.exists()){ S.fait = snap.data(); lsSet("phm-fait", S.fait); renderToday(); renderTiles(); renderSetup(); }
     else if (S.fait) F.setDoc(F.doc(db, "equipes", team, "reglages", "fait"), S.fait).catch(() => {});
+  }, () => {});
+  F.onSnapshot(F.doc(db, "equipes", team, "reglages", "ecole"), snap => {
+    if (snap.exists()){ const d = snap.data(); EC.prog = {lues: d.lues || {}, quiz: d.quiz || {}}; lsSet("phm-ecole", EC.prog); if (!$("v-ecole").hidden) renderEcole(); }
+    else if (Object.keys(EC.prog.lues || {}).length && !estRemy()) F.setDoc(F.doc(db, "equipes", team, "reglages", "ecole"), EC.prog).catch(() => {});
   }, () => {});
   F.onSnapshot(F.doc(db, "equipes", team, "reglages", "mots"), snap => {
     if (snap.exists()){ S.mots = (snap.data().items || []); lsSet("phm-mots", S.mots); if (typeof renderMots === "function"){ renderMots(); renderNow(); } }
@@ -2950,6 +3014,7 @@ Objectifs datés pas encore atteints : ${O || "aucun"}
 Corps (relevés notés par elle ; les photos restent privées sur son téléphone) : ${corpsCoach()}.
 Projection de sa note le jour J (estimation de l'appli) : ${(() => { const P = projection(); return P.lo != null ? `${fr(Math.round(P.lo * 10) / 10)} à ${fr(Math.round(P.hi * 10) / 10)}/20` : "pas assez de tests"; })()}. Convocation : ${(() => { const c = (S.profil || {}).convoc; return c && c.date ? c.date + (c.heure ? " à " + c.heure : "") + (c.lieu ? ", " + c.lieu : "") : "pas encore reçue"; })()}.
 Entraînement aux écrits (QCM du jour dans l'appli) : ${(() => { const q = quizStats(); return q.n ? `${q.pct} % de bonnes réponses sur ${q.n} questions, série ${q.st} j` : "pas encore commencé"; })()}. Les écrits du 9 mars comprennent une étude de cas (2 h, éliminatoire sous 5/20) et deux QCM (culture générale, langue), éliminatoires sous 7/20.
+Livre « L'école d'Athéna » dans l'appli (Moi › Comprendre, 19 chapitres sur l'entraînement : adaptation, fatigue et repos, décompensation, décharge, formes de force, force brute, méthode bulgare, hypertrophie, fonctionnel, poids du corps, isométrie et excentrique, explosivité, cardio et VMA, formats, mobilité, technique, planification et programmes, santé, nutrition, mental) : ${Object.keys(EC.prog.lues || {}).length} fiches lues. Quand c'est utile, recommande-lui une fiche par son titre et son chapitre, en une phrase.
 Forme du jour estimée par l'appli : ${(() => { const F = forme(); return F.known ? F.sc + " % (" + F.why.join(", ") + ")" : "pas encore renseignée ce matin"; })()}. Si elle est basse, propose d'alléger, sans insister.
 Ateliers travaillés seuls (meilleurs temps) : ${TIMED.map(t => { const L = (S.atel || []).filter(x => x.k === t.n); return L.length ? t.short + " " + fmt(Math.min(...L.map(x => x.ms))) : ""; }).filter(Boolean).join(" ; ") || "aucun"}.
 Nutrition : ${P.poids ? `objectif « ${({seche: "sécher en douceur", maintien: "garder son poids", muscle: "prendre du muscle"})[P.obj] || "sécher en douceur"} »${T0 ? `, besoins du jour ${T0.kcal} kcal dont ${T0.sport} kcal de sport, ${T0.p} g de protéines` : ""}` : "profil pas rempli"}.
@@ -3746,6 +3811,8 @@ function rappels(){
   if (phL && (today - parseDay(phL)) / 864e5 >= 28) R.push({ic: "•", t: "Tes photos du mois", d: "4 semaines depuis les dernières : refais tes 3 poses au même endroit.", btn: {l: "Mon corps", attr: `data-goto="corps"`}});
   if ((dow(today) === 7 && h >= 17) || (dow(today) === 1 && h < 12)) R.push({ic: "▶", t: "Ta semaine en film est prête", d: "Athéna te raconte ta semaine en une minute, à voix haute.", btn: {l: "Regarder", attr: `data-film-sem="1"`}});
   conseilsSemaine().forEach(c => R.push(c));
+  const fx = lsGet("phm-ecole-next", null), lastL = Math.max(0, ...Object.values(EC.prog.lues || {}));
+  if (fx && !(EC.prog.lues || {})[fx.id] && (dow(today) === 1 || Date.now() - lastL > 7 * 864e5)) R.push({ic: "◆", t: `À lire cette semaine : ${fx.titre}`, d: "3 minutes pour comprendre ce que tu fais. Tu peux aussi l'écouter.", btn: {l: "Lire", attr: `data-ec="${fx.id}"`}});
   const Jy = F(y).journal || {}; if (Jy.douleur) R.push({ic: "!", t: `Hier tu as noté : ${Jy.douleur}`, d: "Écoute ton corps : si ça fait mal, allège ou repose-toi. Si ça dure, demande l'avis d'un médecin."});
   return R;
 }
@@ -4488,7 +4555,7 @@ function renderToday(){
       <p class="what">${main}</p>${s.t !== "ensemble" && s.t !== "repos" ? energyLine(sessEnergy(s, d)) : ""}${s.t !== "ensemble" && s.t !== "repos" && !done && PREP[s.t] ? `<p class="prep"><b>À prévoir :</b> ${x.titre && /Test|Simulation/.test(x.titre) ? "mange léger 2 à 3 h avant, échauffe-toi 15 min ; " : ""}${PREP[s.t]}.</p>` : ""}
       ${more.length ? `<details><summary>Détails</summary>${more.map(l => `<p>${l}</p>`).join("")}</details>` : ""}
       ${s.t === "repos" || s.t === "ensemble" ? "" : `<div class="acts">${a ? `<button type="button" class="btn" data-goto="${a.go}"${a.mode ? ` data-mode="${a.mode}"` : ""}${a.mes ? ` data-mes="${a.mes}"` : ""}>${a.l}</button>` : ""}<button type="button" class="ghost done-btn" data-done="${ymd(d)}|${esc(slotKey(s))}" aria-pressed="${done}">${done ? "Fait ✓" : "Fait"}</button></div>`}
-      ${rpeRow}${editBtn}
+      ${ecPourquoi(s.t)}${rpeRow}${editBtn}
     </div></div>`;
   });
   if (!sl.some(s => s.t === "repos")){
@@ -5342,7 +5409,7 @@ function renderNow(){
     <h2>${esc(nm)}</h2>
     <div class="nw-when"><span class="wtag w${cat}">Sport · semaine ${cat}</span>${s.duo ? `<span class="wtag love">avec Rémy ♥</span>` : ""}${x.lieu ? `<span>${esc(x.lieu.split(/[,(]/)[0].trim())}</span>` : ""}${s.h ? `<span>${slotHours(s)}</span>` : ""}</div>
     ${meteoHtml(d, s)}
-    <p class="nw-what">${stripTags(x.L[0] || "")}</p>
+    <p class="nw-what">${stripTags(x.L[0] || "")}</p>${POURQUOI[s.t] ? `<button type="button" class="nw-why" data-ec="${POURQUOI[s.t]}">Pourquoi cette séance ?</button>` : ""}
     ${prep.length ? `<div class="nw-prep">${prep.map(p => `<span>${esc(p)}</span>`).join("")}</div>` : ""}
     ${when === "now" || when === "today" ? `<button type="button" class="nw-go" data-nw-go="${esc(key)}">${A.play ? `<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>` : ""}${A.l}</button>
       <div class="nw-alt">${A.play || /chrono|Luc|Répétition/.test(A.l) ? `<button type="button" data-nw-rate="${esc(key)}">Déjà faite</button>` : ""}<button type="button" data-nw-edit="${esc(key)}">Modifier</button><button type="button" data-choix="1">Autre chose</button></div>` : `<p class="nw-soon">${when === "tomorrow" ? "Prépare tes affaires ce soir et couche-toi tôt." : "Profite de ta journée."}</p><div class="nw-alt"><button type="button" data-nw-edit="${esc(key)}">Modifier</button><button type="button" data-choix="1">Faire autre chose maintenant</button></div>`}
@@ -5582,7 +5649,10 @@ function trophees(){
     {i: "21 j", l: "21 jours d'affilée", ok: sk >= 21},
     {i: "1:10", l: "Parcours sous 1 min 10", ok: es != null && es < 70000},
     {i: "P8", l: "Palier 8 · objectif", ok: luc >= 8},
-    {i: "10 km", l: "10 km sans t'arrêter", ok: kmMax >= 10}
+    {i: "10 km", l: "10 km sans t'arrêter", ok: kmMax >= 10},
+    {i: "1re", l: "Première fiche du livre lue", ok: Object.keys(EC.prog.lues || {}).length >= 1},
+    {i: "×25", l: "25 fiches lues", ok: Object.keys(EC.prog.lues || {}).length >= 25},
+    {i: "Livre", l: "Tout le livre lu", ok: lsGet("phm-ecole-n", 999) <= Object.keys(EC.prog.lues || {}).length}
   ];
 }
 function renderTrophees(){
@@ -5820,6 +5890,7 @@ const TOUR = [
   {v: "parcours", sel: "#atel-panel", t: "Un seul atelier", d: "Tu peux aussi travailler un seul atelier, autant de fois que tu veux, dans l'ordre que tu veux. Je compare avec ton temps sur le parcours complet."},
   {v: "progres", sel: ".moi-seg", t: "Moi", d: "Tes progrès, ton corps, ta nutrition, et nos discussions. Tout est ici."},
   {v: "progres", sel: "#film-sem-go", t: "Ta semaine en film", d: "Chaque dimanche soir, je te raconte ta semaine en une minute, à voix haute. Et tu débloques des trophées juste en dessous."},
+  {v: "ecole", sel: "#ec-head", t: "Comprendre", d: "Ton livre pour comprendre l'entraînement : la force, le muscle, le cardio, le repos, la décharge, la progression. Chaque fiche se lit en 3 minutes, s'écoute, et se termine par un petit quiz."},
   {v: "corps", sel: "#co-import", t: "Ton corps", d: "Tes mesures et tes photos, même celles déjà prises : change la date pour les mesures d'avant, et ajoute tes anciennes photos ici. Elles restent sur ton téléphone, personne d'autre ne les voit."},
   {v: "plan", sel: "[data-tab='plan']", t: "Ton planning", d: "Ton calendrier : vert pour le sport en semaine A, bleu en semaine B, rouge pour vous deux. Tu peux tout changer, et tout part dans ton agenda Google."},
   {v: "accueil", sel: null, t: "À toi de jouer", d: "Voilà. Tu décides, je structure et je te conseille. Je suis fière de t'accompagner jusqu'au concours. On commence ?", last: true}
@@ -6126,7 +6197,119 @@ function quizHtml(){
   return `<button type="button" class="qz-card" data-quiz="1"><span class="qz-ic">QCM</span><span><b>${st.today ? "Écrits : fait aujourd'hui ✓" : "5 minutes pour les écrits"}</b><small>${st.today ? `Refaire 5 questions${st.pct != null ? " · " + st.pct + " % de réussite" : ""}` : `Culture générale et langue, comme le 9 mars${st.st ? " · série " + st.st + " j" : ""}`}</small></span></button>`;
 }
 
-function renderAll(){ renderAthena(); renderLove(); renderHome(); renderPlanAll(); renderHello(); renderTiles(); renderSetup(); renderSplits(); renderRecos(); renderWeek(); renderMesures(); renderNuHome(); renderPoint(); if (!$("v-nutrition").hidden) renderNutrition(); if (!$("v-progres").hidden) renderProg(); if (!$("v-corps").hidden) renderCorps(); renderTrophees(); renderProjection(); renderConvoc(); renderMots(); }
+/* ======================= L'ÉCOLE D'ATHÉNA : le livre pour comprendre l'entraînement ======================= */
+const EC = {L: null, idx: {}, loading: null, cur: null, speak: null, q: "", ouvert: lsGet("phm-ecole-ch", null), prog: lsGet("phm-ecole", {lues: {}, quiz: {}})};
+const POURQUOI = {course_end: "c11-ef", course_rec: "c11-ef", course_frac: "c11-fractionne-court", luc: "c11-navettes", parcours: "c12-parcours", gym: "c08-gym-bases", krav: "c12-combat", jjb: "c12-combat", renfo: "c07-gainage", freeletics: "c12-circuit"};
+const NIVL = {B: "Bases", I: "Intermédiaire", A: "Avancé"};
+function ecLoad(){
+  return EC.loading = EC.loading || fetch("ecole/livre.json").then(r => { if (!r.ok) throw new Error("livre"); return r.json(); }).then(L => {
+    EC.L = L; EC.idx = {}; L.chapitres.forEach(c => c.fiches.forEach(f => { f.ch = c.n; f.chT = c.titre; EC.idx[f.id] = f; })); return L;
+  }).catch(e => { EC.loading = null; throw e; });
+}
+function ecSave(){ if (estRemy()) return; lsSet("phm-ecole", EC.prog); if (FS) FS.setDoc(FS.doc(FS.db, "equipes", team, "reglages", "ecole"), EC.prog).catch(writeErr); }
+const ecAll = () => EC.L ? EC.L.chapitres.flatMap(c => c.fiches) : [];
+const ecLue = id => !!(EC.prog.lues || {})[id];
+function ecNext(){
+  const ess = (EC.L && EC.L.parcours[0] || {}).ids || [];
+  const id = ess.find(i => !ecLue(i)) || (ecAll().find(f => !ecLue(f.id)) || {}).id;
+  if (id && EC.idx[id]) lsSet("phm-ecole-next", {id, titre: EC.idx[id].titre}); else lsSet("phm-ecole-next", null);
+  return id ? EC.idx[id] : null;
+}
+function ecStats(){ if (EC.L) lsSet("phm-ecole-n", ecAll().length); const n = ecAll().length, lues = ecAll().filter(f => ecLue(f.id)).length, Q = Object.values(EC.prog.quiz || {}), ok = Q.reduce((a, x) => a + (x.ok || 0), 0), tot = Q.reduce((a, x) => a + (x.n || 0), 0); return {n, lues, pct: tot ? Math.round(ok / tot * 100) : null}; }
+function ecRow(f){ const qz = (EC.prog.quiz || {})[f.id]; return `<button type="button" class="ec-f${ecLue(f.id) ? " lue" : ""}" data-ec="${f.id}"><span class="ec-ck">${ecLue(f.id) ? "✓" : ""}</span><span class="ec-ft">${esc(f.titre)}</span><span class="ec-nv n${f.niv}">${f.niv}</span>${qz ? `<span class="ec-qz">${qz.ok}/${qz.n}</span>` : ""}</button>`; }
+function renderEcole(){
+  const el = $("ecole"); if (!el) return;
+  if (!EC.L){ el.innerHTML = `<p class="note">Ouverture du livre…</p>`; ecLoad().then(renderEcole).catch(() => { el.innerHTML = `<p class="note">Le livre n'a pas pu s'ouvrir. Vérifie ta connexion : après la première ouverture, il se lit aussi sans réseau.</p>`; }); return; }
+  const st = ecStats(), nx = ecNext(), L = EC.L, q = EC.q.trim().toLowerCase();
+  const head = `<div class="ec-head" id="ec-head"><div><span class="kicker">L'école d'Athéna</span><h3>Comprendre l'entraînement</h3><p class="note">${L.chapitres.length} chapitres, ${st.n} fiches : force, muscle, endurance, vitesse, mobilité, repos, progression. Chaque fiche se lit en 3 minutes et peut s'écouter.</p></div>
+    <div class="ec-prog"><b>${st.lues} / ${st.n}</b><span>fiches lues${st.pct != null ? ` · quiz ${st.pct} %` : ""}</span><i><b style="width:${Math.round(st.lues / Math.max(1, st.n) * 100)}%"></b></i></div></div>`;
+  const next = nx ? `<button type="button" class="ec-next" data-ec="${nx.id}"><span class="kicker">${st.lues ? "Ta prochaine fiche" : "Commence ici"}</span><b>${esc(nx.titre)}</b><small>Chapitre ${nx.ch} · ${esc(nx.chT)} · ${NIVL[nx.niv]}</small></button>` : `<p class="note">Tu as lu tout le livre. Bravo, experte.</p>`;
+  const search = `<input type="search" id="ec-q" class="ec-q" placeholder="Chercher : décharge, VMA, isométrie, méthode bulgare…" value="${esc(EC.q)}" autocomplete="off">`;
+  let body;
+  if (q){
+    const nrm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""), qq = nrm(q);
+    const F = ecAll().filter(f => nrm(f.titre + " " + (f.retenir || []).map(x => x.terme).join(" ") + " " + f.sections.map(s => s.html).join(" ")).includes(qq)).slice(0, 30);
+    const X = L.lexique.filter(x => nrm(x.t + " " + x.d).includes(qq)).slice(0, 12);
+    body = `${F.length ? `<div class="ec-list">${F.map(ecRow).join("")}</div>` : `<p class="note">Aucune fiche ne parle de « ${esc(EC.q)} ».</p>`}${X.length ? `<h4 class="ec-h4">Dans le lexique</h4><dl class="ec-lex">${X.map(x => `<dt>${esc(x.t)}</dt><dd>${esc(x.d)}</dd>`).join("")}</dl>` : ""}`;
+  } else {
+    const parc = `<h4 class="ec-h4">Les parcours de lecture</h4><div class="ec-parc">${L.parcours.map((p, i) => { const n = p.ids.filter(ecLue).length; return `<button type="button" data-ec-parc="${i}"><b>${esc(p.titre)}</b><small>${n}/${p.ids.length} lues</small></button>`; }).join("")}</div>`;
+    const chs = `<h4 class="ec-h4">Les chapitres</h4>${L.chapitres.map(c => { const n = c.fiches.filter(f => ecLue(f.id)).length; return `<details class="ec-ch"${EC.ouvert === c.n ? " open" : ""} data-ec-ch="${c.n}"><summary><span class="ec-n">${String(c.n).padStart(2, "0")}</span><span class="ec-ct">${esc(c.titre)}</span><span class="ec-cc">${n}/${c.fiches.length}</span></summary><div class="ec-intro">${c.intro}</div><div class="ec-list">${c.fiches.map(ecRow).join("")}</div></details>`; }).join("")}`;
+    const ann = `<h4 class="ec-h4">À garder sous la main</h4><div class="ec-ann">${[["tableau", "Quel objectif, quelle méthode"], ["lexique", "Le lexique"], ["preface", "Avant de commencer"], ["bibliographie", "Pour aller plus loin"]].map(([k, t]) => `<button type="button" data-ec-ann="${k}">${t}</button>`).join("")}<a class="ec-pdf" href="ecole/livre.pdf" download="L'école d'Athéna.pdf">Le livre en PDF, à imprimer</a></div>`;
+    body = parc + chs + ann;
+  }
+  el.innerHTML = head + next + search + `<div id="ec-body">${body}</div>`;
+}
+document.addEventListener("input", e => { if (e.target.id === "ec-q"){ EC.q = e.target.value; const pos = e.target.selectionStart; renderEcole(); const i = $("ec-q"); i.focus(); try { i.setSelectionRange(pos, pos); } catch(err){} } });
+document.addEventListener("toggle", e => { const d = e.target; if (d.dataset && d.dataset.ecCh && d.open){ EC.ouvert = Number(d.dataset.ecCh); lsSet("phm-ecole-ch", EC.ouvert); } }, true);
+
+/* ---- le lecteur ---- */
+function ecOpen(id){
+  ecLoad().then(() => {
+    const f = EC.idx[id]; if (!f) return;
+    EC.cur = {id, rep: {}}; ecSpeakStop();
+    const ov = $("ec-ov"); ov.hidden = false; document.body.classList.add("ov-open");
+    const all = ecAll(), i = all.findIndex(x => x.id === id), prev = all[i - 1], next = all[i + 1];
+    $("ec-in").innerHTML = `<div class="ec-top"><button type="button" id="ec-x">Fermer</button><span>Chapitre ${f.ch} · ${esc(f.chT)}</span></div>
+      <span class="ec-nv n${f.niv}">${NIVL[f.niv]}</span><h2 class="ec-t">${esc(f.titre)}</h2>
+      <button type="button" class="ec-listen" id="ec-listen"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Écouter la fiche</button>
+      ${f.sections.map((s, k) => `<section class="ec-s${s.t === "Et pour toi" ? " pt" : ""}${k === 0 ? " first" : ""}"><h4>${esc(s.t)}</h4>${s.html}</section>`).join("")}
+      <section class="ec-quiz"><h4>Vérifie que tu as compris</h4>${(f.quiz || []).map((q, k) => `<div class="ec-q1" data-k="${k}"><p>${esc(q.q)}</p>${q.c.map((c, j) => `<button type="button" data-ecq="${k}|${j}">${esc(c)}</button>`).join("")}<p class="ec-why" hidden></p></div>`).join("")}</section>
+      ${(f.retenir || []).length ? `<section class="ec-ret"><h4>À retenir</h4>${f.retenir.map(x => `<p><b>${esc(x.terme)}</b> : ${esc(x.def)}</p>`).join("")}</section>` : ""}
+      ${(f.sources || []).length ? `<details class="ec-src"><summary>Sources</summary><ul>${f.sources.map(s => `<li>${esc(s)}</li>`).join("")}</ul></details>` : ""}
+      <div class="ec-nav">${prev ? `<button type="button" data-ec="${prev.id}">‹ ${esc(prev.titre)}</button>` : "<span></span>"}${next ? `<button type="button" data-ec="${next.id}">${esc(next.titre)} ›</button>` : ""}</div>`;
+    $("ec-ov").scrollTop = 0;
+  }).catch(() => setSync("Le livre n'a pas pu s'ouvrir. Vérifie ta connexion."));
+}
+function ecAnnexe(k){
+  ecLoad().then(L => {
+    const ov = $("ec-ov"); ov.hidden = false; document.body.classList.add("ov-open"); EC.cur = null; ecSpeakStop();
+    const a = k === "lexique" ? {titre: "Lexique", html: `<dl class="ec-lex">${L.lexique.map(x => `<dt>${esc(x.t)}</dt><dd>${esc(x.d)}</dd>`).join("")}</dl>`} : L.annexes[k] || {titre: "", html: ""};
+    $("ec-in").innerHTML = `<div class="ec-top"><button type="button" id="ec-x">Fermer</button><span>L'école d'Athéna</span></div><h2 class="ec-t">${esc(a.titre)}</h2><div class="ec-annx">${a.html}</div>`;
+    $("ec-ov").scrollTop = 0;
+  });
+}
+function ecParcours(i){
+  const p = EC.L.parcours[i];
+  const ov = $("ec-ov"); ov.hidden = false; document.body.classList.add("ov-open"); EC.cur = null; ecSpeakStop();
+  $("ec-in").innerHTML = `<div class="ec-top"><button type="button" id="ec-x">Fermer</button><span>Parcours de lecture</span></div><h2 class="ec-t">${esc(p.titre)}</h2><p class="note">${esc(p.texte)}</p><div class="ec-list">${p.ids.map(id => EC.idx[id] ? ecRow(EC.idx[id]) : "").join("")}</div>`;
+  $("ec-ov").scrollTop = 0;
+}
+function ecClose(){ ecSpeakStop(); if (EC.cur) ecMarque(EC.cur.id); EC.cur = null; $("ec-ov").hidden = true; document.body.classList.remove("ov-open"); renderEcole(); renderTrophees(); }
+function ecMarque(id){ if (estRemy() || ecLue(id)) return; EC.prog.lues = Object.assign({}, EC.prog.lues, {[id]: Date.now()}); ecSave(); }
+// lu = arrivée en bas de la fiche, ou quiz terminé
+$("ec-ov") && $("ec-ov").addEventListener("scroll", e => { const o = e.target; if (EC.cur && o.scrollTop + o.clientHeight > o.scrollHeight - 160) ecMarque(EC.cur.id); });
+/* ---- écouter : section après section ---- */
+function ecSpeakStop(){ if (EC.speak){ EC.speak.on = false; EC.speak = null; stopAudio(); } const b = $("ec-listen"); if (b) b.innerHTML = `<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Écouter la fiche`; }
+function ecListen(){
+  const f = EC.cur && EC.idx[EC.cur.id]; if (!f) return;
+  if (EC.speak){ ecSpeakStop(); return; }
+  const parts = [f.titre + "."].concat(f.sections.map(s => s.t + ". " + s.html.replace(/<li>/g, " ").replace(/<\/li>/g, ". ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").replace(/\.\s*\./g, ".")), (f.retenir || []).length ? ["À retenir. " + f.retenir.map(x => x.terme + " : " + x.def).join(". ")] : []);
+  const S2 = EC.speak = {on: true, i: 0, parts};
+  try { athAudio.src = silentWav; athAudio.play().catch(() => {}); } catch(e){}
+  $("ec-listen").innerHTML = `<span class="ec-bars"><i></i><i></i><i></i></span>Arrêter la lecture`;
+  const step = () => { if (!S2.on) return; if (S2.i >= parts.length){ ecSpeakStop(); ecMarque(f.id); return; } if (parts[S2.i + 1]) voiceUrl(plain(parts[S2.i + 1])).catch(() => {}); say(parts[S2.i++], {force: true}); };
+  S2.next = step; step();
+}
+document.addEventListener("ath-talk-end", () => { if (EC.speak && EC.speak.on) setTimeout(() => EC.speak && EC.speak.next && EC.speak.next(), 350); });
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-ec],[data-ec-ann],[data-ec-parc],[data-ecq],#ec-x,#ec-listen"); if (!b) return;
+  if (b.id === "ec-x") ecClose();
+  else if (b.id === "ec-listen") ecListen();
+  else if (b.dataset.ec){ if (EC.cur) ecMarque(EC.cur.id); ecOpen(b.dataset.ec); }
+  else if (b.dataset.ecAnn) ecAnnexe(b.dataset.ecAnn);
+  else if (b.dataset.ecParc) ecParcours(Number(b.dataset.ecParc));
+  else if (b.dataset.ecq && EC.cur){
+    const [k, j] = b.dataset.ecq.split("|").map(Number), f = EC.idx[EC.cur.id], q = f.quiz[k]; if (EC.cur.rep[k] != null) return;
+    EC.cur.rep[k] = j; const box = b.closest(".ec-q1");
+    box.querySelectorAll("[data-ecq]").forEach((x, jj) => { x.disabled = true; if (jj === q.b) x.classList.add("ok"); else if (jj === j) x.classList.add("ko"); });
+    const w = box.querySelector(".ec-why"); w.hidden = false; w.textContent = (j === q.b ? "Bonne réponse. " : "") + q.why;
+    try { LL.ctx = LL.ctx || new (window.AudioContext || window.webkitAudioContext)(); tone(j === q.b ? 1320 : 330, 0.14, LL.ctx.currentTime); } catch(err){}
+    if (Object.keys(EC.cur.rep).length === f.quiz.length && !estRemy()){ const ok = f.quiz.filter((qq, kk) => EC.cur.rep[kk] === qq.b).length; EC.prog.quiz = Object.assign({}, EC.prog.quiz, {[f.id]: {ok, n: f.quiz.length, at: Date.now()}}); ecMarque(f.id); ecSave(); }
+  }
+});
+function ecPourquoi(t){ const id = POURQUOI[t]; return id ? `<button type="button" class="link ec-why-l" data-ec="${id}">Pourquoi cette séance ?</button>` : ""; }
+
+function renderAll(){ renderAthena(); renderLove(); renderHome(); renderPlanAll(); renderHello(); renderTiles(); renderSetup(); renderSplits(); renderRecos(); renderWeek(); renderMesures(); renderNuHome(); renderPoint(); if (!$("v-nutrition").hidden) renderNutrition(); if (!$("v-progres").hidden) renderProg(); if (!$("v-corps").hidden) renderCorps(); renderTrophees(); renderProjection(); renderConvoc(); renderMots(); if (!$("v-ecole").hidden) renderEcole(); }
 setStatus(); renderChrono(); renderSeance(); renderLucBareme(); renderAteliers(); renderAll();
 show((location.hash || "#accueil").slice(1), true);
 initStore();
